@@ -2,8 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="YM Inc. Store Deployment — Sign In"
-        Height="590" Width="490"
-        MinHeight="550" MinWidth="440"
+        Width="490"
+        MinWidth="440"
+        SizeToContent="Height"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
         Background="{DynamicResource BgCanvasBrush}"
@@ -12,7 +13,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="38"/> <!-- Row 0: Microsoft Fluent Application Bar -->
-            <RowDefinition Height="*"/>  <!-- Row 1: Centered Fluent Authentication Card -->
+            <RowDefinition Height="Auto"/>  <!-- Row 1: Centered Fluent Authentication Card -->
             <RowDefinition Height="26"/> <!-- Row 2: Status Bar -->
         </Grid.RowDefinitions>
 

@@ -2,8 +2,10 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Add New Store Deployment — YM Inc."
-        Height="640" Width="680"
-        MinHeight="560" MinWidth="600"
+        Width="680"
+        MinWidth="600"
+        MaxHeight="780"
+        SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         Background="#FAF9F8"
         Foreground="#201F1E">

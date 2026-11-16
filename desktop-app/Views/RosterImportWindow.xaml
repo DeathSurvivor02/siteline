@@ -2,7 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Import Store Roster — YM Inc."
-        Height="420" Width="530"
+        Width="530"
+        SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         Background="#FAF9F8"
         Foreground="#201F1E">
@@ -10,7 +11,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="40"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
