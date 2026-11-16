@@ -357,6 +357,8 @@ namespace YMInc.StoreDeploymentApp.Views
             historyWin.ShowDialog();
         }
 
+        public void PopOut() => PopOutButton_Click(this, new RoutedEventArgs());
+
         private void PopOutButton_Click(object sender, RoutedEventArgs e)
         {
             var win = new MallRulesWindow { Owner = Window.GetWindow(this) };

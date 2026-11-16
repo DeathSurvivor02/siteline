@@ -273,11 +273,9 @@ namespace YMInc.StoreDeploymentApp.Views
                 .OrderBy(d => d.CalendarDate)
                 .ToList();
             DayCardsItemsControl.ItemsSource = displayList;
-            RecordCountText.Text = $"{displayList.Count} days, {_allWorkItems.Count} scheduled";
-
-            // Update Ledger Tab
             var matchedWorkItems = displayList.SelectMany(d => d.WorkItems).OrderBy(w => w.DateIso).ToList();
             WorkItemsDataGrid.ItemsSource = matchedWorkItems;
+            RecordCountText.Text = $"{matchedWorkItems.Count} work orders";
 
             // Preserve or pick active selection
             FiscalCalendarDay? targetSelection = null;
@@ -317,7 +315,7 @@ namespace YMInc.StoreDeploymentApp.Views
                     SelectedDayHeadingText.Text = _selectedDay.DateDisplay;
                 }
 
-                SelectedDaySubHeadingText.Text = $"{_selectedDay.RetailDayBadge} • NRF Fiscal Week {_selectedDay.FiscalWeek}";
+                SelectedDaySubHeadingText.Text = $"Week {_selectedDay.FiscalWeek}, day {((int)_selectedDay.CalendarDate.DayOfWeek) + 1}";
                 SelectedDayTotalCountBadge.Text = $"{_selectedDay.WorkItems.Count} Orders";
 
                 SelectedDayActivitiesList.ItemsSource = _selectedDay.WorkItems.OrderBy(w => w.TimeWindow).ToList();
@@ -374,11 +372,22 @@ namespace YMInc.StoreDeploymentApp.Views
             BannerWeekTaskBar.Value = pct;
             BannerStoreBreakdown.Text = $"{completed} Completed • {inProgress} In Progress • {blocked} Blocked";
 
-            BadgeTtuCount.Text = $"TTU (Turn-Up): {weekOrders.Count(w => w.ActivityType.Contains("TTU"))}";
-            BadgeCircuitCount.Text = $"Circuits: {weekOrders.Count(w => w.ActivityType.Contains("Circuit"))}";
-            BadgeCablingCount.Text = $"Cabling: {weekOrders.Count(w => w.ActivityType.Contains("Cabling"))}";
-            BadgePoleCount.Text = $"Poles: {weekOrders.Count(w => w.ActivityType.Contains("Pole"))}";
-            BadgeSurveyCount.Text = $"Surveys: {weekOrders.Count(w => w.ActivityType.Contains("Survey"))}";
+            int ttu = weekOrders.Count(w => w.ActivityType.Contains("TTU"));
+            int circuits = weekOrders.Count(w => w.ActivityType.Contains("Circuit"));
+            int cabling = weekOrders.Count(w => w.ActivityType.Contains("Cabling"));
+            int poles = weekOrders.Count(w => w.ActivityType.Contains("Pole"));
+            int surveys = weekOrders.Count(w => w.ActivityType.Contains("Survey"));
+
+            if (WeekSummaryLineText != null)
+            {
+                WeekSummaryLineText.Text = $"{total} work orders · {completed} done · {ttu} turn-ups · {circuits} {(circuits == 1 ? "circuit" : "circuits")} · {cabling} cabling";
+            }
+
+            BadgeTtuCount.Text = $"TTU (Turn-Up): {ttu}";
+            BadgeCircuitCount.Text = $"Circuits: {circuits}";
+            BadgeCablingCount.Text = $"Cabling: {cabling}";
+            BadgePoleCount.Text = $"Poles: {poles}";
+            BadgeSurveyCount.Text = $"Surveys: {surveys}";
         }
 
         private async void AddActivityButton_Click(object sender, RoutedEventArgs e)
@@ -525,7 +534,10 @@ namespace YMInc.StoreDeploymentApp.Views
                 $"Committed at {DateTime.Now:HH:mm:ss}",
                 $"Operator manually saved all {_allWorkItems.Count} scheduled daily work orders.");
             FooterStatusText.Text = $"✓ All {_allWorkItems.Count} scheduled work orders saved at {DateTime.Now:HH:mm:ss}.";
+            if (CalSaveButton != null) CalSaveButton.Visibility = Visibility.Collapsed;
         }
+
+        public void PopOut() => PopOutButton_Click(this, new RoutedEventArgs());
 
         private void OpenHistoryButton_Click(object sender, RoutedEventArgs e)
         {

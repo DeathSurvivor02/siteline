@@ -114,7 +114,7 @@
                         <Button x:Name="SaveAllButton" Content="Save" Click="SaveAllChangesButton_Click"
                                 MinHeight="32" Padding="12,0" FontSize="13" Margin="0,0,8,0" Visibility="Collapsed"
                                 ToolTip="Commit all unsaved edits (Ctrl+S)"/>
-                        <Button Content="Add Store" Click="AddNewStoreButton_Click"
+                        <Button x:Name="HeaderAddStoreButton" Content="Add Store" Click="AddNewStoreButton_Click"
                                 Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="14,0" FontSize="13" Margin="0,0,8,0"
                                 ToolTip="Register a new store into the deployment fleet"/>
                         <Button x:Name="ToolsMenuButton" Content="More" Click="ToolsMenuButton_Click"
@@ -132,6 +132,7 @@
                                     <Separator/>
                                     <MenuItem x:Name="ShowRegionColumnMenuItem" Header="Show Region column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
                                     <MenuItem x:Name="ShowMallColumnMenuItem" Header="Show Mall / property column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
+                                    <MenuItem Header="Pop out current view" Click="PopOutCurrentView_Click"/>
                                     <Separator/>
                                     <MenuItem Header="About SiteLine..." Click="AboutMenuItem_Click"/>
                                 </ContextMenu>
@@ -446,7 +447,7 @@
                               BeginningEdit="Grid_BeginningEdit"
                               CellEditEnding="StoreGrid_CellEditEnding">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="76"/>
+                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="68"/>
                             <DataGridTemplateColumn x:Name="CoEditColumn" Header="Co-edit" Width="75" IsReadOnly="True" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -456,12 +457,12 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn x:Name="RegionColumn" Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="64" Visibility="Collapsed"/>
-                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*" MinWidth="260"/>
                             <DataGridTextColumn x:Name="MallColumn" Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180" Visibility="Collapsed"/>
-                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135"/>
-                            <DataGridTextColumn Header="City" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
-                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="165"/>
-                            <DataGridTemplateColumn Header="Health" Width="130" IsReadOnly="True">
+                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+                            <DataGridTextColumn Header="City" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135"/>
+                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="200" Width="205"/>
+                            <DataGridTemplateColumn Header="Health" Width="138" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

@@ -375,6 +375,13 @@ namespace YMInc.StoreDeploymentApp.Views
                     _ => "Store Deployment"
                 };
             }
+
+            if (HeaderAddStoreButton != null)
+            {
+                HeaderAddStoreButton.Style = _activeTab == NavigationTab.Calendar
+                    ? (Style)FindResource(typeof(Button))
+                    : (Style)FindResource("PrimaryButton");
+            }
         }
 
         public void NavigateToTab(NavigationTab tab)
@@ -764,6 +771,22 @@ namespace YMInc.StoreDeploymentApp.Views
                 {
                     SelectWeek(week);
                 }
+            }
+        }
+
+        private void PopOutCurrentView_Click(object sender, RoutedEventArgs e)
+        {
+            if (_activeTab == NavigationTab.Calendar)
+            {
+                EmbeddedCalendarControl?.PopOut();
+            }
+            else if (_activeTab == NavigationTab.Compliance)
+            {
+                EmbeddedMallRulesControl?.PopOut();
+            }
+            else
+            {
+                MessageBox.Show("Pop out is available for 4-5-4 Calendar and Landlord Compliance.", "Pop Out", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

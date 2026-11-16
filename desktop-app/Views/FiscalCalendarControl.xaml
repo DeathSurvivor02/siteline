@@ -7,24 +7,24 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <!-- Clean Day Card Style (no drop shadows or bounce animations) -->
+        <!-- 7-Column Week Day Style (white background, thin 1px EEF0F2 right divider, no card boxes) -->
         <Style x:Key="InteractiveDayCardBorder" TargetType="Border">
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="BorderThickness" Value="{Binding DayCardBorderThickness}"/>
-            <Setter Property="BorderBrush" Value="{Binding DayCardBorder}"/>
-            <Setter Property="Background" Value="{Binding DayCardBackground}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
             <Setter Property="Padding" Value="12,10"/>
-            <Setter Property="Margin" Value="0,0,8,8"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBlueBrush}"/>
                     <Setter Property="Background" Value="{DynamicResource GridRowHoverBrush}"/>
                 </Trigger>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource GridRowSelectedBrush}"/>
+                </DataTrigger>
             </Style.Triggers>
         </Style>
 
-        <!-- Clean Work Item Row in Day Card -->
+        <!-- Clean Work Item Row in Day Column -->
         <Style x:Key="WorkItemCardPill" TargetType="Border">
             <Setter Property="Padding" Value="0,2"/>
             <Setter Property="Margin" Value="0,0,0,2"/>
@@ -34,199 +34,204 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Row 0: Summary Line & Actions -->
-            <RowDefinition Height="Auto"/> <!-- Row 1: Filters -->
-            <RowDefinition Height="*"/>    <!-- Row 2: Split Workspace (Calendar Board + Right Pane) -->
+            <RowDefinition Height="Auto"/> <!-- Row 0: Week Work-Order Summary Line & Search -->
+            <RowDefinition Height="*"/>    <!-- Row 1: Split Workspace (Calendar Board + Right Pane) -->
         </Grid.RowDefinitions>
 
-        <!-- ==================== ROW 0: SUMMARY LINE & VIEW TOGGLES ==================== -->
+        <!-- ==================== ROW 0: THIS WEEK SUMMARY & FILTER ==================== -->
         <Grid Grid.Row="0" Margin="0,0,0,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock x:Name="BannerFleetPct" Text="79%" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom" Margin="0,0,6,0"/>
-                <TextBlock x:Name="BannerWeekDates" Text="ready (Nov 15 – Nov 21)" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,24,2"/>
-                <TextBlock x:Name="BannerTaskCountText" Text="158 / 200 completed (79%)" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom" Margin="0,0,24,2"/>
-                <TextBlock x:Name="BadgeTtuCount" Text="TTU: 0" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,12,2"/>
-                <TextBlock x:Name="BadgeCircuitCount" Text="Circuits: 0" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,12,2"/>
-                <TextBlock x:Name="BadgeCablingCount" Text="Cabling: 0" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,12,2"/>
-                <TextBlock x:Name="BadgePoleCount" Text="Poles: 0" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,12,2"/>
-                <TextBlock x:Name="BadgeSurveyCount" Text="Surveys: 0" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom"/>
-            </StackPanel>
+            <TextBlock x:Name="WeekSummaryLineText" Grid.Column="0"
+                       Text="0 work orders · 0 done · 0 turn-ups · 0 circuits · 0 cabling"
+                       FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}"
+                       Typography.NumeralAlignment="Tabular" VerticalAlignment="Center"/>
 
             <!-- Hidden compatibility elements -->
             <StackPanel Visibility="Collapsed">
+                <TextBlock x:Name="BannerFleetPct"/>
+                <TextBlock x:Name="BannerWeekDates"/>
+                <TextBlock x:Name="BannerTaskCountText"/>
+                <TextBlock x:Name="BadgeTtuCount"/>
+                <TextBlock x:Name="BadgeCircuitCount"/>
+                <TextBlock x:Name="BadgeCablingCount"/>
+                <TextBlock x:Name="BadgePoleCount"/>
+                <TextBlock x:Name="BadgeSurveyCount"/>
                 <TextBlock x:Name="BannerWeekTitle"/>
                 <TextBlock x:Name="BannerWeekDelta"/>
                 <TextBlock x:Name="BannerStoreBreakdown"/>
                 <ProgressBar x:Name="BannerWeekTaskBar"/>
                 <TextBlock x:Name="BannerWeekNarrative"/>
                 <ComboBox x:Name="CalFiscalWeekComboBox" SelectionChanged="CalFiscalWeekComboBox_SelectionChanged"/>
+                <CheckBox x:Name="FocusSelectedWeekCheckBox" IsChecked="True"/>
                 <TextBlock x:Name="FooterStatusText"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <CheckBox x:Name="FocusSelectedWeekCheckBox" Content="Selected week only" IsChecked="True"
-                          Checked="Filter_Changed" Unchecked="Filter_Changed"
-                          Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Cursor="Hand"/>
+                <Grid Width="200" Margin="0,0,14,0">
+                    <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" MinHeight="32"
+                             ToolTip="Search by date, store #, TTU, circuit, technician, or holiday"/>
+                    <TextBlock Text="Search schedule" IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,0,0"
+                               FontSize="13" Foreground="{DynamicResource TextMutedBrush}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+
                 <CheckBox x:Name="OnlyActiveDaysCheckBox" Content="Only days with work" IsChecked="False"
                           Checked="Filter_Changed" Unchecked="Filter_Changed"
-                          Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,16,0" Cursor="Hand"/>
-                <Button Content="Save schedule" Click="SaveScheduleButton_Click" MinHeight="32" Padding="12,0" Margin="0,0,8,0"/>
-                <Button Content="Pop out" Click="PopOutButton_Click" Style="{StaticResource TextLinkButton}" VerticalAlignment="Center"
-                        ToolTip="Open in a detached window"/>
+                          Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,12,0" Cursor="Hand"/>
+                <Button x:Name="CalSaveButton" Content="Save schedule" Click="SaveScheduleButton_Click" MinHeight="32" Padding="12,0" Visibility="Collapsed"/>
             </StackPanel>
         </Grid>
 
-        <!-- ==================== ROW 1: FILTER BAR (NO BOX) ==================== -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
-            <Grid Width="200" Margin="0,0,12,0">
-                <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" MinHeight="32"
-                         ToolTip="Search by date, store #, TTU, circuit, technician, or holiday"/>
-                <TextBlock Text="Search schedule" IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,0,0"
-                           FontSize="13" Foreground="{DynamicResource TextMutedBrush}">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </Grid>
-
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="Year" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <ComboBox x:Name="YearFilterCombo" SelectionChanged="Filter_Changed" Width="105" MinHeight="32">
-                    <ComboBoxItem Content="All Years" Tag="ALL"/>
-                    <ComboBoxItem Content="FY 2025" Tag="2025"/>
-                    <ComboBoxItem Content="FY 2026" Tag="2026" IsSelected="True"/>
-                    <ComboBoxItem Content="FY 2027" Tag="2027"/>
-                </ComboBox>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="Quarter" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <ComboBox x:Name="QuarterFilterCombo" SelectionChanged="Filter_Changed" Width="115" MinHeight="32">
-                    <ComboBoxItem Content="All (Q1–Q4)" Tag="ALL" IsSelected="True"/>
-                    <ComboBoxItem Content="Q1 (Feb–Apr)" Tag="1"/>
-                    <ComboBoxItem Content="Q2 (May–Jul)" Tag="2"/>
-                    <ComboBoxItem Content="Q3 (Aug–Oct)" Tag="3"/>
-                    <ComboBoxItem Content="Q4 (Nov–Jan)" Tag="4"/>
-                </ComboBox>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="Month" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <ComboBox x:Name="MonthFilterCombo" SelectionChanged="Filter_Changed" Width="130" MinHeight="32">
-                    <ComboBoxItem Content="All Months" Tag="ALL" IsSelected="True"/>
-                    <ComboBoxItem Content="August" Tag="August"/>
-                    <ComboBoxItem Content="September" Tag="September"/>
-                    <ComboBoxItem Content="October" Tag="October"/>
-                    <ComboBoxItem Content="November" Tag="November"/>
-                    <ComboBoxItem Content="December" Tag="December"/>
-                </ComboBox>
-            </StackPanel>
-
-            <CheckBox x:Name="HolidaysOnlyCheckBox" Content="Holidays only"
-                      Checked="Filter_Changed" Unchecked="Filter_Changed"
-                      Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Cursor="Hand"/>
-
-            <TextBlock x:Name="RecordCountText" Text="Loading..." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-        </StackPanel>
-
-        <!-- ==================== ROW 2: MAIN SPLIT WORKSPACE ==================== -->
-        <Grid Grid.Row="2">
+        <!-- ==================== ROW 1: MAIN SPLIT WORKSPACE ==================== -->
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="24"/>
-                <ColumnDefinition Width="360"/>
+                <ColumnDefinition Width="340"/>
             </Grid.ColumnDefinitions>
 
             <!-- LEFT / CENTER: TABBED CALENDAR -->
             <TabControl Grid.Column="0">
-                <!-- TAB 1: DAILY CALENDAR CELLS -->
+                <!-- TAB 1: 7-COLUMN WEEK VIEW (SUNDAY TO SATURDAY) -->
                 <TabItem Header="Calendar">
-                    <ScrollViewer x:Name="DayCardsScrollViewer" Background="{DynamicResource BgCanvasBrush}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,12,12,0">
-                        <ScrollViewer.RenderTransform>
-                            <TranslateTransform x:Name="DayCardsTranslate" Y="0"/>
-                        </ScrollViewer.RenderTransform>
-                        <ItemsControl x:Name="DayCardsItemsControl">
+                    <Border BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,1,0,1" Margin="0,12,0,0">
+                        <ItemsControl x:Name="DayCardsItemsControl" VerticalAlignment="Stretch">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <WrapPanel Orientation="Horizontal"/>
+                                    <UniformGrid Columns="7"/>
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Width="222" MinHeight="128" Style="{StaticResource InteractiveDayCardBorder}"
+                                    <Border Style="{StaticResource InteractiveDayCardBorder}"
                                             ToolTip="{Binding DayToolTipSummary}"
                                             MouseLeftButtonUp="DayCard_MouseLeftButtonUp">
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="*"/>
                                                 <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
                                             </Grid.RowDefinitions>
 
-                                            <!-- Card Header (plain text, no pills) -->
-                                            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                            <!-- Today 2px top accent line -->
+                                            <Border Grid.Row="0" Height="2" Background="{DynamicResource AccentBlueBrush}" Margin="-12,-10,-12,8"
+                                                    Visibility="{Binding TodayBadgeVisibility}"/>
+
+                                            <!-- Column Header: Nov 15 · Sun + Today -->
+                                            <DockPanel Grid.Row="1" Margin="0,0,0,10">
+                                                <TextBlock DockPanel.Dock="Right" Text="Today" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBlueBrush}" VerticalAlignment="Center" Margin="4,0,0,0" Visibility="{Binding TodayBadgeVisibility}"/>
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding ShortDateLabel}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,6,0"/>
-                                                    <TextBlock Text="{Binding DayAbbrev}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                                    <TextBlock Text="{Binding RetailDayBadge}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding ShortDateLabel}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="{Binding DayAbbrev}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                                                 </StackPanel>
-                                                <TextBlock Text="Today" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBlueBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="{Binding TodayBadgeVisibility}"/>
                                             </DockPanel>
 
-                                            <!-- Holiday Banner -->
-                                            <TextBlock Grid.Row="1" Text="{Binding HolidaySummary}" FontSize="12" Foreground="{DynamicResource AccentBlueBrush}" Margin="0,0,0,4" TextTrimming="CharacterEllipsis" Visibility="{Binding HasHoliday, Converter={StaticResource BoolToVis}}"/>
+                                            <!-- Holiday Notice -->
+                                            <TextBlock Grid.Row="2" Text="{Binding HolidaySummary}" FontSize="12" Foreground="{DynamicResource AccentBlueBrush}" Margin="0,0,0,6" TextWrapping="Wrap" Visibility="{Binding HasHoliday, Converter={StaticResource BoolToVis}}"/>
 
-                                            <!-- Scheduled Work Items -->
-                                            <ItemsControl Grid.Row="2" ItemsSource="{Binding WorkItemsPreview}">
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <DockPanel Margin="0,0,0,3">
-                                                            <TextBlock Text="{Binding StoreNumber}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,6,0"/>
-                                                            <TextBlock Text="{Binding ShortBadgeText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,6,0"/>
-                                                            <TextBlock Text="{Binding TimeWindow}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
-                                                        </DockPanel>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-
-                                            <!-- Bottom Activity Count -->
-                                            <TextBlock Grid.Row="3" Text="{Binding TotalTasksDisplay}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0"/>
+                                            <!-- Plain Work Order Lines -->
+                                            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                <ItemsControl ItemsSource="{Binding WorkItems}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Margin="0,0,0,8">
+                                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis">
+                                                                    <Run Text="{Binding StoreNumber}"/>
+                                                                    <Run Text=" · "/>
+                                                                    <Run Text="{Binding TimeWindow}"/>
+                                                                </TextBlock>
+                                                                <TextBlock Text="{Binding ActivityType}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </Border>
                 </TabItem>
 
-                <!-- TAB 2: SCHEDULE LEDGER -->
+                <!-- TAB 2: SCHEDULE LEDGER (WITH YEAR/QUARTER/MONTH/HOLIDAY FILTERS) -->
                 <TabItem Header="Schedule ledger">
-                    <DataGrid x:Name="WorkItemsDataGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" MouseDoubleClick="WorkItemsDataGrid_MouseDoubleClick" Margin="0,12,0,0">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Date" Binding="{Binding ShortDateDisplay}" Width="84"/>
-                            <DataGridTextColumn Header="Week" Binding="{Binding FiscalWeek}" Width="64"/>
-                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber}" Width="80"/>
-                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName}" Width="1.5*"/>
-                            <DataGridTextColumn Header="Work type" Binding="{Binding ActivityType}" Width="150"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="105"/>
-                            <DataGridTextColumn Header="Vendor / tech" Binding="{Binding TechnicianOrVendor}" Width="140"/>
-                            <DataGridTextColumn Header="Window" Binding="{Binding TimeWindow}" Width="120"/>
-                            <DataGridTextColumn Header="Scope &amp; notes" Binding="{Binding Notes}" Width="2*"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
+                    <Grid Margin="0,12,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="Year" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <ComboBox x:Name="YearFilterCombo" SelectionChanged="Filter_Changed" Width="105" MinHeight="32">
+                                    <ComboBoxItem Content="All Years" Tag="ALL"/>
+                                    <ComboBoxItem Content="FY 2025" Tag="2025"/>
+                                    <ComboBoxItem Content="FY 2026" Tag="2026" IsSelected="True"/>
+                                    <ComboBoxItem Content="FY 2027" Tag="2027"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="Quarter" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <ComboBox x:Name="QuarterFilterCombo" SelectionChanged="Filter_Changed" Width="115" MinHeight="32">
+                                    <ComboBoxItem Content="All (Q1–Q4)" Tag="ALL" IsSelected="True"/>
+                                    <ComboBoxItem Content="Q1 (Feb–Apr)" Tag="1"/>
+                                    <ComboBoxItem Content="Q2 (May–Jul)" Tag="2"/>
+                                    <ComboBoxItem Content="Q3 (Aug–Oct)" Tag="3"/>
+                                    <ComboBoxItem Content="Q4 (Nov–Jan)" Tag="4"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="Month" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <ComboBox x:Name="MonthFilterCombo" SelectionChanged="Filter_Changed" Width="130" MinHeight="32">
+                                    <ComboBoxItem Content="All Months" Tag="ALL" IsSelected="True"/>
+                                    <ComboBoxItem Content="August" Tag="August"/>
+                                    <ComboBoxItem Content="September" Tag="September"/>
+                                    <ComboBoxItem Content="October" Tag="October"/>
+                                    <ComboBoxItem Content="November" Tag="November"/>
+                                    <ComboBoxItem Content="December" Tag="December"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <CheckBox x:Name="HolidaysOnlyCheckBox" Content="Holidays only"
+                                      Checked="Filter_Changed" Unchecked="Filter_Changed"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Cursor="Hand"/>
+
+                            <TextBlock x:Name="RecordCountText" Text="0 work orders" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="WorkItemsDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" MouseDoubleClick="WorkItemsDataGrid_MouseDoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date" Binding="{Binding ShortDateDisplay}" Width="84"/>
+                                <DataGridTextColumn Header="Week" Binding="{Binding FiscalWeek}" Width="64"/>
+                                <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber}" Width="80"/>
+                                <DataGridTextColumn Header="Store name" Binding="{Binding StoreName}" Width="1.5*"/>
+                                <DataGridTextColumn Header="Work type" Binding="{Binding ActivityType}" Width="150"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="105"/>
+                                <DataGridTextColumn Header="Vendor / tech" Binding="{Binding TechnicianOrVendor}" Width="140"/>
+                                <DataGridTextColumn Header="Window" Binding="{Binding TimeWindow}" Width="120"/>
+                                <DataGridTextColumn Header="Scope &amp; notes" Binding="{Binding Notes}" Width="2*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
                 </TabItem>
             </TabControl>
 
@@ -242,11 +247,8 @@
                     <!-- 1. Header -->
                     <StackPanel Grid.Row="0" Margin="0,0,0,12">
                         <TextBlock x:Name="SelectedDayHeadingText" Text="Monday, Nov 16, 2026" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                            <TextBlock x:Name="SelectedDaySubHeadingText" Text="NRF Week 42 · Day 2" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                            <TextBlock Text=" · " FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                            <TextBlock x:Name="SelectedDayTotalCountBadge" Text="0 orders" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
+                        <TextBlock x:Name="SelectedDaySubHeadingText" Text="Week 42, day 2" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="SelectedDayTotalCountBadge" Visibility="Collapsed"/>
                     </StackPanel>
 
                     <!-- 2. Scrollable Activity List -->

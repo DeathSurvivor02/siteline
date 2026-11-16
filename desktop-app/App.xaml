@@ -437,12 +437,12 @@
         </Style>
 
         <Style TargetType="TabItem">
-            <Setter Property="Background" Value="{DynamicResource BgHeaderBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
-            <Setter Property="BorderThickness" Value="1,1,1,0"/>
-            <Setter Property="Padding" Value="16,8"/>
-            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0,0,0,2"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -453,7 +453,7 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 Padding="{TemplateBinding Padding}"
-                                Margin="0,0,2,-1"
+                                Margin="0,0,8,0"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter x:Name="ContentSite"
                                               ContentSource="Header"
@@ -463,26 +463,12 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource ControlHoverBrush}"/>
-                                <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentBlueHoverBrush}"/>
-                                <Setter Property="Foreground" Value="{DynamicResource AccentBlueBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource BgPanelBrush}"/>
                                 <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentBlueBrush}"/>
-                                <Setter TargetName="Border" Property="BorderThickness" Value="1,3,1,0"/>
                                 <Setter Property="Foreground" Value="{DynamicResource AccentBlueBrush}"/>
-                                <Setter Property="Panel.ZIndex" Value="10"/>
                             </Trigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsSelected" Value="True"/>
-                                    <Condition Property="IsMouseOver" Value="True"/>
-                                </MultiTrigger.Conditions>
-                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource TabSelectedHoverBrush}"/>
-                                <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource AccentBlueBrush}"/>
-                                <Setter Property="Foreground" Value="{DynamicResource AccentBlueBrush}"/>
-                            </MultiTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
