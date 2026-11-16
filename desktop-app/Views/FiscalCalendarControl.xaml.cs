@@ -227,15 +227,15 @@ namespace YMInc.StoreDeploymentApp.Views
 
             var filtered = _allDays.AsEnumerable();
 
+            if (_yearFilter != "ALL" && int.TryParse(_yearFilter, out int y))
+                filtered = filtered.Where(d => d.FiscalYear == y);
+
             if (_focusSelectedWeekOnly)
             {
                 filtered = filtered.Where(d => d.FiscalWeek == _selectedFiscalWeek);
             }
             else
             {
-                if (_yearFilter != "ALL" && int.TryParse(_yearFilter, out int y))
-                    filtered = filtered.Where(d => d.FiscalYear == y);
-
                 if (_quarterFilter != "ALL" && int.TryParse(_quarterFilter, out int q))
                     filtered = filtered.Where(d => d.FiscalQuarter == q);
 
@@ -267,7 +267,11 @@ namespace YMInc.StoreDeploymentApp.Views
                         w.Notes.ToLowerInvariant().Contains(_searchQuery)));
             }
 
-            var displayList = filtered.OrderBy(d => d.DateDisplay).ToList();
+            var displayList = filtered
+                .GroupBy(d => d.DateDisplay)
+                .Select(g => g.First())
+                .OrderBy(d => d.CalendarDate)
+                .ToList();
             DayCardsItemsControl.ItemsSource = displayList;
             RecordCountText.Text = $"Showing {displayList.Count} days ({_allWorkItems.Count} scheduled work orders)";
 
