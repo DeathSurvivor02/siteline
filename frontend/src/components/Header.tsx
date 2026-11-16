@@ -1,121 +1,163 @@
-import { Building2, Search, UploadCloud, ShieldAlert, Radio } from 'lucide-react';
-import type { CountryCode } from '../types/store';
+import React, { useEffect, useRef } from 'react';
+import { Search, UploadCloud, ShieldAlert } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import type { NavView } from './Sidebar';
 
 interface HeaderProps {
+  activeView: NavView;
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  countryFilter: 'ALL' | CountryCode;
-  onCountryFilterChange: (c: 'ALL' | CountryCode) => void;
   onOpenImporter: () => void;
   onOpenCompliance: () => void;
-  activeView: 'stores' | 'circuits';
-  onViewChange: (v: 'stores' | 'circuits') => void;
   totalStoreCount: number;
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  activeView,
   searchQuery,
   onSearchChange,
   onOpenImporter,
   onOpenCompliance,
-  activeView,
-  onViewChange,
 }) => {
+  const { isDark } = useTheme();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Keyboard shortcut: Pressing "/" anywhere automatically focuses the search bar
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === '/' && document.activeElement !== searchInputRef.current) {
+        // Prevent typing '/' into the search input immediately
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+      if (e.key === 'Escape' && document.activeElement === searchInputRef.current) {
+        searchInputRef.current?.blur();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const getViewHeader = () => {
+    switch (activeView) {
+      case 'dashboard':
+        return {
+          title: 'Deployment overview',
+          subtitle: 'Portfolio health and upcoming actions',
+        };
+      case 'stores':
+        return {
+          title: 'Store Lifecycle Fleet',
+          subtitle: 'Complete NSO, Remodel, Power Poles & Cabling status tracking',
+        };
+      case 'telecom':
+        return {
+          title: 'Telecom WAN Infrastructure',
+          subtitle: 'Dual WAN circuits, FOC confirmations, carrier jeopardy & demarc extensions',
+        };
+      case 'reports':
+        return {
+          title: 'Operational Reporting',
+          subtitle: 'Weekly installation progress, milestone velocity & fiscal calendar',
+        };
+      case 'imports':
+        return {
+          title: 'Data Ingestion & Imports',
+          subtitle: 'Import store rosters, surveys and telecom specifications with validation',
+        };
+      case 'settings':
+        return {
+          title: 'Platform Settings',
+          subtitle: 'Database connection parameters, theme preferences & status dictionaries',
+        };
+    }
+  };
+
+  const headerInfo = getViewHeader();
+
   return (
-    <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header
+      className={`border-b sticky top-0 z-30 transition-colors ${
+        isDark
+          ? 'bg-[#1f1f1f] border-[#2e2e2e] text-[#f5f5f5]'
+          : 'bg-[#ffffff] border-[#e1dfdd] text-[#242424]'
+      }`}
+    >
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 gap-4">
-          
-          {/* Logo & Platform Name */}
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-black text-xl tracking-wider">
-              SiteLine
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold text-white tracking-tight">
-                  SiteLine Store Deployment Hub
-                </h1>
-                <span className="text-[10px] uppercase font-semibold bg-blue-900/60 text-blue-300 border border-blue-700/50 px-2 py-0.5 rounded">
-                  Track A Infrastructure
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                NSO, Remodels, Power Poles, Cat6 Cabling & Telecom Readiness
-              </p>
-            </div>
+          {/* Left Title & Subtitle */}
+          <div>
+            <h1 className="text-lg font-bold tracking-tight font-sans">
+              {headerInfo.title}
+            </h1>
+            <p className={`text-[11px] ${isDark ? 'text-[#a19f9d]' : 'text-[#605e5c]'}`}>
+              {headerInfo.subtitle}
+            </p>
           </div>
 
-          {/* Search Bar */}
-          <div className="flex-1 max-w-md hidden md:block">
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          {/* Right Area: Search input with '/' shortcut and quick action buttons */}
+          <div className="flex items-center gap-2">
+            {/* Search Input */}
+            <div className="relative w-56 md:w-72">
+              <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${isDark ? 'text-[#a19f9d]' : 'text-[#605e5c]'}`} />
               <input
+                ref={searchInputRef}
+                id="siteline-store-search"
+                name="storeSearch"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search store # (e.g. 6142, 6004), banner, mall, city..."
-                className="w-full bg-slate-950/80 border border-slate-700 rounded-lg pl-9 pr-4 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                placeholder="Search stores, banners, cities..."
+                aria-label="Search stores"
+                className={`w-full rounded pl-8 pr-8 py-1.5 text-xs transition-colors outline-none border ${
+                  isDark
+                    ? 'bg-[#141414] border-[#2e2e2e] text-[#f5f5f5] placeholder-[#a19f9d] focus:border-[#0078D4]'
+                    : 'bg-[#faf9f8] border-[#e1dfdd] text-[#242424] placeholder-[#605e5c] focus:border-[#0078D4] focus:bg-[#ffffff]'
+                }`}
               />
-              {searchQuery && (
+              {searchQuery ? (
                 <button
                   onClick={() => onSearchChange('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white cursor-pointer"
+                  className={`absolute right-2.5 top-1/2 -translate-y-1/2 text-xs cursor-pointer ${
+                    isDark ? 'text-[#a19f9d] hover:text-[#f5f5f5]' : 'text-[#605e5c] hover:text-[#242424]'
+                  }`}
+                  title="Clear search"
+                  aria-label="Clear search"
                 >
                   ✕
                 </button>
+              ) : (
+                <kbd className={`absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded border pointer-events-none ${
+                  isDark ? 'text-[#a19f9d] bg-[#292929] border-[#3d3d3d]' : 'text-[#605e5c] bg-[#f3f2f1] border-[#e1dfdd]'
+                }`}>
+                  /
+                </kbd>
               )}
             </div>
-          </div>
 
-          {/* Right Navigation & Action Buttons */}
-          <div className="flex items-center gap-2.5">
-            {/* View Switcher: Store Deployment vs Telecom WAN */}
-            <div className="flex bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
-              <button
-                onClick={() => onViewChange('stores')}
-                className={`px-3 py-1.5 rounded-md font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-                  activeView === 'stores'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Building2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Store Rollout</span>
-              </button>
-              <button
-                onClick={() => onViewChange('circuits')}
-                className={`px-3 py-1.5 rounded-md font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-                  activeView === 'circuits'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Radio className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Telecom WAN</span>
-              </button>
-            </div>
-
-            {/* Landlord Rules Button */}
+            {/* Quick Action: Mall Landlord Rules */}
             <button
               onClick={onOpenCompliance}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 flex items-center gap-1.5 transition-all cursor-pointer"
-              title="Mall Landlord Rules (Union, COI, Badging)"
+              className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-[#292929] border-[#3d3d3d] text-[#f5f5f5] hover:bg-[#333333]'
+                  : 'bg-[#ffffff] border-[#e1dfdd] text-[#242424] hover:bg-[#f3f2f1]'
+              }`}
+              title="Mall Landlord Compliance & Badging Rules"
             >
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden sm:inline">Mall Rules</span>
+              <ShieldAlert className="w-3.5 h-3.5 text-[#d83b01]" />
+              <span>Mall Rules</span>
             </button>
 
-            {/* Import Roster Button */}
+            {/* Quick Action: Import Roster */}
             <button
               onClick={onOpenImporter}
-              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0078D4] hover:bg-[#106EBE] border border-[#0078D4] text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <UploadCloud className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Import Roster</span>
+              <span className="hidden sm:inline">Import</span>
             </button>
           </div>
-
         </div>
       </div>
     </header>
