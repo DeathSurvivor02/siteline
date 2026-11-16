@@ -427,7 +427,7 @@ namespace YMInc.StoreDeploymentApp.Views
             _allWorkItems = await _databaseService.LoadCalendarWorkItemsAsync(_allStores);
 
             DbStatusText.Text = _databaseService.StatusMessage;
-            DbStatusText.Foreground = Brushes.White;
+            DbStatusText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TextPrimaryBrush");
 
             LoadWeeklyProgressReport();
             ApplyFilters();
