@@ -435,7 +435,7 @@
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition x:Name="InspectorGapColumn" Width="24"/>
+                        <ColumnDefinition x:Name="InspectorGapColumn" Width="20"/>
                         <ColumnDefinition x:Name="InspectorColumn" Width="320"/>
                     </Grid.ColumnDefinitions>
 
@@ -447,7 +447,7 @@
                               BeginningEdit="Grid_BeginningEdit"
                               CellEditEnding="StoreGrid_CellEditEnding">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="68"/>
+                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="64"/>
                             <DataGridTemplateColumn x:Name="CoEditColumn" Header="Co-edit" Width="75" IsReadOnly="True" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -457,12 +457,12 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn x:Name="RegionColumn" Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="64" Visibility="Collapsed"/>
-                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*" MinWidth="260"/>
+                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*" MinWidth="220"/>
                             <DataGridTextColumn x:Name="MallColumn" Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180" Visibility="Collapsed"/>
-                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="City" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135"/>
-                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="200" Width="205"/>
-                            <DataGridTemplateColumn Header="Health" Width="138" IsReadOnly="True">
+                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="130" Width="130"/>
+                            <DataGridTextColumn Header="City" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="150" Width="150"/>
+                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="200" Width="200"/>
+                            <DataGridTemplateColumn Header="Health" MinWidth="140" Width="140" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

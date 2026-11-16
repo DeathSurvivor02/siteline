@@ -226,6 +226,7 @@
             <Setter Property="Padding" Value="8,5"/>
             <Setter Property="MinHeight" Value="32"/>
             <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="IsReadOnly" Value="False"/>
             <Setter Property="Focusable" Value="True"/>
@@ -266,6 +267,7 @@
             <Setter Property="Padding" Value="8,5"/>
             <Setter Property="MinHeight" Value="32"/>
             <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -336,6 +338,7 @@
             <Setter Property="Padding" Value="8,4"/>
             <Setter Property="MinHeight" Value="32"/>
             <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="Template">
@@ -431,8 +434,8 @@
         <!-- ==================== TABCONTROL & TABITEM ==================== -->
         <Style TargetType="TabControl">
             <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="0"/>
         </Style>
 

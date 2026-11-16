@@ -378,9 +378,10 @@ namespace YMInc.StoreDeploymentApp.Views
 
             if (HeaderAddStoreButton != null)
             {
-                HeaderAddStoreButton.Style = _activeTab == NavigationTab.Calendar
-                    ? (Style)FindResource(typeof(Button))
-                    : (Style)FindResource("PrimaryButton");
+                bool isPrimary = _activeTab == NavigationTab.Home || _activeTab == NavigationTab.Stores;
+                HeaderAddStoreButton.Style = isPrimary
+                    ? (Style)FindResource("PrimaryButton")
+                    : (Style)FindResource(typeof(Button));
             }
         }
 
@@ -426,8 +427,7 @@ namespace YMInc.StoreDeploymentApp.Views
             _allStores = await _databaseService.LoadStoresAsync();
             _allWorkItems = await _databaseService.LoadCalendarWorkItemsAsync(_allStores);
 
-            bool isSandbox = _databaseService.ConnectionString.Contains("ym_dummy_db", StringComparison.OrdinalIgnoreCase);
-            string envLabel = isSandbox ? "Sandbox DB" : "Production DB";
+            var (_, envLabel, _, _) = EnvironmentHelper.Resolve(_databaseService.ConnectionString);
             string modeLabel = PresenceService.IsReadOnlyMode ? "read-only" : "live";
             DbStatusText.Text = _databaseService.IsConnected
                 ? $"{envLabel}, {modeLabel}"
@@ -435,15 +435,7 @@ namespace YMInc.StoreDeploymentApp.Views
             DbStatusText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty,
                 _databaseService.IsConnected ? "TextSecondaryBrush" : "StatusRedBrush");
 
-            if (TopWorkspaceBadge != null)
-            {
-                TopWorkspaceBadge.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(isSandbox ? "#5B6470" : "#C42B1C"));
-            }
-            if (TopWorkspaceBadgeText != null)
-            {
-                TopWorkspaceBadgeText.Text = envLabel;
-                TopWorkspaceBadgeText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(isSandbox ? "#5B6470" : "#C42B1C"));
-            }
+            EnvironmentHelper.ApplyBadge(TopWorkspaceBadge, TopWorkspaceBadgeText, _databaseService);
 
             LoadWeeklyProgressReport();
             ApplyFilters();
