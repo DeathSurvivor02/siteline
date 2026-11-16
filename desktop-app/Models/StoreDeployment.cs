@@ -38,6 +38,8 @@ namespace YMInc.StoreDeploymentApp.Models
             get => MallContacted ? "Contacted" : "Not Contacted";
             set => MallContacted = value != null && !value.Contains("Not", StringComparison.OrdinalIgnoreCase) && !value.Equals("No", StringComparison.OrdinalIgnoreCase);
         }
+        public string CityStateDisplay => string.IsNullOrWhiteSpace(StateProvince) ? City : $"{City}, {StateProvince}";
+
         public string PlainRequirementsDisplay => HasRequirements ? "Required" : "Not required";
 
         public string RequirementsStatusDisplay

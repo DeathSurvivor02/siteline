@@ -131,6 +131,7 @@
                                     <MenuItem Header="Reconnect to PostgreSQL" Click="ReconnectButton_Click"/>
                                     <Separator/>
                                     <MenuItem x:Name="ShowRegionColumnMenuItem" Header="Show Region column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
+                                    <MenuItem x:Name="ShowBannerColumnMenuItem" Header="Show Banner column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
                                     <MenuItem x:Name="ShowMallColumnMenuItem" Header="Show Mall / property column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
                                     <MenuItem Header="Pop out current view" Click="PopOutCurrentView_Click"/>
                                     <Separator/>
@@ -447,7 +448,7 @@
                               BeginningEdit="Grid_BeginningEdit"
                               CellEditEnding="StoreGrid_CellEditEnding">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="64"/>
+                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="72"/>
                             <DataGridTemplateColumn x:Name="CoEditColumn" Header="Co-edit" Width="75" IsReadOnly="True" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -457,12 +458,12 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn x:Name="RegionColumn" Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="64" Visibility="Collapsed"/>
-                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*" MinWidth="220"/>
+                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn x:Name="BannerColumn" Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="130" Width="130" Visibility="Collapsed"/>
                             <DataGridTextColumn x:Name="MallColumn" Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180" Visibility="Collapsed"/>
-                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="130" Width="130"/>
                             <DataGridTextColumn Header="City" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="150" Width="150"/>
                             <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="200" Width="200"/>
-                            <DataGridTemplateColumn Header="Health" MinWidth="140" Width="140" IsReadOnly="True">
+                            <DataGridTemplateColumn Header="Health" MinWidth="140" Width="145" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

@@ -147,12 +147,9 @@
                                             <ItemsControl Grid.Row="3" ItemsSource="{Binding DayColumnItems}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
-                                                        <StackPanel Margin="0,0,0,8">
-                                                            <TextBlock FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap">
-                                                                <Run Text="{Binding StoreNumber}"/>
-                                                                <Run Text=" · "/>
-                                                                <Run Text="{Binding ShortActivityName, Mode=OneWay}"/>
-                                                            </TextBlock>
+                                                        <StackPanel Margin="0,0,0,10">
+                                                            <TextBlock Text="{Binding StoreNumber}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                            <TextBlock Text="{Binding ShortActivityName, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                                             <TextBlock Text="{Binding PlainTimeWindow}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                                         </StackPanel>
                                                     </DataTemplate>

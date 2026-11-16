@@ -788,13 +788,19 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 RegionColumn.Visibility = ShowRegionColumnMenuItem.IsChecked ? Visibility.Visible : Visibility.Collapsed;
             }
+            if (BannerColumn != null && ShowBannerColumnMenuItem != null)
+            {
+                BannerColumn.Visibility = ShowBannerColumnMenuItem.IsChecked ? Visibility.Visible : Visibility.Collapsed;
+            }
             if (MallColumn != null && ShowMallColumnMenuItem != null)
             {
                 MallColumn.Visibility = ShowMallColumnMenuItem.IsChecked ? Visibility.Visible : Visibility.Collapsed;
             }
             if (StoresDataGrid != null)
             {
-                bool anyExtra = (RegionColumn?.Visibility == Visibility.Visible) || (MallColumn?.Visibility == Visibility.Visible);
+                bool anyExtra = (RegionColumn?.Visibility == Visibility.Visible) ||
+                                (BannerColumn?.Visibility == Visibility.Visible) ||
+                                (MallColumn?.Visibility == Visibility.Visible);
                 StoresDataGrid.HorizontalScrollBarVisibility = anyExtra ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
             }
         }

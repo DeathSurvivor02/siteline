@@ -88,12 +88,11 @@
                           HorizontalScrollBarVisibility="Disabled"
                           SelectionChanged="MallsGrid_SelectionChanged" CellEditEnding="MallsGrid_CellEditEnding">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Code" Binding="{Binding MallCode, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="96"/>
-                        <DataGridTextColumn Header="Property name" Binding="{Binding PropertyName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="*" MinWidth="220"/>
-                        <DataGridTextColumn Header="City" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="100"/>
-                        <DataGridTextColumn Header="State" Binding="{Binding StateProvince, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="52"/>
-                        <DataGridTextColumn Header="Outreach" Binding="{Binding ContactedDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="92"/>
-                        <DataGridTextColumn Header="Requirements" Binding="{Binding PlainRequirementsDisplay, Mode=OneWay}" Width="105" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Code" Binding="{Binding MallCode, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" MinWidth="104" Width="108"/>
+                        <DataGridTextColumn Header="Property name" Binding="{Binding PropertyName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="*" MinWidth="200"/>
+                        <DataGridTextColumn Header="City" Binding="{Binding CityStateDisplay, Mode=OneWay}" MinWidth="150" Width="155" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Outreach" Binding="{Binding ContactedDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="95"/>
+                        <DataGridTextColumn Header="Requirements" Binding="{Binding PlainRequirementsDisplay, Mode=OneWay}" MinWidth="110" Width="115" IsReadOnly="True"/>
                     </DataGrid.Columns>
                 </DataGrid>
 
