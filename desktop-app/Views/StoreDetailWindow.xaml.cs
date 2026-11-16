@@ -51,7 +51,7 @@ namespace YMInc.StoreDeploymentApp.Views
             }
             else
             {
-                SaveNotificationText.Text = "Read-only mode (SITELINE_READONLY=1)";
+                SaveNotificationText.Text = "Read-only";
             }
 
             Loaded += async (s, e) =>

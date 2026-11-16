@@ -167,7 +167,7 @@
             </TabItem>
 
             <!-- TAB 2: POWER POLES -->
-            <TabItem Header="2. Power Poles">
+            <TabItem Header="Power poles">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
                         <TextBlock Text="WIREMOLD 25DTP-4 CASH WRAP DUAL-CHANNEL FEEDS" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
@@ -232,7 +232,7 @@
             </TabItem>
 
             <!-- TAB 3: CABLING -->
-            <TabItem Header="3. Structured Cabling">
+            <TabItem Header="Structured cabling">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
                         <TextBlock Text="CAT6 PLENUM STRUCTURED CABLING MATRIX" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
@@ -292,7 +292,7 @@
             </TabItem>
 
             <!-- TAB 4: TELECOM WAN -->
-            <TabItem Header="4. WAN Circuits">
+            <TabItem Header="WAN circuits">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
                         <TextBlock Text="DUAL-WAN CARRIER CIRCUIT INVENTORY (DIRECTLY EDITABLE)" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
@@ -345,7 +345,7 @@
             </TabItem>
 
             <!-- TAB 5: MALL RULES -->
-            <TabItem Header="5. Landlord Compliance">
+            <TabItem Header="Landlord compliance">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
@@ -446,7 +446,7 @@
             </TabItem>
 
             <!-- TAB 6: STORE CHANGE HISTORY -->
-            <TabItem Header="6. Change History">
+            <TabItem Header="Change history">
                 <Grid Margin="14,12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -484,10 +484,7 @@
                 <TextBlock x:Name="SaveNotificationText" Grid.Column="0" Text="" FontSize="12" Foreground="{DynamicResource StatusGreenBrush}" VerticalAlignment="Center"/>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="FooterRefreshButton" Content="Refresh" Click="RefreshButton_Click"
-                            Padding="12,0" MinHeight="32" Margin="0,0,8,0" ToolTip="Fetch latest database state"/>
-                    <Button Content="History..." Click="ViewHistoryButton_Click"
-                            Padding="12,0" MinHeight="32" Margin="0,0,8,0"/>
+                    <Button x:Name="FooterRefreshButton" Visibility="Collapsed"/>
                     <Button Content="Close" Click="CloseButton_Click"
                             Padding="12,0" MinHeight="32" Margin="0,0,8,0"/>
                     <Button Content="Save" Click="SaveButton_Click"
