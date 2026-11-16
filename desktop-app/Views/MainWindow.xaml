@@ -42,42 +42,29 @@
         <Border x:Name="SidebarPanel" Grid.Column="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,1,0">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/> <!-- Section 1: Corporate Branding & Environment -->
+                    <RowDefinition Height="Auto"/> <!-- Section 1: App Name & Environment -->
                     <RowDefinition Height="Auto"/> <!-- Section 2: Primary Navigation Items -->
                     <RowDefinition Height="*"/>    <!-- Spacer -->
                     <RowDefinition Height="Auto"/> <!-- Section 3: Operator Footer -->
                 </Grid.RowDefinitions>
 
-                <!-- SECTION 1: CORPORATE BRANDING & SINGLE ENVIRONMENT BADGE -->
-                <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="16,14">
-                    <StackPanel>
-                        <DockPanel Margin="0,0,0,10">
-                            <Border Width="28" Height="28" Background="{DynamicResource AccentBlueBrush}" CornerRadius="4" Margin="0,0,10,0">
-                                <TextBlock Text="YM" Foreground="#FFFFFF" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="11.5"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="YM Inc." FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="Store Deployment" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                            </StackPanel>
-                        </DockPanel>
+                <!-- SECTION 1: PLAIN APP NAME & SMALL ENVIRONMENT BADGE -->
+                <StackPanel Grid.Row="0" Margin="20,20,16,12">
+                    <TextBlock Text="YM Inc. Store Deployment" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
 
-                        <Border x:Name="TopWorkspaceBadge" Background="#FEF2F2" BorderBrush="#C42B1C" BorderThickness="1" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left">
-                            <TextBlock x:Name="TopWorkspaceBadgeText" Text="Production DB" FontSize="11.5" FontWeight="SemiBold" Foreground="#C42B1C"/>
-                        </Border>
-                        <Border x:Name="WorkspaceModePill" Visibility="Collapsed">
-                            <TextBlock x:Name="WorkspaceModePillText" Text=""/>
-                        </Border>
-                        <Border x:Name="TopCollaboratorsBadge" Background="#059669" BorderBrush="#34D399" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,6,0,0" HorizontalAlignment="Left" Visibility="Collapsed">
-                            <TextBlock x:Name="TopCollaboratorsText" Text="Online" FontSize="11.5" FontWeight="SemiBold" Foreground="#FFFFFF"/>
-                        </Border>
-                    </StackPanel>
-                </Border>
+                    <Border x:Name="TopWorkspaceBadge" Background="Transparent" BorderBrush="#C42B1C" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,8,0,0" HorizontalAlignment="Left">
+                        <TextBlock x:Name="TopWorkspaceBadgeText" Text="Production DB" FontSize="12" Foreground="#C42B1C"/>
+                    </Border>
+                    <Border x:Name="WorkspaceModePill" Visibility="Collapsed">
+                        <TextBlock x:Name="WorkspaceModePillText" Text=""/>
+                    </Border>
+                    <Border x:Name="TopCollaboratorsBadge" Background="Transparent" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,6,0,0" HorizontalAlignment="Left" Visibility="Collapsed">
+                        <TextBlock x:Name="TopCollaboratorsText" Text="Online" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </Border>
+                </StackPanel>
 
                 <!-- SECTION 2: PRIMARY NAVIGATION ITEMS (4 DESTINATIONS ONLY) -->
-                <StackPanel Grid.Row="1" Margin="8,14,8,8">
-                    <TextBlock Text="Navigation" Style="{StaticResource SectionLabelTextStyle}" Margin="12,0,0,8"/>
-
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <Button x:Name="NavHomeButton" Click="NavHomeButton_Click" Style="{StaticResource SidebarNavButton}" Content="Overview" Margin="0,2"/>
                     <Button x:Name="NavStoresButton" Click="NavStoresButton_Click" Style="{StaticResource SidebarNavButton}" Content="Store Directory" Margin="0,2"/>
                     <Button x:Name="NavCalendarButton" Click="FiscalCalendarButton_Click" Style="{StaticResource SidebarNavButton}" Content="4-5-4 Calendar" Margin="0,2"/>
@@ -86,24 +73,11 @@
                 </StackPanel>
 
                 <!-- SECTION 3: OPERATOR FOOTER -->
-                <Border Grid.Row="3" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+                <Border Grid.Row="3" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="20,14">
                     <StackPanel>
-                        <StackPanel Margin="0,0,0,10">
-                            <TextBlock x:Name="CurrentUserNameText" Text="Jordan Vance" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
-                            <TextBlock x:Name="CurrentUserRoleBadge" Text="(PM)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="8"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="ThemeToggleButton" Content="Dark" Click="ThemeToggleButton_Click"
-                                    MinHeight="32" FontSize="12" Padding="8,0" ToolTip="Switch between Light and Dark Theme"/>
-                            <Button Grid.Column="2" Content="Sign Out" Click="SignOutButton_Click"
-                                    MinHeight="32" FontSize="12" Padding="8,0" ToolTip="Switch Operator or Sign Out"/>
-                        </Grid>
+                        <TextBlock x:Name="CurrentUserNameText" Text="Jordan Vance" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="CurrentUserRoleBadge" Text="(PM)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,6"/>
+                        <Button Content="Sign out" Click="SignOutButton_Click" Style="{StaticResource TextLinkButton}" HorizontalAlignment="Left" ToolTip="Switch Operator or Sign Out"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -112,59 +86,54 @@
         <!-- ========================================================================= -->
         <!-- COLUMN 1: MAIN CONTENT AREA (TOP BAR + WORKSPACE + STATUS BAR)            -->
         <!-- ========================================================================= -->
-        <Grid Grid.Column="1">
+        <Grid Grid.Column="1" Background="{DynamicResource BgCanvasBrush}">
             <Grid.RowDefinitions>
-                <RowDefinition Height="48"/> <!-- Row 0: Header Bar -->
+                <RowDefinition Height="56"/> <!-- Row 0: Header Bar -->
                 <RowDefinition Height="*"/>   <!-- Row 1: Main Workspace Area -->
                 <RowDefinition Height="28"/>  <!-- Row 2: Bottom Status Bar -->
             </Grid.RowDefinitions>
 
-            <!-- ROW 0: HEADER BAR (BREADCRUMBS, FISCAL WEEK PICKER, PRIMARY & MORE ACTIONS) -->
-            <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="16,8">
+            <!-- ROW 0: ONE-ROW HEADER BAR -->
+            <Border Grid.Row="0" Background="{DynamicResource BgCanvasBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="24,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/> <!-- Contextual Breadcrumbs -->
-                        <ColumnDefinition Width="*"/>    <!-- Centered Fiscal Week Picker -->
-                        <ColumnDefinition Width="Auto"/> <!-- Actions & Save Indicator -->
+                        <ColumnDefinition Width="*"/>    <!-- Page Title -->
+                        <ColumnDefinition Width="Auto"/> <!-- Week Picker + Primary & More -->
                     </Grid.ColumnDefinitions>
 
-                    <!-- Contextual Breadcrumbs -->
-                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="SidebarToggleButton" Content="Menu" Click="SidebarToggle_Click" MinHeight="32" Padding="10,0" Margin="0,0,12,0" FontSize="12" ToolTip="Show / hide sidebar"/>
-                        <TextBlock Text="YM Inc." FontSize="13" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
-                        <TextBlock Text=" / " FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="PageHeaderTitle" Text="Overview" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                    </StackPanel>
+                    <!-- Page Title (20 semibold) -->
+                    <TextBlock x:Name="PageHeaderTitle" Grid.Column="0" Text="Overview" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
 
-                    <!-- Centered Fiscal Week Picker -->
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Fiscal week:" FontSize="12" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <!-- Week Picker + Save (when dirty) + Add Store + More -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Content="&lt;" Click="PrevWeekButton_Click" MinHeight="32" Width="32" Padding="0" Margin="0,0,4,0" ToolTip="Previous Fiscal Week"/>
-                        <ComboBox x:Name="FiscalWeekComboBox" Width="220" Height="32" VerticalContentAlignment="Center"
-                                  FontFamily="{StaticResource MonoFont}" FontSize="12" SelectionChanged="FiscalWeekComboBox_SelectionChanged"/>
-                        <Button Content="&gt;" Click="NextWeekButton_Click" MinHeight="32" Width="32" Padding="0" Margin="4,0,0,0" ToolTip="Next Fiscal Week"/>
-                    </StackPanel>
+                        <ComboBox x:Name="FiscalWeekComboBox" Width="200" Height="32" VerticalContentAlignment="Center"
+                                  FontFamily="{StaticResource SansFont}" FontSize="13" Typography.NumeralAlignment="Tabular" SelectionChanged="FiscalWeekComboBox_SelectionChanged"/>
+                        <Button Content="&gt;" Click="NextWeekButton_Click" MinHeight="32" Width="32" Padding="0" Margin="4,0,16,0" ToolTip="Next Fiscal Week"/>
 
-                    <!-- Save, Primary Add Store, and More Menu -->
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock x:Name="LastSaveStatusText" Text="Saved" FontFamily="{StaticResource MonoFont}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StatusGreenBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                        <Button x:Name="SaveAllButton" Content="Save (Ctrl+S)" Click="SaveAllChangesButton_Click"
-                                MinHeight="32" Padding="12,0" FontSize="13" Margin="0,0,8,0"
-                                ToolTip="Commit all table edits, store specs, and schedules to database (Ctrl+S)"/>
+                        <Button x:Name="SaveAllButton" Content="Save" Click="SaveAllChangesButton_Click"
+                                MinHeight="32" Padding="12,0" FontSize="13" Margin="0,0,8,0" Visibility="Collapsed"
+                                ToolTip="Commit all unsaved edits (Ctrl+S)"/>
                         <Button Content="Add Store" Click="AddNewStoreButton_Click"
                                 Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="14,0" FontSize="13" Margin="0,0,8,0"
                                 ToolTip="Register a new store into the deployment fleet"/>
                         <Button x:Name="ToolsMenuButton" Content="More" Click="ToolsMenuButton_Click"
                                 MinHeight="32" Padding="12,0" FontSize="13"
-                                ToolTip="History, refresh, and roster utilities">
+                                ToolTip="Save, history, theme, and utilities">
                             <Button.ContextMenu>
                                 <ContextMenu x:Name="ToolsContextMenu">
+                                    <MenuItem Header="Save (Ctrl+S)" Click="SaveAllChangesButton_Click"/>
                                     <MenuItem x:Name="HistoryToolbarButton" Header="Change History..." Click="OpenHistoryButton_Click"/>
                                     <MenuItem Header="Refresh Fleet" Click="ReconnectButton_Click"/>
                                     <Separator/>
+                                    <MenuItem x:Name="ThemeToggleMenuItem" Header="Dark theme" Click="ThemeToggleButton_Click"/>
                                     <MenuItem x:Name="ImportRosterButton" Header="Import Store Roster (CSV)..." Click="ImportRosterButton_Click"/>
                                     <MenuItem Header="Reconnect to PostgreSQL" Click="ReconnectButton_Click"/>
+                                    <Separator/>
+                                    <MenuItem x:Name="ShowRegionColumnMenuItem" Header="Show Region column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
+                                    <MenuItem x:Name="ShowMallColumnMenuItem" Header="Show Mall / property column" IsCheckable="True" IsChecked="False" Click="ToggleStoreColumn_Click"/>
+                                    <Separator/>
+                                    <MenuItem Header="About SiteLine..." Click="AboutMenuItem_Click"/>
                                 </ContextMenu>
                             </Button.ContextMenu>
                         </Button>
@@ -172,246 +141,228 @@
                 </Grid>
             </Border>
 
-            <!-- ROW 1: MAIN WORKSPACE AREA -->
-            <Grid Grid.Row="1" Margin="12,10,12,10">
+            <!-- ROW 1: MAIN WORKSPACE AREA (24px PAGE PADDING) -->
+            <Grid Grid.Row="1" Margin="24,20,24,20">
 
                 <!-- ========================================================================= -->
-                <!-- VIEW 1: HOME — PROJECT ROLLOUT SUMMARY                                    -->
+                <!-- VIEW 1: OVERVIEW                                                          -->
                 <!-- ========================================================================= -->
-                <Grid x:Name="HomeDashboardView" Visibility="Visible">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/> <!-- Row 0: 3 Streamlined Metric Cards -->
-                        <RowDefinition Height="Auto"/> <!-- Row 1: Consolidated Progression & Milestones -->
-                        <RowDefinition Height="*"/>    <!-- Row 2: Store Rollout Status DataGrid -->
-                    </Grid.RowDefinitions>
-
-                    <!-- ROW 0: 3 EQUAL, CALM KPI CARDS -->
-                    <Grid Grid.Row="0" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="10"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="10"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Card 1: Fleet Readiness -->
-                        <Border Grid.Column="0" Style="{StaticResource KpiCardStyle}"
-                                MouseLeftButtonUp="KpiCardReadiness_Click"
-                                ToolTip="Click to view certified stores in Store Directory">
-                            <StackPanel>
-                                <TextBlock x:Name="KpiWeekLabel" Text="Week 42 fleet readiness" Style="{StaticResource CaptionTextStyle}"/>
-                                <TextBlock x:Name="KpiOverallPctText" Text="79% Certified" Style="{StaticResource KpiValueTextStyle}" Margin="0,4,0,4"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock x:Name="KpiCertifiedStoresText" Text="158 / 200 stores deployed" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock x:Name="KpiDeltaBadge" Text="+0% vs Wk 41" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StatusGreenBrush}" Margin="8,0,0,0"/>
-                                </StackPanel>
-                                <TextBlock x:Name="KpiWeekDateRangeText" Text="" Visibility="Collapsed"/>
+                <ScrollViewer x:Name="HomeDashboardView" Visibility="Visible" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,24,0">
+                        <!-- ROW 0: ONE SUMMARY LINE UNDER PAGE TITLE -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,32">
+                            <StackPanel Orientation="Horizontal" Cursor="Hand" MouseLeftButtonUp="KpiCardReadiness_Click" Margin="0,0,28,0"
+                                        ToolTip="Click to view live stores in Store Directory">
+                                <TextBlock x:Name="KpiOverallPctText" Text="158" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
+                                <TextBlock x:Name="KpiCertifiedStoresText" Text=" of 200 stores live" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
                             </StackPanel>
-                        </Border>
 
-                        <!-- Card 2: Active In-Flight -->
-                        <Border Grid.Column="2" Style="{StaticResource KpiCardStyle}"
-                                MouseLeftButtonUp="KpiCardFleetStatus_Click"
-                                ToolTip="Click to view in-progress stores in Store Directory">
-                            <StackPanel>
-                                <TextBlock Text="Active in-flight" Style="{StaticResource CaptionTextStyle}"/>
-                                <TextBlock x:Name="KpiInProgressStoresText" Text="34 In Progress" Style="{StaticResource KpiValueTextStyle}" Margin="0,4,0,4"/>
-                                <TextBlock x:Name="KpiWeekTasksText" Text="1 pending • 200 active tasks" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock x:Name="KpiActiveFleetBadge" Text="" Visibility="Collapsed"/>
-                                <TextBlock x:Name="KpiTaskExecPctBadge" Text="" Visibility="Collapsed"/>
-                                <TextBlock x:Name="KpiWeekCategoryBreakdownText" Text="" Visibility="Collapsed"/>
+                            <StackPanel Orientation="Horizontal" Cursor="Hand" MouseLeftButtonUp="KpiCardFleetStatus_Click" Margin="0,0,28,0"
+                                        ToolTip="Click to view in-progress stores in Store Directory">
+                                <TextBlock x:Name="KpiInProgressStoresText" Text="34" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
+                                <TextBlock Text=" in progress" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
                             </StackPanel>
-                        </Border>
 
-                        <!-- Card 3: Exceptions & Blockers -->
-                        <Border Grid.Column="4" Style="{StaticResource KpiCardStyle}"
-                                MouseLeftButtonUp="KpiCardBlockers_Click"
-                                ToolTip="Click to filter critical blockers and escalations in Store Directory">
-                            <StackPanel>
-                                <TextBlock Text="Exceptions &amp; blockers" Style="{StaticResource CaptionTextStyle}"/>
-                                <TextBlock x:Name="KpiBlockedStoresText" Text="7 Blocked" Style="{StaticResource KpiValueTextStyle}" Foreground="{DynamicResource StatusRedBrush}" Margin="0,4,0,4"/>
-                                <TextBlock x:Name="KpiBlockedSubText" Text="Requires landlord / circuit escalation" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
-                                <Border x:Name="KpiBlockerBadgeBorder" Visibility="Collapsed">
-                                    <TextBlock x:Name="KpiBlockerBadgeText" Text=""/>
-                                </Border>
+                            <StackPanel Orientation="Horizontal" Cursor="Hand" MouseLeftButtonUp="KpiCardBlockers_Click"
+                                        ToolTip="Click to view blocked stores in Store Directory">
+                                <TextBlock x:Name="KpiBlockedStoresText" Text="7" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource StatusRedBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
+                                <TextBlock x:Name="KpiBlockedLabelText" Text=" blocked" FontSize="14" Foreground="{DynamicResource StatusRedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
                             </StackPanel>
-                        </Border>
-                    </Grid>
 
-                    <!-- ROW 1: MIDDLE WORKSPACE SPLIT (LEFT: MILESTONES PROGRESSION | RIGHT: SCHEDULED FIELD WORK FEED) -->
-                    <Grid Grid.Row="1" Height="270" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="10"/>
-                            <ColumnDefinition Width="1.25*"/>
-                        </Grid.ColumnDefinitions>
+                            <!-- Hidden compatibility elements -->
+                            <StackPanel Visibility="Collapsed">
+                                <TextBlock x:Name="KpiWeekLabel"/>
+                                <TextBlock x:Name="KpiDeltaBadge"/>
+                                <TextBlock x:Name="KpiWeekDateRangeText"/>
+                                <TextBlock x:Name="KpiWeekTasksText"/>
+                                <TextBlock x:Name="KpiActiveFleetBadge"/>
+                                <TextBlock x:Name="KpiTaskExecPctBadge"/>
+                                <TextBlock x:Name="KpiWeekCategoryBreakdownText"/>
+                                <TextBlock x:Name="KpiBlockedSubText"/>
+                                <Border x:Name="KpiBlockerBadgeBorder"><TextBlock x:Name="KpiBlockerBadgeText"/></Border>
+                            </StackPanel>
+                        </StackPanel>
 
-                        <!-- LEFT: STAGE COMPLETION & INFRASTRUCTURE MILESTONES -->
-                        <Border Grid.Column="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
+                        <!-- ROW 1: PROGRESS BY STAGE + THIS WEEK'S FIELD WORK (32px GAP) -->
+                        <Grid Margin="0,0,0,32">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="32"/>
+                                <ColumnDefinition Width="1.35*"/>
+                            </Grid.ColumnDefinitions>
 
-                                <!-- Section Header -->
-                                <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,6">
-                                    <DockPanel>
-                                        <TextBlock Text="Stage completion &amp; milestones" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="DonutWeekBadgeText" Text="FISCAL WEEK 41" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                    </DockPanel>
-                                </Border>
+                            <!-- LEFT: PROGRESS BY STAGE COMPACT TABLE -->
+                            <StackPanel Grid.Column="0">
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Progress by stage" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="DonutWeekBadgeText" Text="Week 42" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </DockPanel>
 
-                                <!-- 5 Milestones Progress Bars -->
-                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="14,8">
-                                    <StackPanel>
-                                        <!-- Milestone 1: Site Surveys -->
-                                        <DockPanel Margin="0,4,0,4">
-                                            <TextBlock Text="1. Site Surveys" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone1Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
-                                        </DockPanel>
-                                        <ProgressBar x:Name="Milestone1Bar" Height="4" Minimum="0" Maximum="100" Value="80" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
-
-                                        <!-- Milestone 2: Wiremold Power Poles -->
-                                        <DockPanel Margin="0,4,0,4">
-                                            <TextBlock Text="2. Power Poles" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone2Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
-                                        </DockPanel>
-                                        <ProgressBar x:Name="Milestone2Bar" Height="4" Minimum="0" Maximum="100" Value="70" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
-
-                                        <!-- Milestone 3: Cat6 Plenum Cabling -->
-                                        <DockPanel Margin="0,4,0,4">
-                                            <TextBlock Text="3. Cat6 Cabling" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone3Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
-                                        </DockPanel>
-                                        <ProgressBar x:Name="Milestone3Bar" Height="4" Minimum="0" Maximum="100" Value="60" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
-
-                                        <!-- Milestone 4: Dual-WAN Telecom -->
-                                        <DockPanel Margin="0,4,0,4">
-                                            <TextBlock Text="4. Dual-WAN Circuit" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone4Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
-                                        </DockPanel>
-                                        <ProgressBar x:Name="Milestone4Bar" Height="4" Minimum="0" Maximum="100" Value="50" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
-
-                                        <!-- Milestone 5: POS Commissioning & QA -->
-                                        <DockPanel Margin="0,4,0,4">
-                                            <TextBlock Text="5. POS QA &amp; Go-Live" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone5Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
-                                        </DockPanel>
-                                        <ProgressBar x:Name="Milestone5Bar" Height="4" Minimum="0" Maximum="100" Value="45" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0"/>
-                                    </StackPanel>
-                                </ScrollViewer>
-                            </Grid>
-                        </Border>
-
-                        <!-- RIGHT: SELECTED WEEK SCHEDULED FIELD OPERATIONS (CALENDAR DAILY SCHEDULE FEED) -->
-                        <Border Grid.Column="2" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
-
-                                <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,8">
-                                    <DockPanel>
-                                        <TextBlock x:Name="WeekScheduleFeedHeader" Text="Week 42 scheduled field work" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"/>
-                                        <Button Content="Full 4-5-4 Calendar" Click="FiscalCalendarButton_Click"
-                                                MinHeight="28" Padding="10,0" FontSize="12" HorizontalAlignment="Right"
-                                                ToolTip="Open full NRF 4-5-4 fiscal calendar and daily operational board"/>
-                                    </DockPanel>
-                                </Border>
-
-                                <DataGrid x:Name="HomeWeekActivitiesList" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False" BorderThickness="0"
-                                          BeginningEdit="Grid_BeginningEdit" CellEditEnding="ActivityGrid_CellEditEnding">
+                                <DataGrid x:Name="StageProgressGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                          VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Date" Binding="{Binding DateDisplay, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="96" Width="104" FontFamily="{StaticResource MonoFont}"/>
-                                        <DataGridTemplateColumn Header="Type" Width="78" IsReadOnly="True">
+                                        <DataGridTextColumn Header="Stage" Binding="{Binding Stage}" Width="*"/>
+                                        <DataGridTextColumn Header="Done" Binding="{Binding Completed}" Width="64">
+                                            <DataGridTextColumn.HeaderStyle>
+                                                <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Right"/>
+                                                </Style>
+                                            </DataGridTextColumn.HeaderStyle>
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                    <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Total" Binding="{Binding Total}" Width="64">
+                                            <DataGridTextColumn.HeaderStyle>
+                                                <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Right"/>
+                                                </Style>
+                                            </DataGridTextColumn.HeaderStyle>
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                    <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTemplateColumn Header="%" Width="120">
+                                            <DataGridTemplateColumn.HeaderStyle>
+                                                <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Right"/>
+                                                </Style>
+                                            </DataGridTemplateColumn.HeaderStyle>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="{Binding BadgeBgColor}" CornerRadius="2" Padding="4,1" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding ShortTag}" FontFamily="{StaticResource MonoFont}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding BadgeTextColor}"/>
-                                                    </Border>
+                                                    <Grid VerticalAlignment="Center">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="40"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <ProgressBar Grid.Column="0" Height="2" Minimum="0" Maximum="100" Value="{Binding Pct, Mode=OneWay}"
+                                                                     Background="#EEF0F2" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" VerticalAlignment="Center"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding Pct, StringFormat={}{0}%}" HorizontalAlignment="Right"
+                                                                   Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                    </Grid>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridTextColumn Header="Store" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="76" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                                        <DataGridTextColumn Header="Location" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
-                                        <DataGridCheckBoxColumn Header="Done" Binding="{Binding IsCompleted, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="56"/>
-                                        <DataGridTextColumn Header="Technician / vendor" Binding="{Binding TechnicianOrVendor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
-                                        <DataGridTextColumn Header="Notes" Binding="{Binding Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
-                            </Grid>
-                        </Border>
+                            </StackPanel>
 
-                        <!-- Preserved Non-Visual Elements (Maintains Binding Integrity & Zero Code Breaks) -->
-                        <StackPanel Visibility="Collapsed">
-                            <controls:DonutChartControl x:Name="DonutChart" Width="0" Height="0"/>
-                            <TextBlock x:Name="CompletedCountText" Text="0"/>
-                            <TextBlock x:Name="InProgressCountText" Text="0"/>
-                            <TextBlock x:Name="PendingCountText" Text="0"/>
-                            <TextBlock x:Name="BlockedCountText" Text="0"/>
-                            <ItemsControl x:Name="WeekTrendItemsControl"/>
-                        </StackPanel>
-                    </Grid>
+                            <!-- RIGHT: THIS WEEK'S FIELD WORK -->
+                            <StackPanel Grid.Column="2">
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock x:Name="WeekScheduleFeedHeader" Text="This week's field work" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <Button Content="Open calendar" Click="FiscalCalendarButton_Click" Style="{StaticResource TextLinkButton}"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            ToolTip="Open full NRF 4-5-4 fiscal calendar"/>
+                                </DockPanel>
 
-                <!-- ROW 2: NEEDS ATTENTION LIST (BLOCKED STORES & OPEN FIELD WORK, MAX 8 ROWS) -->
-                <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="0">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
+                                <DataGrid x:Name="HomeWeekActivitiesList" MaxHeight="200" AutoGenerateColumns="False" IsReadOnly="True"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Date" Binding="{Binding ShortDateDisplay}" Width="76"/>
+                                        <DataGridTextColumn Header="Store" Binding="{Binding StoreNumber}" Width="68"/>
+                                        <DataGridTextColumn Header="Location" Binding="{Binding StoreName}" Width="*"/>
+                                        <DataGridTextColumn Header="Technician / vendor" Binding="{Binding TechnicianOrVendor}" Width="130"/>
+                                        <DataGridTemplateColumn Header="Done" Width="56" IsReadOnly="True">
+                                            <DataGridTemplateColumn.HeaderStyle>
+                                                <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTemplateColumn.HeaderStyle>
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="✓" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"
+                                                               Visibility="{Binding IsCompleted, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
 
-                        <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="14,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="Needs attention" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="NeedsAttentionSummaryText" Text="Blocked stores and open field work" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            <!-- Preserved Non-Visual Elements -->
+                            <StackPanel Visibility="Collapsed">
+                                <controls:DonutChartControl x:Name="DonutChart" Width="0" Height="0"/>
+                                <TextBlock x:Name="CompletedCountText" Text="0"/>
+                                <TextBlock x:Name="InProgressCountText" Text="0"/>
+                                <TextBlock x:Name="PendingCountText" Text="0"/>
+                                <TextBlock x:Name="BlockedCountText" Text="0"/>
+                                <ItemsControl x:Name="WeekTrendItemsControl"/>
+                                <TextBlock x:Name="Milestone1Text"/><ProgressBar x:Name="Milestone1Bar"/>
+                                <TextBlock x:Name="Milestone2Text"/><ProgressBar x:Name="Milestone2Bar"/>
+                                <TextBlock x:Name="Milestone3Text"/><ProgressBar x:Name="Milestone3Bar"/>
+                                <TextBlock x:Name="Milestone4Text"/><ProgressBar x:Name="Milestone4Bar"/>
+                                <TextBlock x:Name="Milestone5Text"/><ProgressBar x:Name="Milestone5Bar"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- ROW 2: NEEDS ATTENTION (NO BOXES, DOUBLE-CLICK OR ENTER OPENS STORE) -->
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="Needs attention" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock x:Name="NeedsAttentionSummaryText" Text="7 stores blocked, waiting on landlord or union permit" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                     <TextBlock x:Name="ActiveProjectTitleText" Text="" Visibility="Collapsed"/>
                                     <TextBlock x:Name="ActiveProjectSubText" Text="" Visibility="Collapsed"/>
                                 </StackPanel>
-                                <Button Grid.Column="1" Content="View all in Store Directory" Click="NavStoresButton_Click"
-                                        MinHeight="28" Padding="10,0" FontSize="12"
-                                        ToolTip="Open full Store Directory &amp; Property Inspector"/>
-                            </Grid>
-                        </Border>
+                                <Button Content="View all in Store Directory" Click="NavStoresButton_Click" Style="{StaticResource TextLinkButton}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        ToolTip="Open full Store Directory"/>
+                            </DockPanel>
 
-                        <DataGrid x:Name="HomeNeedsAttentionGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
-                                  BorderThickness="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                                  MouseDoubleClick="HomeNeedsAttentionGrid_MouseDoubleClick">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber}" MinWidth="72" Width="80" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                                <DataGridTextColumn Header="Store name" Binding="{Binding StoreName}" Width="200" FontWeight="SemiBold"/>
-                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="140"/>
-                                <DataGridTextColumn Header="Stage / status" Binding="{Binding StatusText}" Width="180"/>
-                                <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*"/>
-                                <DataGridTemplateColumn Header="Action" Width="96" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <Button Content="Inspect" Tag="{Binding}" Click="NeedsAttentionInspectButton_Click" MinHeight="26" Padding="10,0" FontSize="12"/>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
+                            <DataGrid x:Name="HomeNeedsAttentionGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
+                                      MouseDoubleClick="HomeNeedsAttentionGrid_MouseDoubleClick"
+                                      PreviewKeyDown="HomeNeedsAttentionGrid_PreviewKeyDown">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Store #" Width="96">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Ellipse Width="8" Height="8" Fill="{DynamicResource StatusRedBrush}" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="{Binding StoreNumber}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Store name" Binding="{Binding StoreName}" Width="*"/>
+                                    <DataGridTextColumn Header="Stage" Binding="{Binding Stage}" Width="220"/>
+                                    <DataGridTextColumn x:Name="NeedsAttentionDetailColumn" Header="Detail" Binding="{Binding Detail}" Width="*" Visibility="Collapsed"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
 
-                        <TextBlock x:Name="NeedsAttentionEmptyText" Grid.Row="1"
-                                   Text="No blocked stores or open field work for this week."
-                                   FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Visibility="Collapsed"/>
-                    </Grid>
-                </Border>
-            </Grid>
+                            <StackPanel x:Name="OpenFieldWorkSection" Margin="0,20,0,0">
+                                <TextBlock Text="Open field work" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                <DataGrid x:Name="HomeOpenFieldWorkGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
+                                          MouseDoubleClick="HomeOpenFieldWorkGrid_MouseDoubleClick"
+                                          PreviewKeyDown="HomeOpenFieldWorkGrid_PreviewKeyDown">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Date" Binding="{Binding DateText}" Width="84"/>
+                                        <DataGridTextColumn Header="Store" Binding="{Binding StoreNumber}" Width="76"/>
+                                        <DataGridTextColumn Header="Task" Binding="{Binding StatusText}" Width="190"/>
+                                        <DataGridTextColumn Header="Owner" Binding="{Binding Owner}" Width="130"/>
+                                        <DataGridTextColumn Header="Stage" Binding="{Binding Stage}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+
+                            <TextBlock x:Name="NeedsAttentionEmptyText"
+                                       Text="No blocked stores or open field work for this week."
+                                       FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,12,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
 
             <!-- ========================================================================= -->
-            <!-- VIEW 2: STORE DIRECTORY & SPECIFICATIONS (MASTER-DETAIL TABLE + SHEET)    -->
+            <!-- VIEW 2: STORE DIRECTORY                                                   -->
             <!-- ========================================================================= -->
             <Grid x:Name="StoreFleetExplorerView" Visibility="Collapsed">
                 <Grid.RowDefinitions>
@@ -419,127 +370,132 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <!-- Filter Bar -->
-                <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" Padding="12,8" Margin="0,0,0,10">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
-                            <TextBlock Text="Region:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                            <ComboBox x:Name="CountryFilterCombo" SelectionChanged="CountryFilterCombo_SelectionChanged" Width="110" MinHeight="32">
-                                <ComboBoxItem Content="All (US/CA)" Tag="ALL" IsSelected="True"/>
-                                <ComboBoxItem Content="US Stores" Tag="US"/>
-                                <ComboBoxItem Content="CA Stores" Tag="CA"/>
-                            </ComboBox>
-                        </StackPanel>
-
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
-                            <TextBlock Text="Banner:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                            <ComboBox x:Name="BannerFilterCombo" SelectionChanged="BannerFilterCombo_SelectionChanged" Width="150" MinHeight="32">
-                                <ComboBoxItem Content="All Banners" Tag="ALL" IsSelected="True"/>
-                                <ComboBoxItem Content="Charlotte Russe (CR)" Tag="CR"/>
-                                <ComboBoxItem Content="Urban Planet (UP)" Tag="UP"/>
-                                <ComboBoxItem Content="Bluenotes (BN)" Tag="BN"/>
-                                <ComboBoxItem Content="Suzy Shier (SS)" Tag="SS"/>
-                                <ComboBoxItem Content="Sirens (SRN)" Tag="SRN"/>
-                                <ComboBoxItem Content="Rue21 (R21)" Tag="R21"/>
-                                <ComboBoxItem Content="Mandee (M)" Tag="M"/>
-                                <ComboBoxItem Content="West 49 (W49)" Tag="W49"/>
-                            </ComboBox>
-                        </StackPanel>
-
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
-                            <TextBlock Text="Field:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                            <ComboBox x:Name="SearchFieldCombo" SelectionChanged="SearchFieldCombo_SelectionChanged" Width="120" MinHeight="32">
-                                <ComboBoxItem Content="All Columns" Tag="ALL" IsSelected="True"/>
-                                <ComboBoxItem Content="Store #" Tag="STORE_NO"/>
-                                <ComboBoxItem Content="Mall Name" Tag="MALL"/>
-                                <ComboBoxItem Content="Address" Tag="ADDRESS"/>
-                                <ComboBoxItem Content="City / Prov" Tag="CITY"/>
-                                <ComboBoxItem Content="Contact / Phone" Tag="PHONE"/>
-                            </ComboBox>
-                        </StackPanel>
-
-                        <TextBox x:Name="SearchBox" Grid.Column="3" TextChanged="SearchBox_TextChanged" Width="180" MinHeight="32"
-                                 ToolTip="Type to filter store records..."/>
-
-                        <TextBlock x:Name="FilterActiveNotice" Grid.Column="4" Text="Filtered" FontFamily="{StaticResource MonoFont}" FontSize="11"
-                                   Foreground="{DynamicResource AccentBlueBrush}" VerticalAlignment="Center" Margin="8,0,0,0" Visibility="Collapsed"/>
-
-                        <!-- Column 5 is flexible spacer (*) -->
-
-                        <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
-                            <Button Content="➕ Add New Store..." Click="AddNewStoreButton_Click"
-                                    Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="12,0" Margin="0,0,6,0" FontWeight="SemiBold" ToolTip="Register a new store into the deployment fleet"/>
-                            <Button Content="💾 Save Changes" Click="SaveAllChangesButton_Click"
-                                    MinHeight="32" Padding="12,0" Margin="0,0,6,0" ToolTip="Commit table changes to PostgreSQL"/>
-                            <Button Content="🕒 History" Click="OpenHistoryButton_Click"
-                                    MinHeight="32" Padding="10,0" Margin="0,0,6,0" ToolTip="View change audit trail"/>
-                            <Button x:Name="InspectorToggleButton" Content="📋 Details" Click="InspectorToggle_Click" MinHeight="32" Padding="10,0" Margin="0,0,6,0" ToolTip="Show / hide the store property panel"/>
-                            <Button Content="✏️ Edit Selected Store..." Click="InspectSelectedButton_Click"
-                                    MinHeight="32" Padding="12,0" ToolTip="Open technical specifications"/>
-                        </StackPanel>
+                <!-- Filter Bar: Search first, then Region, Banner, Field (no box) -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                    <Grid Width="220" Margin="0,0,12,0">
+                        <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" MinHeight="32"
+                                 ToolTip="Search stores"/>
+                        <TextBlock Text="Search stores" IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,0,0"
+                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                     </Grid>
-                </Border>
 
-                <!-- Master-Detail Split: Left = DataGrid | Right = Structured Property Inspector -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="Region" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="CountryFilterCombo" SelectionChanged="CountryFilterCombo_SelectionChanged" Width="120" MinHeight="32">
+                            <ComboBoxItem Content="All (US/CA)" Tag="ALL" IsSelected="True"/>
+                            <ComboBoxItem Content="US Stores" Tag="US"/>
+                            <ComboBoxItem Content="CA Stores" Tag="CA"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="Banner" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="BannerFilterCombo" SelectionChanged="BannerFilterCombo_SelectionChanged" Width="155" MinHeight="32">
+                            <ComboBoxItem Content="All Banners" Tag="ALL" IsSelected="True"/>
+                            <ComboBoxItem Content="Charlotte Russe (CR)" Tag="CR"/>
+                            <ComboBoxItem Content="Urban Planet (UP)" Tag="UP"/>
+                            <ComboBoxItem Content="Bluenotes (BN)" Tag="BN"/>
+                            <ComboBoxItem Content="Suzy Shier (SS)" Tag="SS"/>
+                            <ComboBoxItem Content="Sirens (SRN)" Tag="SRN"/>
+                            <ComboBoxItem Content="Rue21 (R21)" Tag="R21"/>
+                            <ComboBoxItem Content="Mandee (M)" Tag="M"/>
+                            <ComboBoxItem Content="West 49 (W49)" Tag="W49"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="Search in" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="SearchFieldCombo" SelectionChanged="SearchFieldCombo_SelectionChanged" Width="130" MinHeight="32">
+                            <ComboBoxItem Content="All Columns" Tag="ALL" IsSelected="True"/>
+                            <ComboBoxItem Content="Store #" Tag="STORE_NO"/>
+                            <ComboBoxItem Content="Mall Name" Tag="MALL"/>
+                            <ComboBoxItem Content="Address" Tag="ADDRESS"/>
+                            <ComboBoxItem Content="City / Prov" Tag="CITY"/>
+                            <ComboBoxItem Content="Contact / Phone" Tag="PHONE"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <TextBlock x:Name="FilterActiveNotice" Text="Filtered" FontSize="12"
+                               Foreground="{DynamicResource AccentBlueBrush}" VerticalAlignment="Center" Margin="4,0,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <!-- Master-Detail Split: Left = DataGrid | Right = Plain Store Panel -->
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition x:Name="InspectorGapColumn" Width="10"/>
-                        <ColumnDefinition x:Name="InspectorColumn" Width="350"/>
+                        <ColumnDefinition x:Name="InspectorGapColumn" Width="24"/>
+                        <ColumnDefinition x:Name="InspectorColumn" Width="320"/>
                     </Grid.ColumnDefinitions>
 
                     <DataGrid x:Name="StoresDataGrid" Grid.Column="0" AutoGenerateColumns="False" IsReadOnly="False"
+                              HorizontalScrollBarVisibility="Disabled"
                               RowStyle="{StaticResource StoreDataGridRowStyle}"
                               SelectionChanged="StoresDataGrid_SelectionChanged"
                               MouseDoubleClick="StoresDataGrid_MouseDoubleClick"
                               BeginningEdit="Grid_BeginningEdit"
                               CellEditEnding="StoreGrid_CellEditEnding">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="84" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                            <DataGridTemplateColumn Header="Co-edit" Width="75" IsReadOnly="True">
+                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="76"/>
+                            <DataGridTemplateColumn x:Name="CoEditColumn" Header="Co-edit" Width="75" IsReadOnly="True" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="3" Padding="4,1" Margin="2,0"
-                                                Visibility="{Binding HasCollaborator, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}"
-                                                ToolTip="Active teammate currently co-editing this store">
-                                            <TextBlock Text="{Binding ActiveCollaboratorPill}" FontFamily="{StaticResource MonoFont}" FontSize="9" FontWeight="Bold" Foreground="#1E40AF"/>
-                                        </Border>
+                                        <TextBlock Text="{Binding ActiveCollaboratorPill}" FontSize="12" Foreground="{DynamicResource AccentBlueBrush}"
+                                                   Visibility="{Binding HasCollaborator, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="60" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="185"/>
-                            <DataGridTextColumn Header="City, st/prov" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="Power poles" Binding="{Binding PowerPoleSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="115"/>
-                            <DataGridTextColumn Header="Cabling" Binding="{Binding CablingSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135"/>
-                            <DataGridTextColumn Header="WAN circuits" Binding="{Binding CircuitSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="95"/>
-                            <DataGridTextColumn Header="Health" Binding="{Binding OverallHealth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="Target open" Binding="{Binding TargetOpenDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="96" Width="110" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTemplateColumn Header="Record" Width="90" IsReadOnly="True">
+                            <DataGridTextColumn x:Name="RegionColumn" Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="64" Visibility="Collapsed"/>
+                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn x:Name="MallColumn" Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180" Visibility="Collapsed"/>
+                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135"/>
+                            <DataGridTextColumn Header="City" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="165"/>
+                            <DataGridTemplateColumn Header="Health" Width="130" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Content="Specs..." Tag="{Binding}" Click="RowOpenSpecsButton_Click" Padding="8,2" FontSize="11"/>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="8" Height="8" Margin="0,0,6,0">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding OverallHealth}" Value="Critical Blocker">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Setter Property="Fill" Value="{DynamicResource StatusRedBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding OverallHealth}" Value="Blocked">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Setter Property="Fill" Value="{DynamicResource StatusRedBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding OverallHealth}" Value="At Risk">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Setter Property="Fill" Value="{DynamicResource StatusAmberBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                            <TextBlock Text="{Binding OverallHealth}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <!-- Right Property Inspector Panel -->
-                    <Border x:Name="InspectorPanel" Grid.Column="2" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1">
+                    <!-- Right Store Panel (no card box, store name as heading, 24px right padding, wrapped values) -->
+                    <Border x:Name="InspectorPanel" Grid.Column="2" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1,0,0,0" Padding="20,0,24,0">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -547,94 +503,66 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,8">
-                                <Grid>
-                                    <Button Content="✕" Click="InspectorToggle_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Width="24" Height="24" Padding="0" ToolTip="Hide panel"/>
-                                    <StackPanel Margin="0,0,30,0">
-                                    <TextBlock Text="SELECTED STORE PROPERTY SHEET" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                    <TextBlock x:Name="InspectorStoreTitle" Text="Select a Store" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,1" TextWrapping="Wrap"/>
-                                    <TextBlock x:Name="InspectorStoreSubtitle" Text="—" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
+                            <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                                <TextBlock x:Name="InspectorStoreTitle" Text="Select a store" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="InspectorStoreSubtitle" Text="—" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
 
-                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="12,10">
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Mall Property:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorMallText" Grid.Column="1" Text="—" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                        </Grid>
-                                    </Border>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Street Address:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorAddressText" Grid.Column="1" Text="—" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                        </Grid>
-                                    </Border>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Delivery Window:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorDeliveryText" Grid.Column="1" Text="—" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                        </Grid>
-                                    </Border>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Site Survey:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorSurveyText" Grid.Column="1" Text="—" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                        </Grid>
-                                    </Border>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Power Poles:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorPolesText" Grid.Column="1" Text="—" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                        </Grid>
-                                    </Border>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Low-Volt Cabling:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorCablingText" Grid.Column="1" Text="—" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                        </Grid>
-                                    </Border>
-                                    <Border BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="0,5">
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Primary WAN:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="InspectorCircuitsText" Grid.Column="1" Text="—" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F6CBD"/>
-                                        </Grid>
-                                    </Border>
+                                    <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Mall property" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorMallText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Street address" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorAddressText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Delivery window" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorDeliveryText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Site survey" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorSurveyText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Power poles" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorPolesText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Low-volt cabling" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorCablingText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Primary WAN" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="InspectorCircuitsText" Grid.Column="1" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    </Grid>
 
-                                    <TextBlock Text="FIELD NOTES / WEEKLY SUMMARY:" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,10,0,4"/>
-                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" Padding="8,6">
-                                        <TextBlock x:Name="InspectorSummaryNoteText" Text="—" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                                    </Border>
+                                    <TextBlock Text="Notes" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="InspectorSummaryNoteText" Text="—" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <Border Grid.Row="2" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,1,0,0" Padding="12,8">
-                                <StackPanel>
-                                    <Grid Margin="0,0,0,6">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Button Grid.Column="0" Content="Cabling" Click="InspectorCabling_Click" MinHeight="28" Padding="4,0" Margin="0,0,3,0" FontSize="12" ToolTip="Open Structured Cabling specs directly"/>
-                                        <Button Grid.Column="1" Content="Circuits" Click="InspectorCircuits_Click" MinHeight="28" Padding="4,0" Margin="3,0,3,0" FontSize="12" ToolTip="Open Dual Circuits specs directly"/>
-                                        <Button Grid.Column="2" Content="Poles" Click="InspectorPoles_Click" MinHeight="28" Padding="4,0" Margin="3,0,0,0" FontSize="12" ToolTip="Open Power Poles specs directly"/>
-                                    </Grid>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="6"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Button Grid.Column="0" Content="Full Store Specifications..." Click="InspectSelectedButton_Click"
-                                                Style="{StaticResource PrimaryButton}" MinHeight="32" HorizontalAlignment="Stretch"/>
-                                        <Button Grid.Column="2" Content="Mall Rules..." Click="InspectorMallRules_Click"
-                                                MinHeight="32" Padding="10,0" FontSize="12" ToolTip="Inspect landlord compliance rules for this property"/>
-                                    </Grid>
+                            <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Button Content="Cabling" Click="InspectorCabling_Click" Style="{StaticResource TextLinkButton}" Margin="0,0,16,0" ToolTip="Open Structured Cabling specs"/>
+                                    <Button Content="Circuits" Click="InspectorCircuits_Click" Style="{StaticResource TextLinkButton}" Margin="0,0,16,0" ToolTip="Open Dual Circuits specs"/>
+                                    <Button Content="Poles" Click="InspectorPoles_Click" Style="{StaticResource TextLinkButton}" Margin="0,0,16,0" ToolTip="Open Power Poles specs"/>
+                                    <Button Content="History" Click="OpenHistoryButton_Click" Style="{StaticResource TextLinkButton}" ToolTip="View change history"/>
                                 </StackPanel>
-                            </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Open store" Click="InspectSelectedButton_Click"
+                                            Style="{StaticResource PrimaryButton}" MinHeight="32" HorizontalAlignment="Stretch"/>
+                                    <Button Grid.Column="2" Content="Landlord rules" Click="InspectorMallRules_Click"
+                                            MinHeight="32" Padding="12,0" FontSize="13" ToolTip="Inspect landlord compliance rules for this property"/>
+                                </Grid>
+                            </StackPanel>
                         </Grid>
                     </Border>
                 </Grid>
@@ -656,27 +584,14 @@
         </Grid>
 
         <!-- ==================== ROW 2: BOTTOM STATUS BAR ==================== -->
-        <Border Grid.Row="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,1,0,0" Padding="12,0">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="DB Status:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,6,0"/>
-                    <TextBlock x:Name="DbStatusText" Text="Connected" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StatusGreenBrush}"/>
-                    <TextBlock Text="  |  " Foreground="{DynamicResource TextMutedBrush}"/>
-                    <TextBlock x:Name="SelectionStatusText" Text="Ready" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0"/>
-                    <TextBlock Text="  |  " Foreground="{DynamicResource TextMutedBrush}"/>
-                </StackPanel>
-
-                <TextBlock x:Name="WeekNarrativeText" Grid.Column="2" Text="Ready" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-
-                <TextBlock Grid.Column="3" Text="NRF 4-5-4 Calendar Active  |  YM Inc. Enterprise Build 2.6" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
-            </Grid>
+        <Border Grid.Row="2" Background="{DynamicResource BgCanvasBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="24,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="DbStatusText" Text="Connected" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,16,0"/>
+                <TextBlock x:Name="LastSaveStatusText" Text="Saved" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,16,0"/>
+                <TextBlock x:Name="StatusWeekText" Text="Week 42" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,16,0"/>
+                <TextBlock x:Name="SelectionStatusText" Text="" Visibility="Collapsed"/>
+                <TextBlock x:Name="WeekNarrativeText" Text="" Visibility="Collapsed"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Grid>

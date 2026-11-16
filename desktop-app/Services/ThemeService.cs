@@ -14,7 +14,7 @@ namespace YMInc.StoreDeploymentApp.Services
         public static bool IsDarkTheme { get; private set; }
 
         public static string CurrentThemeLabel => IsDarkTheme ? "Dark Theme" : "Light Theme";
-        public static string ToggleButtonText => IsDarkTheme ? "☀ Light Theme" : "🌙 Dark Theme";
+        public static string ToggleButtonText => IsDarkTheme ? "Light theme" : "Dark theme";
 
         public static event EventHandler? ThemeChanged;
 
@@ -103,10 +103,10 @@ namespace YMInc.StoreDeploymentApp.Services
             }
             else
             {
-                SetBrushResource(res, "BgCanvasBrush", "#F5F6F8");
+                SetBrushResource(res, "BgCanvasBrush", "#FFFFFF");
                 SetBrushResource(res, "BgPanelBrush", "#FFFFFF");
-                SetBrushResource(res, "BgHeaderBrush", "#F5F6F8");
-                SetBrushResource(res, "BgSubtleBrush", "#F9FAFB");
+                SetBrushResource(res, "BgHeaderBrush", "#FAFAFA");
+                SetBrushResource(res, "BgSubtleBrush", "#F5F6F8");
                 SetBrushResource(res, "BorderLineBrush", "#E3E6EA");
                 SetBrushResource(res, "BorderLightBrush", "#EEF0F2");
                 SetBrushResource(res, "AccentBlueBrush", "#0F6CBD");
@@ -127,7 +127,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 SetBrushResource(res, "InputBgBrush", "#FFFFFF");
                 SetBrushResource(res, "InputReadOnlyBgBrush", "#F5F6F8");
                 SetBrushResource(res, "GridRowAltBrush", "#FFFFFF");
-                SetBrushResource(res, "GridRowHoverBrush", "#F5F6F8");
+                SetBrushResource(res, "GridRowHoverBrush", "#E8F1FB");
                 SetBrushResource(res, "GridRowSelectedBrush", "#E8F1FB");
                 SetBrushResource(res, "GridRowSelectedTextBrush", "#111827");
                 SetBrushResource(res, SystemColors.WindowBrushKey, "#FFFFFF");

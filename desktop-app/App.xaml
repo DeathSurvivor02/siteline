@@ -4,10 +4,10 @@
              StartupUri="Views/LoginWindow.xaml">
     <Application.Resources>
         <!-- ==================== ENTERPRISE DESKTOP PALETTE (LIGHT / DARK THEME DYNAMIC) ==================== -->
-        <SolidColorBrush x:Key="BgCanvasBrush" Color="#F5F6F8"/>
+        <SolidColorBrush x:Key="BgCanvasBrush" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="BgPanelBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="BgHeaderBrush" Color="#F5F6F8"/>
-        <SolidColorBrush x:Key="BgSubtleBrush" Color="#F9FAFB"/>
+        <SolidColorBrush x:Key="BgHeaderBrush" Color="#FAFAFA"/>
+        <SolidColorBrush x:Key="BgSubtleBrush" Color="#F5F6F8"/>
         <SolidColorBrush x:Key="BorderStandardBrush" Color="#EEF0F2"/>
         <SolidColorBrush x:Key="BorderLineBrush" Color="#E3E6EA"/>
         <SolidColorBrush x:Key="BorderLightBrush" Color="#EEF0F2"/>
@@ -29,7 +29,7 @@
         <SolidColorBrush x:Key="InputBgBrush" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="InputReadOnlyBgBrush" Color="#F5F6F8"/>
         <SolidColorBrush x:Key="GridRowAltBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="GridRowHoverBrush" Color="#F5F6F8"/>
+        <SolidColorBrush x:Key="GridRowHoverBrush" Color="#E8F1FB"/>
         <SolidColorBrush x:Key="GridRowSelectedBrush" Color="#E8F1FB"/>
         <SolidColorBrush x:Key="GridRowSelectedTextBrush" Color="#111827"/>
 
@@ -170,6 +170,37 @@
             <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="9,4"/>
+        </Style>
+
+        <!-- ==================== TEXT LINK BUTTON ==================== -->
+        <Style x:Key="TextLinkButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBlueBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock x:Name="LinkText"
+                                   Text="{TemplateBinding Content}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   FontFamily="{TemplateBinding FontFamily}"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   VerticalAlignment="Center"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="LinkText" Property="TextDecorations" Value="Underline"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <!-- ==================== SIDEBAR / NAV TAB BUTTON ==================== -->
@@ -463,15 +494,16 @@
             <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderThickness" Value="0,1,0,1"/>
             <Setter Property="AlternationCount" Value="1"/>
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
             <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderLightBrush}"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
-            <Setter Property="RowHeight" Value="36"/>
-            <Setter Property="ColumnHeaderHeight" Value="36"/>
+            <Setter Property="RowHeight" Value="32"/>
+            <Setter Property="ColumnHeaderHeight" Value="32"/>
             <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
             <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
             <Setter Property="SelectionMode" Value="Single"/>
             <Setter Property="SelectionUnit" Value="FullRow"/>
             <Setter Property="CanUserAddRows" Value="False"/>
@@ -481,7 +513,7 @@
         </Style>
 
         <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="{DynamicResource BgHeaderBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource SectionLabelBrush}"/>
             <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
             <Setter Property="FontSize" Value="12"/>
@@ -525,7 +557,7 @@
             <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Style.Triggers>
                 <Trigger Property="ItemsControl.AlternationIndex" Value="1">
@@ -533,12 +565,10 @@
                 </Trigger>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background" Value="{DynamicResource GridRowHoverBrush}"/>
-                    <Setter Property="BorderBrush" Value="#93C5FD"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
                     <Setter Property="Background" Value="{DynamicResource GridRowSelectedBrush}"/>
                     <Setter Property="Foreground" Value="{DynamicResource GridRowSelectedTextBrush}"/>
-                    <Setter Property="BorderBrush" Value="#3B82F6"/>
                 </Trigger>
                 <MultiTrigger>
                     <MultiTrigger.Conditions>
@@ -546,7 +576,6 @@
                         <Condition Property="IsMouseOver" Value="True"/>
                     </MultiTrigger.Conditions>
                     <Setter Property="Background" Value="{DynamicResource GridRowHoverBrush}"/>
-                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBlueBrush}"/>
                 </MultiTrigger>
             </Style.Triggers>
         </Style>

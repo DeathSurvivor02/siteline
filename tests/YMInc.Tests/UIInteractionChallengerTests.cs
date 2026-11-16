@@ -161,14 +161,14 @@ namespace YMInc.Tests
                 // Inspect Operator Profile Details
                 var userText = (TextBlock)mainWindow.FindName("CurrentUserNameText");
                 var roleText = (TextBlock)mainWindow.FindName("CurrentUserRoleBadge");
-                var themeBtn = (Button)mainWindow.FindName("ThemeToggleButton");
+                var themeItem = (MenuItem)mainWindow.FindName("ThemeToggleMenuItem");
 
                 Assert.NotNull(userText);
                 Assert.NotNull(roleText);
-                Assert.NotNull(themeBtn);
+                Assert.NotNull(themeItem);
 
                 Assert.Equal("Jordan Vance", userText.Text);
-                Assert.Contains("PM", roleText.Text);
+                Assert.Equal("Project Manager", roleText.Text);
 
                 mainWindow.Close();
             });
