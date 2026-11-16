@@ -426,8 +426,13 @@ namespace YMInc.StoreDeploymentApp.Views
             _allStores = await _databaseService.LoadStoresAsync();
             _allWorkItems = await _databaseService.LoadCalendarWorkItemsAsync(_allStores);
 
-            DbStatusText.Text = _databaseService.StatusMessage;
-            DbStatusText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TextPrimaryBrush");
+            string modeLabel = PresenceService.IsReadOnlyMode ? "Read-Only" : "Live";
+            string envLabel = _databaseService.ConnectionString.Contains("ym_dummy_db", StringComparison.OrdinalIgnoreCase) ? "Sandbox DB" : "Production DB";
+            DbStatusText.Text = _databaseService.IsConnected
+                ? $"Connected ({modeLabel}) • {envLabel}"
+                : $"Disconnected • {envLabel}";
+            DbStatusText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty,
+                _databaseService.IsConnected ? "StatusGreenBrush" : "StatusRedBrush");
 
             LoadWeeklyProgressReport();
             ApplyFilters();
@@ -448,7 +453,7 @@ namespace YMInc.StoreDeploymentApp.Views
             DonutChart.Report = report;
 
             WeekNarrativeText.Text = report.WeekNarrative;
-            if (KpiWeekLabel != null) KpiWeekLabel.Text = $"WEEK {report.FiscalWeek} FLEET READINESS";
+            if (KpiWeekLabel != null) KpiWeekLabel.Text = $"Week {report.FiscalWeek} fleet readiness";
             if (KpiOverallPctText != null) KpiOverallPctText.Text = $"{report.OverallProgressPct}% Certified";
             if (KpiWeekDateRangeText != null) KpiWeekDateRangeText.Text = $"NRF Week {report.FiscalWeek} ({report.WeekDateRange})";
 
@@ -528,7 +533,7 @@ namespace YMInc.StoreDeploymentApp.Views
 
             WeekTrendItemsControl.ItemsSource = report.WeeklyHistoryTrend;
 
-            WeekScheduleFeedHeader.Text = $"WEEK {report.FiscalWeek} SCHEDULED FIELD WORK ({report.WeekDateRange})";
+            WeekScheduleFeedHeader.Text = $"Week {report.FiscalWeek} scheduled field work ({report.WeekDateRange})";
             if (report.WeekActivities.Count > 0)
             {
                 HomeWeekActivitiesList.ItemsSource = report.WeekActivities;
@@ -796,9 +801,9 @@ namespace YMInc.StoreDeploymentApp.Views
                 if (HomeSelectedStoreCablingText != null) HomeSelectedStoreCablingText.Text = store.CablingSummary;
                 if (HomeSelectedStorePolesText != null) HomeSelectedStorePolesText.Text = store.PowerPoleSummary;
 
-                if (DbStatusText != null)
+                if (SelectionStatusText != null)
                 {
-                    DbStatusText.Text = $"Selected Store #{store.StoreNumber} ({store.StoreName}) — Stage: {store.OperationalStatus} | Health: {store.OverallHealth}";
+                    SelectionStatusText.Text = $"Store #{store.StoreNumber} ({store.StoreName}) — {store.OperationalStatus} | {store.OverallHealth}";
                 }
 
                 if (StoresDataGrid != null && StoresDataGrid.SelectedItem != store)
@@ -939,9 +944,9 @@ namespace YMInc.StoreDeploymentApp.Views
                     ? "No field summary recorded."
                     : store.TechnicalSummaryNote;
 
-                if (DbStatusText != null)
+                if (SelectionStatusText != null)
                 {
-                    DbStatusText.Text = $"Selected Store #{store.StoreNumber} ({store.StoreName}) — Stage: {store.OperationalStatus} | Health: {store.OverallHealth}";
+                    SelectionStatusText.Text = $"Store #{store.StoreNumber} ({store.StoreName}) — {store.OperationalStatus} | {store.OverallHealth}";
                 }
 
                 if (HomeStoresPreviewGrid != null && HomeStoresPreviewGrid.SelectedItem != store)

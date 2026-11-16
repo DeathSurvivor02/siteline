@@ -82,7 +82,7 @@
 
                 <!-- SECTION 2: PRIMARY NAVIGATION ITEMS -->
                 <StackPanel Grid.Row="1" Margin="10,12,10,6">
-                    <TextBlock Text="NAVIGATION" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="8,0,0,6"/>
+                    <TextBlock Text="Navigation" Style="{StaticResource SectionLabelTextStyle}" Margin="8,0,0,6"/>
 
                     <Button x:Name="NavHomeButton" Click="NavHomeButton_Click" Height="36" Margin="0,2" HorizontalContentAlignment="Left" Padding="12,0" Cursor="Hand">
                         <StackPanel Orientation="Horizontal">
@@ -117,7 +117,7 @@
                 <!-- SECTION 3: QUICK FLEET ACTIONS -->
                 <StackPanel Grid.Row="2" Margin="10,8,10,6">
                     <Separator Background="{DynamicResource BorderLightBrush}" Margin="4,0,4,10"/>
-                    <TextBlock Text="FLEET ACTIONS" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="8,0,0,6"/>
+                    <TextBlock Text="Fleet actions" Style="{StaticResource SectionLabelTextStyle}" Margin="8,0,0,6"/>
 
                     <Button Content="➕  Add Store" Click="AddNewStoreButton_Click"
                             Style="{StaticResource PrimaryButton}" Height="34" Margin="0,2" Padding="12,0" HorizontalContentAlignment="Left"
@@ -313,7 +313,7 @@
                                 <!-- Section Header -->
                                 <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,6">
                                     <DockPanel>
-                                        <TextBlock Text="STAGE COMPLETION &amp; MILESTONES" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Stage completion &amp; milestones" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"/>
                                         <TextBlock x:Name="DonutWeekBadgeText" Text="FISCAL WEEK 41" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </Border>
@@ -380,8 +380,8 @@
                                 <DataGrid x:Name="HomeWeekActivitiesList" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False" BorderThickness="0"
                                           BeginningEdit="Grid_BeginningEdit" CellEditEnding="ActivityGrid_CellEditEnding">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="DATE" Binding="{Binding DateDisplay, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="85" FontFamily="{StaticResource MonoFont}"/>
-                                        <DataGridTemplateColumn Header="TYPE" Width="78" IsReadOnly="True">
+                                        <DataGridTextColumn Header="Date" Binding="{Binding DateDisplay, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="96" Width="104" FontFamily="{StaticResource MonoFont}"/>
+                                        <DataGridTemplateColumn Header="Type" Width="78" IsReadOnly="True">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="{Binding BadgeBgColor}" CornerRadius="2" Padding="4,1" HorizontalAlignment="Left">
@@ -390,11 +390,11 @@
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridTextColumn Header="STORE" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="65" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                                        <DataGridTextColumn Header="LOCATION" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
-                                        <DataGridCheckBoxColumn Header="DONE" Binding="{Binding IsCompleted, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="45"/>
-                                        <DataGridTextColumn Header="TECHNICIAN / VENDOR" Binding="{Binding TechnicianOrVendor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
-                                        <DataGridTextColumn Header="NOTES" Binding="{Binding Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                        <DataGridTextColumn Header="Store" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="76" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
+                                        <DataGridTextColumn Header="Location" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
+                                        <DataGridCheckBoxColumn Header="Done" Binding="{Binding IsCompleted, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="56"/>
+                                        <DataGridTextColumn Header="Technician / vendor" Binding="{Binding TechnicianOrVendor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                                        <DataGridTextColumn Header="Notes" Binding="{Binding Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </Grid>
@@ -427,7 +427,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Text="STORE ROLLOUT ROSTER" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"
+                                    <TextBlock Text="Store rollout roster" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"
                                                ToolTip="Hover to preview, click to inspect, double-click for specs"/>
                                     <TextBlock x:Name="ActiveProjectTitleText" Text="" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="8,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                     <TextBlock x:Name="ActiveProjectSubText" Text="" Visibility="Collapsed"/>
@@ -450,8 +450,8 @@
                                   MouseDoubleClick="HomeStoresPreviewGrid_MouseDoubleClick"
                                   BeginningEdit="Grid_BeginningEdit" CellEditEnding="StoreGrid_CellEditEnding">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="STORE #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="75" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                                <DataGridTemplateColumn Header="CO-EDIT" Width="75" IsReadOnly="True">
+                                <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="78" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
+                                <DataGridTemplateColumn Header="Co-edit" Width="75" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="3" Padding="4,1" Margin="2,0"
@@ -462,18 +462,18 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="BANNER" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
-                                <DataGridTextColumn Header="STORE NAME" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160" FontWeight="SemiBold"/>
-                                <DataGridTextColumn Header="MALL / PROPERTY" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180"/>
-                                <DataGridTextColumn Header="CITY / PROV" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
-                                <DataGridTextColumn Header="RGN" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="48" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTextColumn Header="STAGE" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160"/>
-                                <DataGridTextColumn Header="POWER POLES" Binding="{Binding PowerPoleSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTextColumn Header="CABLING" Binding="{Binding CablingSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTextColumn Header="CIRCUITS" Binding="{Binding CircuitSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="95" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTextColumn Header="HEALTH" Binding="{Binding OverallHealth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontWeight="Bold"/>
-                                <DataGridTextColumn Header="TARGET OPEN" Binding="{Binding TargetOpenDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="105" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTemplateColumn Header="RECORD" Width="75" IsReadOnly="True">
+                                <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                                <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180"/>
+                                <DataGridTextColumn Header="City / prov" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
+                                <DataGridTextColumn Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="60" FontFamily="{StaticResource MonoFont}"/>
+                                <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160"/>
+                                <DataGridTextColumn Header="Power poles" Binding="{Binding PowerPoleSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                                <DataGridTextColumn Header="Cabling" Binding="{Binding CablingSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170"/>
+                                <DataGridTextColumn Header="Circuits" Binding="{Binding CircuitSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="95"/>
+                                <DataGridTextColumn Header="Health" Binding="{Binding OverallHealth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Target open" Binding="{Binding TargetOpenDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="96" Width="105" FontFamily="{StaticResource MonoFont}"/>
+                                <DataGridTemplateColumn Header="Record" Width="75" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Button Content="Specs..." Tag="{Binding}" Click="RowOpenSpecsButton_Click" Padding="6,2" FontSize="11"/>
@@ -678,8 +678,8 @@
                               BeginningEdit="Grid_BeginningEdit"
                               CellEditEnding="StoreGrid_CellEditEnding">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="STORE #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="84" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                            <DataGridTemplateColumn Header="CO-EDIT" Width="75" IsReadOnly="True">
+                            <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="84" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
+                            <DataGridTemplateColumn Header="Co-edit" Width="75" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="3" Padding="4,1" Margin="2,0"
@@ -690,18 +690,18 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="RGN" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="52" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="BANNER" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="STORE NAME" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="MALL / PROPERTY" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="185"/>
-                            <DataGridTextColumn Header="CITY, ST/PROV" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="STAGE" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
-                            <DataGridTextColumn Header="POWER POLES" Binding="{Binding PowerPoleSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="115" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="CABLING" Binding="{Binding CablingSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="WAN CIRCUITS" Binding="{Binding CircuitSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="95" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="HEALTH" Binding="{Binding OverallHealth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontWeight="Bold"/>
-                            <DataGridTextColumn Header="TARGET OPEN" Binding="{Binding TargetOpenDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTemplateColumn Header="RECORD" Width="90" IsReadOnly="True">
+                            <DataGridTextColumn Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="60" FontFamily="{StaticResource MonoFont}"/>
+                            <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+                            <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="185"/>
+                            <DataGridTextColumn Header="City, st/prov" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+                            <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+                            <DataGridTextColumn Header="Power poles" Binding="{Binding PowerPoleSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="115"/>
+                            <DataGridTextColumn Header="Cabling" Binding="{Binding CablingSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="135"/>
+                            <DataGridTextColumn Header="WAN circuits" Binding="{Binding CircuitSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="95"/>
+                            <DataGridTextColumn Header="Health" Binding="{Binding OverallHealth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="Target open" Binding="{Binding TargetOpenDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="96" Width="110" FontFamily="{StaticResource MonoFont}"/>
+                            <DataGridTemplateColumn Header="Record" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Content="Specs..." Tag="{Binding}" Click="RowOpenSpecsButton_Click" Padding="8,2" FontSize="11"/>
@@ -830,8 +830,10 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="DB Status:" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,5,0"/>
-                    <TextBlock x:Name="DbStatusText" Text="Connected" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="#15803D"/>
+                    <TextBlock Text="DB Status:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="DbStatusText" Text="Connected" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StatusGreenBrush}"/>
+                    <TextBlock Text="  |  " Foreground="{DynamicResource TextMutedBrush}"/>
+                    <TextBlock x:Name="SelectionStatusText" Text="Ready" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0"/>
                     <TextBlock Text="  |  " Foreground="{DynamicResource TextMutedBrush}"/>
                 </StackPanel>
 

@@ -4,45 +4,96 @@
              StartupUri="Views/LoginWindow.xaml">
     <Application.Resources>
         <!-- ==================== ENTERPRISE DESKTOP PALETTE (LIGHT / DARK THEME DYNAMIC) ==================== -->
-        <SolidColorBrush x:Key="BgCanvasBrush" Color="#F3F4F6"/>
+        <SolidColorBrush x:Key="BgCanvasBrush" Color="#F5F6F8"/>
         <SolidColorBrush x:Key="BgPanelBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="BgHeaderBrush" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="BgHeaderBrush" Color="#F5F6F8"/>
         <SolidColorBrush x:Key="BgSubtleBrush" Color="#F9FAFB"/>
-        <SolidColorBrush x:Key="BorderStandardBrush" Color="#F3F4F6"/>
-        <SolidColorBrush x:Key="BorderLineBrush" Color="#D1D5DB"/>
-        <SolidColorBrush x:Key="BorderLightBrush" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="BorderStandardBrush" Color="#EEF0F2"/>
+        <SolidColorBrush x:Key="BorderLineBrush" Color="#E3E6EA"/>
+        <SolidColorBrush x:Key="BorderLightBrush" Color="#EEF0F2"/>
         <SolidColorBrush x:Key="AccentBlueBrush" Color="#0F6CBD"/>
-        <SolidColorBrush x:Key="AccentBlueHoverBrush" Color="#115EA3"/>
-        <SolidColorBrush x:Key="TabSelectedHoverBrush" Color="#E0EEFA"/>
+        <SolidColorBrush x:Key="AccentBlueHoverBrush" Color="#0C5AA0"/>
+        <SolidColorBrush x:Key="TabSelectedHoverBrush" Color="#E8F1FB"/>
         <SolidColorBrush x:Key="TextPrimaryBrush" Color="#111827"/>
-        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#4B5563"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5B6470"/>
         <SolidColorBrush x:Key="TextMutedBrush" Color="#6B7280"/>
+        <SolidColorBrush x:Key="SectionLabelBrush" Color="#5B6470"/>
+        <SolidColorBrush x:Key="StatusGreenBrush" Color="#107C10"/>
+        <SolidColorBrush x:Key="StatusAmberBrush" Color="#9D5D00"/>
+        <SolidColorBrush x:Key="StatusRedBrush" Color="#C42B1C"/>
+        <SolidColorBrush x:Key="PillBgBrush" Color="#EEF0F2"/>
+        <SolidColorBrush x:Key="PillTextBrush" Color="#374151"/>
         <SolidColorBrush x:Key="ControlBgBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="ControlHoverBrush" Color="#EBF3FC"/>
-        <SolidColorBrush x:Key="ControlPressedBrush" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="ControlHoverBrush" Color="#E8F1FB"/>
+        <SolidColorBrush x:Key="ControlPressedBrush" Color="#E3E6EA"/>
         <SolidColorBrush x:Key="InputBgBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="InputReadOnlyBgBrush" Color="#F3F4F6"/>
-        <SolidColorBrush x:Key="GridRowAltBrush" Color="#F9FAFB"/>
-        <SolidColorBrush x:Key="GridRowHoverBrush" Color="#DCEEFE"/>
-        <SolidColorBrush x:Key="GridRowSelectedBrush" Color="#DBEAFE"/>
-        <SolidColorBrush x:Key="GridRowSelectedTextBrush" Color="#1E3A8A"/>
+        <SolidColorBrush x:Key="InputReadOnlyBgBrush" Color="#F5F6F8"/>
+        <SolidColorBrush x:Key="GridRowAltBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="GridRowHoverBrush" Color="#F5F6F8"/>
+        <SolidColorBrush x:Key="GridRowSelectedBrush" Color="#E8F1FB"/>
+        <SolidColorBrush x:Key="GridRowSelectedTextBrush" Color="#111827"/>
 
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <FontFamily x:Key="MonoFont">Consolas, Cascadia Mono, Segoe UI</FontFamily>
-        <FontFamily x:Key="SansFont">Segoe UI</FontFamily>
+        <FontFamily x:Key="MonoFont">Consolas, Cascadia Mono</FontFamily>
+        <FontFamily x:Key="SansFont">Segoe UI Variable, Segoe UI</FontFamily>
+
+        <!-- ==================== TYPOGRAPHY SCALE ==================== -->
+        <Style x:Key="PageTitleTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        </Style>
+
+        <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        </Style>
+
+        <Style x:Key="CaptionTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        </Style>
+
+        <Style x:Key="SectionLabelTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource SectionLabelBrush}"/>
+        </Style>
+
+        <Style x:Key="KpiValueTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        </Style>
+
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+        </Style>
 
         <!-- ==================== STANDARD BUTTON ==================== -->
         <Style TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource ControlBgBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="12,0"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -52,7 +103,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="2"
+                                CornerRadius="4"
                                 Padding="{TemplateBinding Padding}"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
@@ -77,9 +128,9 @@
 
         <!-- ==================== PRIMARY ACTION BUTTON ==================== -->
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Background" Value="#0F6CBD"/>
+            <Setter Property="Background" Value="{DynamicResource AccentBlueBrush}"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="BorderBrush" Value="#0D5CA6"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBlueBrush}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -90,7 +141,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="2"
+                                CornerRadius="4"
                                 Padding="{TemplateBinding Padding}"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
@@ -126,9 +177,10 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,5"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
 
@@ -411,14 +463,14 @@
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="AlternationCount" Value="2"/>
-            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="AlternationCount" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
             <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderLightBrush}"/>
-            <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource BorderLightBrush}"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
-            <Setter Property="RowHeight" Value="34"/>
-            <Setter Property="ColumnHeaderHeight" Value="34"/>
-            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="RowHeight" Value="36"/>
+            <Setter Property="ColumnHeaderHeight" Value="36"/>
+            <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="SelectionMode" Value="Single"/>
             <Setter Property="SelectionUnit" Value="FullRow"/>
             <Setter Property="CanUserAddRows" Value="False"/>
@@ -429,13 +481,13 @@
 
         <Style TargetType="DataGridColumnHeader">
             <Setter Property="Background" Value="{DynamicResource BgHeaderBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SectionLabelBrush}"/>
             <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
-            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
-            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>

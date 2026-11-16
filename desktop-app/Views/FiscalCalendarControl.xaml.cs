@@ -273,7 +273,7 @@ namespace YMInc.StoreDeploymentApp.Views
                 .OrderBy(d => d.CalendarDate)
                 .ToList();
             DayCardsItemsControl.ItemsSource = displayList;
-            RecordCountText.Text = $"Showing {displayList.Count} days ({_allWorkItems.Count} scheduled work orders)";
+            RecordCountText.Text = $"{displayList.Count} days, {_allWorkItems.Count} scheduled";
 
             // Update Ledger Tab
             var matchedWorkItems = displayList.SelectMany(d => d.WorkItems).OrderBy(w => w.DateIso).ToList();

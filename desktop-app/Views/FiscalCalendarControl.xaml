@@ -147,10 +147,14 @@
                 <!-- Col 1: Selected Week Task Completion Bar -->
                 <Border Grid.Column="1" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,1,0" Padding="0,0,16,0" Margin="0,0,16,0">
                     <StackPanel VerticalAlignment="Center">
-                        <DockPanel Margin="0,0,0,4">
-                            <TextBlock Text="Week Work Order Completion" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock x:Name="BannerTaskCountText" Text="6 / 8 Completed (75%)" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBlueBrush}" HorizontalAlignment="Right"/>
-                        </DockPanel>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Week work order completion" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Column="1" x:Name="BannerTaskCountText" Text="6 / 8 Completed (75%)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBlueBrush}" HorizontalAlignment="Right"/>
+                        </Grid>
                         <ProgressBar x:Name="BannerWeekTaskBar" Height="6" Minimum="0" Maximum="100" Value="75" Background="{DynamicResource BgSubtleBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0"/>
                         <TextBlock x:Name="BannerWeekNarrative" Text="Active TTU &amp; circuit turn-up execution across scheduled sites." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
@@ -247,7 +251,7 @@
                         <TextBox x:Name="SearchBox" Grid.Column="4" TextChanged="SearchBox_TextChanged"
                                  MinHeight="32" ToolTip="Search by date, store #, TTU, circuit, technician, or holiday..."/>
 
-                        <TextBlock x:Name="RecordCountText" Grid.Column="5" Text="Loading..." FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        <TextBlock x:Name="RecordCountText" Grid.Column="5" Text="Loading..." FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="10,0,0,0"/>
                     </Grid>
                 </Border>
 
@@ -362,15 +366,15 @@
                         <Grid Background="{DynamicResource BgCanvasBrush}">
                             <DataGrid x:Name="WorkItemsDataGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" MouseDoubleClick="WorkItemsDataGrid_MouseDoubleClick">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="DATE" Binding="{Binding DateIso}" Width="95" FontFamily="{StaticResource MonoFont}"/>
-                                    <DataGridTextColumn Header="NRF WK" Binding="{Binding FiscalWeek}" Width="70" FontFamily="{StaticResource MonoFont}"/>
-                                    <DataGridTextColumn Header="STORE #" Binding="{Binding StoreNumber}" Width="85" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                                    <DataGridTextColumn Header="STORE NAME" Binding="{Binding StoreName}" Width="1.5*"/>
-                                    <DataGridTextColumn Header="WORK TYPE" Binding="{Binding ActivityType}" Width="150" FontWeight="SemiBold"/>
-                                    <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="105"/>
-                                    <DataGridTextColumn Header="VENDOR / TECH" Binding="{Binding TechnicianOrVendor}" Width="140"/>
-                                    <DataGridTextColumn Header="WINDOW" Binding="{Binding TimeWindow}" Width="120" FontFamily="{StaticResource MonoFont}"/>
-                                    <DataGridTextColumn Header="SCOPE &amp; NOTES" Binding="{Binding Notes}" Width="2*"/>
+                                    <DataGridTextColumn Header="Date" Binding="{Binding DateIso}" MinWidth="96" Width="104" FontFamily="{StaticResource MonoFont}"/>
+                                    <DataGridTextColumn Header="NRF wk" Binding="{Binding FiscalWeek}" Width="70" FontFamily="{StaticResource MonoFont}"/>
+                                    <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber}" MinWidth="72" Width="85" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
+                                    <DataGridTextColumn Header="Store name" Binding="{Binding StoreName}" Width="1.5*"/>
+                                    <DataGridTextColumn Header="Work type" Binding="{Binding ActivityType}" Width="150" FontWeight="SemiBold"/>
+                                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="105"/>
+                                    <DataGridTextColumn Header="Vendor / tech" Binding="{Binding TechnicianOrVendor}" Width="140"/>
+                                    <DataGridTextColumn Header="Window" Binding="{Binding TimeWindow}" Width="120" FontFamily="{StaticResource MonoFont}"/>
+                                    <DataGridTextColumn Header="Scope &amp; notes" Binding="{Binding Notes}" Width="2*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>
@@ -391,7 +395,7 @@
                     <Border Grid.Row="0" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="14,10">
                         <DockPanel>
                             <StackPanel>
-                                <TextBlock Text="SELECTED DATE WORK ORDERS" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="Selected date work orders" Style="{StaticResource SectionLabelTextStyle}"/>
                                 <TextBlock x:Name="SelectedDayHeadingText" Text="Sunday, Oct 11, 2026" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0"/>
                                 <TextBlock x:Name="SelectedDaySubHeadingText" Text="NRF Week 41 • Day 1" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                             </StackPanel>
@@ -453,7 +457,7 @@
                     <!-- 3. New Work Order Form -->
                     <Border Grid.Row="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="14,10">
                         <StackPanel>
-                            <TextBlock Text="ADD WORK ORDER TO SELECTED DATE" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="Add work order to selected date" Style="{StaticResource SectionLabelTextStyle}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
 
                             <Grid Margin="0,0,0,6">
                                 <Grid.ColumnDefinitions>
