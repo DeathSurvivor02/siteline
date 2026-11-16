@@ -17,25 +17,41 @@ namespace YMInc.StoreDeploymentApp.Views
         private string _countryFilter = "ALL";
         private string _requirementsFilter = "ALL";
         private string _searchQuery = string.Empty;
+        private bool _isLoading = false;
 
         public MallRulesControl()
         {
             InitializeComponent();
             Loaded += async (s, e) =>
             {
-                await LoadMallsAsync();
+                if (_allMalls.Count == 0)
+                {
+                    await LoadMallsAsync();
+                }
             };
         }
 
         public async Task LoadMallsAsync()
         {
-            CountSummaryText.Text = "Loading mall properties from database...";
-            _allMalls = (await _databaseService.LoadMallsAsync()).OrderBy(m => m.PropertyName).ToList();
-            ApplyFilters();
-
-            if (_allMalls.Count > 0 && MallsGrid.SelectedItem == null)
+            if (_isLoading) return;
+            _isLoading = true;
+            try
             {
-                MallsGrid.SelectedIndex = 0;
+                if (_allMalls.Count == 0)
+                {
+                    CountSummaryText.Text = "Loading mall properties from database...";
+                }
+                _allMalls = (await _databaseService.LoadMallsAsync()).OrderBy(m => m.PropertyName).ToList();
+                ApplyFilters();
+
+                if (_allMalls.Count > 0 && MallsGrid.SelectedItem == null)
+                {
+                    MallsGrid.SelectedIndex = 0;
+                }
+            }
+            finally
+            {
+                _isLoading = false;
             }
         }
 
