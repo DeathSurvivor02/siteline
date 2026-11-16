@@ -48,7 +48,8 @@ async function run() {
       '005_views.sql',
       '006_app_users_auth.sql',
       '007_realtime_sync.sql',
-      '008_collaborative_presence.sql'
+      '008_collaborative_presence.sql',
+      '009_user_password_reset_token.sql'
     ];
 
     for (const file of migrationFiles) {

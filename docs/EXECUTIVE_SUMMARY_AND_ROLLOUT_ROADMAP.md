@@ -47,7 +47,7 @@
 
 ### 1.1 Executive Mandate & Enterprise Context
 
-YM Inc. is one of North America's largest privately held multi-banner retail fashion conglomerates, operating an active commercial fleet of **376 brick-and-mortar retail stores across 13 apparel banners** spanning all ten Canadian provinces and prominent United States retail markets:
+YM Inc. is one of North America's largest privately held multi-banner retail fashion conglomerates. While the overall corporate enterprise encompasses an aggregate footprint of **800+ physical storefronts and retail leases** across its historical acquisitions, the active Track A deployment modernization program scopes an active commercial fleet of **376 brick-and-mortar retail stores across 13 apparel banners** spanning all ten Canadian provinces and prominent United States retail markets:
 
 - **Tier 1 Flagship & High-Volume Banners (158 Stores):** Urban Planet (78 stores, 12,000–25,000 sq ft), Bluenotes (55 stores, 4,500–7,000 sq ft), West 49 (25 stores, 3,500–5,500 sq ft).
 - **Tier 2 Specialty Banners (112 Stores):** Suzy Shier (42 stores), Sirens (38 stores), Le Château (12 stores), Forever 21 (8 stores), Urban Kids (8 stores), Stitches / Urban Behavior / Other (4 stores).

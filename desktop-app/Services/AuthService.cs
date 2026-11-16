@@ -10,42 +10,12 @@ namespace YMInc.StoreDeploymentApp.Services
     {
         private static readonly DatabaseService _dbService = new();
 
-        // Local offline fallback team users (pre-hashed with Salt & Pepper)
-        private static readonly List<User> InternalTeamUsers = new();
+        // Secure session cache for users who have previously authenticated against the live database
+        private static readonly Dictionary<string, User> _authenticatedSessionCache = new(StringComparer.OrdinalIgnoreCase);
 
         static AuthService()
         {
-            InitializeOfflineTeam();
-        }
-
-        private static void InitializeOfflineTeam()
-        {
-            var rawUsers = new[]
-            {
-                (1, "pm", "Marcus Vance", "mvance@yminc.ca", "pm123", UserRole.PM),
-                (2, "pa", "Claire Tremblay", "ctremblay@yminc.ca", "pa123", UserRole.PA),
-                (3, "ps1", "Terry O'Connor", "toconnor@yminc.ca", "ps123", UserRole.PS1),
-                (4, "ps2", "Danielle Levy", "dlevy@yminc.com", "ps2123", UserRole.PS2),
-                (5, "ps3", "Hector Ruiz", "hruiz@yminc.com", "ps3123", UserRole.PS3),
-                (6, "ps4", "Sarah Jenkins", "sjenkins@yminc.ca", "ps4123", UserRole.PS4)
-            };
-
-            foreach (var (id, username, name, email, pass, role) in rawUsers)
-            {
-                PasswordSecurityService.HashNewPassword(pass, out string salt, out string hash);
-                InternalTeamUsers.Add(new User
-                {
-                    UserId = id,
-                    Username = username,
-                    FullName = name,
-                    Email = email,
-                    PasswordHash = hash,
-                    PasswordSalt = salt,
-                    Iterations = 100_000,
-                    IsActive = true,
-                    Role = role
-                });
-            }
+            // Zero hardcoded credentials or demo accounts in production binaries
         }
 
         public static User? CurrentUser { get; private set; }
@@ -84,6 +54,11 @@ namespace YMInc.StoreDeploymentApp.Services
                     {
                         _ = _dbService.RecordUserLoginAsync(dbUser.UserId);
                         CurrentUser = dbUser;
+                        // Cache authenticated identity for scoped offline resilience during network dropouts
+                        _authenticatedSessionCache[cleanUsername] = dbUser;
+                        if (!string.IsNullOrWhiteSpace(dbUser.Email))
+                            _authenticatedSessionCache[dbUser.Email] = dbUser;
+
                         return (true, "Authentication successful (Verified via Neon PostgreSQL).", dbUser);
                     }
                     else
@@ -98,12 +73,8 @@ namespace YMInc.StoreDeploymentApp.Services
                 // Database query failed; fall through to offline cache
             }
 
-            // 2. Offline fallback authentication using Salt & Pepper
-            var localUser = InternalTeamUsers.FirstOrDefault(u =>
-                u.Username.Equals(cleanUsername, StringComparison.OrdinalIgnoreCase) ||
-                u.Email.Equals(cleanUsername, StringComparison.OrdinalIgnoreCase));
-
-            if (localUser != null)
+            // 2. Offline fallback authentication for previously authenticated session only
+            if (_authenticatedSessionCache.TryGetValue(cleanUsername, out var localUser))
             {
                 bool localValid = PasswordSecurityService.VerifyPassword(
                     password,
@@ -114,11 +85,11 @@ namespace YMInc.StoreDeploymentApp.Services
                 if (localValid)
                 {
                     CurrentUser = localUser;
-                    return (true, "Authentication successful (Offline Mode).", localUser);
+                    return (true, "Authentication successful (Offline Cached Session).", localUser);
                 }
             }
 
-            return (false, "Invalid credentials. Please verify your team user ID and password.", null);
+            return (false, "Invalid credentials. Please verify your corporate username and password.", null);
         }
 
         /// <summary>
@@ -137,13 +108,18 @@ namespace YMInc.StoreDeploymentApp.Services
         }
 
         /// <summary>
-        /// Resets a user's password in the database using Salt and Pepper cryptography.
+        /// Resets a user's password in the database using Salt and Pepper cryptography with account ownership verification.
         /// </summary>
-        public static async Task<(bool Success, string Message)> ResetPasswordAsync(string usernameOrEmail, string newPassword)
+        public static async Task<(bool Success, string Message)> ResetPasswordAsync(string usernameOrEmail, string verificationSecret, string newPassword)
         {
             if (string.IsNullOrWhiteSpace(usernameOrEmail))
             {
                 return (false, "Please enter your username or registered corporate email.");
+            }
+
+            if (string.IsNullOrWhiteSpace(verificationSecret))
+            {
+                return (false, "Please enter your current password or an authorized IT reset token to establish account ownership.");
             }
 
             if (!PasswordSecurityService.ValidatePassword(newPassword, out var validationError))
@@ -151,51 +127,25 @@ namespace YMInc.StoreDeploymentApp.Services
                 return (false, validationError);
             }
 
-            // 1. Attempt database password reset
             try
             {
-                var result = await _dbService.ResetUserPasswordAsync(usernameOrEmail, newPassword);
+                var result = await _dbService.ResetUserPasswordAsync(usernameOrEmail, verificationSecret, newPassword);
                 if (result.Success)
                 {
-                    // Update local offline cache in case offline mode is used later
-                    UpdateLocalPasswordCache(usernameOrEmail, newPassword);
-                    return result;
+                    // Invalidate or update local cache if present
+                    if (_authenticatedSessionCache.TryGetValue(usernameOrEmail.Trim(), out var cached))
+                    {
+                        PasswordSecurityService.HashNewPassword(newPassword, out string salt, out string hash);
+                        cached.PasswordHash = hash;
+                        cached.PasswordSalt = salt;
+                    }
                 }
+                return result;
             }
             catch (Exception ex)
             {
-                // If DB failed, attempt offline cache if DB is offline
-                if (UpdateLocalPasswordCache(usernameOrEmail, newPassword))
-                {
-                    return (true, "Password updated in local cache (Offline Mode).");
-                }
                 return (false, $"Failed to reset password: {ex.Message}");
             }
-
-            // If DB returned not found, check offline cache
-            if (UpdateLocalPasswordCache(usernameOrEmail, newPassword))
-            {
-                return (true, "Password reset successfully in local cache.");
-            }
-
-            return (false, "No account was found matching the username or email provided.");
-        }
-
-        private static bool UpdateLocalPasswordCache(string usernameOrEmail, string newPassword)
-        {
-            var user = InternalTeamUsers.FirstOrDefault(u =>
-                u.Username.Equals(usernameOrEmail.Trim(), StringComparison.OrdinalIgnoreCase) ||
-                u.Email.Equals(usernameOrEmail.Trim(), StringComparison.OrdinalIgnoreCase));
-
-            if (user != null)
-            {
-                PasswordSecurityService.HashNewPassword(newPassword, out string salt, out string hash);
-                user.PasswordHash = hash;
-                user.PasswordSalt = salt;
-                return true;
-            }
-
-            return false;
         }
 
         public static void Logout()
@@ -203,6 +153,6 @@ namespace YMInc.StoreDeploymentApp.Services
             CurrentUser = null;
         }
 
-        public static IReadOnlyList<User> GetInternalTeam() => InternalTeamUsers.AsReadOnly();
+        public static IReadOnlyList<User> GetInternalTeam() => _authenticatedSessionCache.Values.Distinct().ToList().AsReadOnly();
     }
 }

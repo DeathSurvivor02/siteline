@@ -57,6 +57,11 @@ async function populateFiscalCalendar() {
 
   let totalInserted = 0;
 
+  await client.query('BEGIN');
+  const values = [];
+  const params = [];
+  let pIdx = 1;
+
   for (const fy of FISCAL_YEAR_STARTS) {
     let currentDate = new Date(fy.start);
     let fiscalWeek = 1;
@@ -72,27 +77,32 @@ async function populateFiscalCalendar() {
           const holiday = getHoliday(dateStr);
           const isHoliday = holiday !== null;
 
-          const query = `
-            INSERT INTO fiscal_calendar (
-              calendar_date, fiscal_year, fiscal_quarter, fiscal_month,
-              fiscal_week, day_of_fiscal_week, is_holiday, holiday_name
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-            ON CONFLICT (calendar_date) DO UPDATE SET
-              fiscal_year = EXCLUDED.fiscal_year,
-              fiscal_quarter = EXCLUDED.fiscal_quarter,
-              fiscal_month = EXCLUDED.fiscal_month,
-              fiscal_week = EXCLUDED.fiscal_week,
-              day_of_fiscal_week = EXCLUDED.day_of_fiscal_week,
-              is_holiday = EXCLUDED.is_holiday,
-              holiday_name = EXCLUDED.holiday_name;
-          `;
-
-          await client.query(query, [
-            dateStr, fy.year, fiscalQuarter, fiscalMonth,
-            fiscalWeek, dayOfWeek, isHoliday, holiday
-          ]);
-
+          values.push(`($${pIdx}, $${pIdx + 1}, $${pIdx + 2}, $${pIdx + 3}, $${pIdx + 4}, $${pIdx + 5}, $${pIdx + 6}, $${pIdx + 7})`);
+          params.push(dateStr, fy.year, fiscalQuarter, fiscalMonth, fiscalWeek, dayOfWeek, isHoliday, holiday);
+          pIdx += 8;
           totalInserted++;
+
+          if (values.length >= 100) {
+            const query = `
+              INSERT INTO fiscal_calendar (
+                calendar_date, fiscal_year, fiscal_quarter, fiscal_month,
+                fiscal_week, day_of_fiscal_week, is_holiday, holiday_name
+              ) VALUES ${values.join(', ')}
+              ON CONFLICT (calendar_date) DO UPDATE SET
+                fiscal_year = EXCLUDED.fiscal_year,
+                fiscal_quarter = EXCLUDED.fiscal_quarter,
+                fiscal_month = EXCLUDED.fiscal_month,
+                fiscal_week = EXCLUDED.fiscal_week,
+                day_of_fiscal_week = EXCLUDED.day_of_fiscal_week,
+                is_holiday = EXCLUDED.is_holiday,
+                holiday_name = EXCLUDED.holiday_name;
+            `;
+            await client.query(query, params);
+            values.length = 0;
+            params.length = 0;
+            pIdx = 1;
+          }
+
           // Next day
           currentDate.setUTCDate(currentDate.getUTCDate() + 1);
         }
@@ -100,6 +110,26 @@ async function populateFiscalCalendar() {
       }
     }
   }
+
+  if (values.length > 0) {
+    const query = `
+      INSERT INTO fiscal_calendar (
+        calendar_date, fiscal_year, fiscal_quarter, fiscal_month,
+        fiscal_week, day_of_fiscal_week, is_holiday, holiday_name
+      ) VALUES ${values.join(', ')}
+      ON CONFLICT (calendar_date) DO UPDATE SET
+        fiscal_year = EXCLUDED.fiscal_year,
+        fiscal_quarter = EXCLUDED.fiscal_quarter,
+        fiscal_month = EXCLUDED.fiscal_month,
+        fiscal_week = EXCLUDED.fiscal_week,
+        day_of_fiscal_week = EXCLUDED.day_of_fiscal_week,
+        is_holiday = EXCLUDED.is_holiday,
+        holiday_name = EXCLUDED.holiday_name;
+    `;
+    await client.query(query, params);
+  }
+
+  await client.query('COMMIT');
 
   console.log(`Successfully generated and loaded ${totalInserted} fiscal calendar days.`);
 

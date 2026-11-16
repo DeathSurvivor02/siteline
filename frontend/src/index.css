@@ -1,13 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root,
+html.light {
+  --ops-bg: #faf9f8;
+  --ops-surface: #ffffff;
+  --ops-surface-elevated: #f3f2f1;
+  --ops-border: #e1dfdd;
+  --ops-border-strong: #c8c6c4;
+  --ops-text: #242424;
+  --ops-text-muted: #605e5c;
+  --fluent-accent: #0078D4;
+  --fluent-accent-hover: #106EBE;
+  font-family: var(--font-sans);
+  color-scheme: light;
+}
+
+html.dark {
+  --ops-bg: #141414;
+  --ops-surface: #1f1f1f;
+  --ops-surface-elevated: #292929;
+  --ops-border: #2e2e2e;
+  --ops-border-strong: #3d3d3d;
+  --ops-text: #f5f5f5;
+  --ops-text-muted: #a19f9d;
+  --fluent-accent: #0078D4;
+  --fluent-accent-hover: #106EBE;
   color-scheme: dark;
 }
 
 body {
   margin: 0;
-  background-color: #0b0f17;
-  color: #e2e8f0;
+  background-color: var(--ops-bg);
+  color: var(--ops-text);
   min-height: 100vh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* High-density operations table & numeric alignment */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for command center */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ops-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ops-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4459;
 }

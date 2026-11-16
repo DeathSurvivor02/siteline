@@ -17,7 +17,15 @@ namespace YMInc.StoreDeploymentApp.Views
         private List<StoreDeployment> _allStores = new();
         private List<CalendarWorkItem> _allWorkItems = new();
         private int _currentWeek = 42;
-        private bool _isShowingHome = true;
+        public enum NavigationTab
+        {
+            Home,
+            Stores,
+            Calendar,
+            Compliance
+        }
+
+        private NavigationTab _activeTab = NavigationTab.Home;
         private string? _selectedSliceFilter;
         private string _countryFilter = "ALL";
         private string _bannerFilter = "ALL";
@@ -268,11 +276,20 @@ namespace YMInc.StoreDeploymentApp.Views
             Dispatcher.BeginInvoke(new Action(() => ThemeService.ApplyThemeToWindow(this)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
+        public void OpenLandlordComplianceWindow(string? mallCodeToSelect = null)
+        {
+            NavigateToTab(NavigationTab.Compliance);
+            if (!string.IsNullOrEmpty(mallCodeToSelect) && EmbeddedMallRulesControl != null)
+            {
+                EmbeddedMallRulesControl.SelectMall(mallCodeToSelect);
+            }
+        }
+
         private void UpdateThemeButtonLabel()
         {
             if (ThemeToggleButton != null)
             {
-                ThemeToggleButton.Content = ThemeService.ToggleButtonText;
+                ThemeToggleButton.Content = ThemeService.IsDarkTheme ? "☀ Light" : "🌙 Dark";
             }
         }
 
@@ -294,18 +311,32 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void ApplyWorkspaceChrome()
         {
-            WorkspaceModePill.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DBEAFE"));
-            WorkspaceModePill.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F6CBD"));
-            WorkspaceModePillText.Text = "LIVE DB";
-            WorkspaceModePillText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E3A8A"));
+            if (WorkspaceModePill != null)
+            {
+                WorkspaceModePill.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DBEAFE"));
+                WorkspaceModePill.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F6CBD"));
+            }
+            if (WorkspaceModePillText != null)
+            {
+                WorkspaceModePillText.Text = "LIVE DB";
+                WorkspaceModePillText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E3A8A"));
+            }
 
-            ActiveProjectTitleText.Text = "[Environment: Production Database (PostgreSQL / Corporate Roster)]";
-            ActiveProjectSubText.Text = "Primary deployment database";
+            if (ActiveProjectTitleText != null)
+                ActiveProjectTitleText.Text = "[Environment: Production Database (PostgreSQL / Corporate Roster)]";
+            if (ActiveProjectSubText != null)
+                ActiveProjectSubText.Text = "Primary deployment database";
 
-            TopWorkspaceBadge.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0C5596"));
-            TopWorkspaceBadge.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#62ABF5"));
-            TopWorkspaceBadgeText.Text = "ENVIRONMENT: PRODUCTION DB";
-            TopWorkspaceBadgeText.Foreground = Brushes.White;
+            if (TopWorkspaceBadge != null)
+            {
+                TopWorkspaceBadge.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0C5596"));
+                TopWorkspaceBadge.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#62ABF5"));
+            }
+            if (TopWorkspaceBadgeText != null)
+            {
+                TopWorkspaceBadgeText.Text = "PROD DB";
+                TopWorkspaceBadgeText.Foreground = Brushes.White;
+            }
 
             UpdateNavigationHeader();
         }
@@ -313,40 +344,57 @@ namespace YMInc.StoreDeploymentApp.Views
         private void UpdateNavigationHeader()
         {
             bool dark = ThemeService.IsDarkTheme;
-            var activeBg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#0F6CBD" : "#FFFFFF"));
-            var activeFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#FFFFFF" : "#1E293B"));
+            var activeBg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#0F6CBD" : "#EBF3FC"));
+            var activeFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#FFFFFF" : "#0F6CBD"));
+            var activeBorder = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#60A5FA" : "#0F6CBD"));
             var inactiveBg = Brushes.Transparent;
-            var inactiveFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#94A3B8" : "#64748B"));
+            var inactiveFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#CBD5E1" : "#4B5563"));
 
-            if (_isShowingHome)
+            void StyleNavButton(Button btn, bool isActive)
             {
-                PageHeaderTitle.Text = "Home — Project Summary (Production DB)";
-
-                NavHomeButton.Background = activeBg;
-                NavHomeButton.Foreground = activeFg;
-                NavHomeButton.FontWeight = FontWeights.SemiBold;
-
-                NavStoresButton.Background = inactiveBg;
-                NavStoresButton.Foreground = inactiveFg;
-                NavStoresButton.FontWeight = FontWeights.Normal;
-
-                HomeDashboardView.Visibility = Visibility.Visible;
-                StoreFleetExplorerView.Visibility = Visibility.Collapsed;
+                if (btn == null) return;
+                btn.Background = isActive ? activeBg : inactiveBg;
+                btn.Foreground = isActive ? activeFg : inactiveFg;
+                btn.BorderBrush = isActive ? activeBorder : Brushes.Transparent;
+                btn.BorderThickness = isActive ? new Thickness(1) : new Thickness(0);
+                btn.FontWeight = isActive ? FontWeights.SemiBold : FontWeights.Normal;
             }
-            else
+
+            StyleNavButton(NavHomeButton, _activeTab == NavigationTab.Home);
+            StyleNavButton(NavStoresButton, _activeTab == NavigationTab.Stores);
+            StyleNavButton(NavCalendarButton, _activeTab == NavigationTab.Calendar);
+            StyleNavButton(NavComplianceButton, _activeTab == NavigationTab.Compliance);
+
+            if (HomeDashboardView != null) HomeDashboardView.Visibility = (_activeTab == NavigationTab.Home) ? Visibility.Visible : Visibility.Collapsed;
+            if (StoreFleetExplorerView != null) StoreFleetExplorerView.Visibility = (_activeTab == NavigationTab.Stores) ? Visibility.Visible : Visibility.Collapsed;
+            if (CalendarDashboardView != null) CalendarDashboardView.Visibility = (_activeTab == NavigationTab.Calendar) ? Visibility.Visible : Visibility.Collapsed;
+            if (ComplianceDashboardView != null) ComplianceDashboardView.Visibility = (_activeTab == NavigationTab.Compliance) ? Visibility.Visible : Visibility.Collapsed;
+
+            if (PageHeaderTitle != null)
             {
-                PageHeaderTitle.Text = "Store Directory & Specifications (Production DB)";
+                PageHeaderTitle.Text = _activeTab switch
+                {
+                    NavigationTab.Home => "Overview — Project Rollout Summary",
+                    NavigationTab.Stores => "Store Directory & Technical Specifications",
+                    NavigationTab.Calendar => "NRF 4-5-4 Field Schedule & Work Orders",
+                    NavigationTab.Compliance => "Landlord Compliance & Mall Rules",
+                    _ => "Store Deployment"
+                };
+            }
+        }
 
-                NavStoresButton.Background = activeBg;
-                NavStoresButton.Foreground = activeFg;
-                NavStoresButton.FontWeight = FontWeights.SemiBold;
+        public void NavigateToTab(NavigationTab tab)
+        {
+            _activeTab = tab;
+            UpdateNavigationHeader();
 
-                NavHomeButton.Background = inactiveBg;
-                NavHomeButton.Foreground = inactiveFg;
-                NavHomeButton.FontWeight = FontWeights.Normal;
-
-                HomeDashboardView.Visibility = Visibility.Collapsed;
-                StoreFleetExplorerView.Visibility = Visibility.Visible;
+            if (_activeTab == NavigationTab.Calendar && EmbeddedCalendarControl != null)
+            {
+                EmbeddedCalendarControl.SyncWeek(_currentWeek);
+            }
+            else if (_activeTab == NavigationTab.Compliance && EmbeddedMallRulesControl != null)
+            {
+                _ = EmbeddedMallRulesControl.LoadMallsAsync();
             }
         }
 
@@ -399,28 +447,47 @@ namespace YMInc.StoreDeploymentApp.Views
             DonutChart.Report = report;
 
             WeekNarrativeText.Text = report.WeekNarrative;
-            KpiWeekLabel.Text = $"WEEK {report.FiscalWeek} READINESS";
-            KpiOverallPctText.Text = $"{report.OverallProgressPct}%";
-            KpiWeekDateRangeText.Text = $"NRF Week {report.FiscalWeek} ({report.WeekDateRange})";
+            if (KpiWeekLabel != null) KpiWeekLabel.Text = $"WEEK {report.FiscalWeek} FLEET READINESS";
+            if (KpiOverallPctText != null) KpiOverallPctText.Text = $"{report.OverallProgressPct}% Certified";
+            if (KpiWeekDateRangeText != null) KpiWeekDateRangeText.Text = $"NRF Week {report.FiscalWeek} ({report.WeekDateRange})";
 
             int delta = report.DeltaVsPriorWeekPct;
-            KpiDeltaBadge.Text = delta >= 0 ? $"+{delta}% vs Wk {report.FiscalWeek - 1}" : $"{delta}% vs Wk {report.FiscalWeek - 1}";
-            KpiDeltaBadge.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(delta >= 0 ? "#15803D" : "#B45309"));
+            if (KpiDeltaBadge != null)
+            {
+                KpiDeltaBadge.Text = delta >= 0 ? $"+{delta}% vs Wk {report.FiscalWeek - 1}" : $"{delta}% vs Wk {report.FiscalWeek - 1}";
+                KpiDeltaBadge.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(delta >= 0 ? "#15803D" : "#B45309"));
+            }
 
             int taskExecPct = report.WeekTasksTotal > 0
                 ? (int)Math.Round(report.WeekTasksCompleted * 100.0 / report.WeekTasksTotal)
                 : 0;
-            KpiTaskExecPctBadge.Text = $"{taskExecPct}% Completed";
-            KpiWeekTasksText.Text = $"{report.WeekTasksCompleted} / {report.WeekTasksTotal} Tasks";
-            KpiWeekCategoryBreakdownText.Text = $"TTU: {report.TtuCount} | Circuits: {report.CircuitInstallCount} | Cabling: {report.CablingCount} | Poles: {report.PowerPoleCount}";
+            if (KpiTaskExecPctBadge != null) KpiTaskExecPctBadge.Text = $"{taskExecPct}% Completed";
+            if (KpiWeekTasksText != null) KpiWeekTasksText.Text = $"{report.ScheduledPending} Pending • {report.WeekTasksTotal} Active Tasks";
+            if (KpiWeekCategoryBreakdownText != null) KpiWeekCategoryBreakdownText.Text = $"TTU: {report.TtuCount} | Circuits: {report.CircuitInstallCount} | Cabling: {report.CablingCount} | Poles: {report.PowerPoleCount}";
 
-            KpiActiveFleetBadge.Text = $"{report.TotalActiveFleet} Stores";
-            KpiCertifiedStoresText.Text = $"{report.CompletedThisWeek} Ready";
-            KpiInProgressStoresText.Text = $"{report.InProgress} In Progress | {report.ScheduledPending} Pending";
-            KpiBlockedStoresText.Text = $"{report.BlockedInJeopardy} Blocked";
-            KpiBlockedSubText.Text = report.BlockedInJeopardy > 0
-                ? "Requires landlord or carrier escalation"
-                : "No stores blocked in selected week";
+            if (KpiActiveFleetBadge != null) KpiActiveFleetBadge.Text = $"{report.InProgress} Active";
+            if (KpiCertifiedStoresText != null) KpiCertifiedStoresText.Text = $"{report.CompletedThisWeek} / {report.TotalActiveFleet} Stores Deployed";
+            if (KpiInProgressStoresText != null) KpiInProgressStoresText.Text = $"{report.InProgress} In Progress";
+            if (KpiBlockedStoresText != null)
+            {
+                KpiBlockedStoresText.Text = report.BlockedInJeopardy > 0 ? $"{report.BlockedInJeopardy} Blocked" : "0 Blocked";
+                KpiBlockedStoresText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(report.BlockedInJeopardy > 0 ? "#B91C1C" : "#15803D"));
+            }
+            if (KpiBlockedSubText != null)
+            {
+                KpiBlockedSubText.Text = report.BlockedInJeopardy > 0
+                    ? "Requires landlord / circuit escalation"
+                    : "All clear — zero active blockers";
+            }
+            if (KpiBlockerBadgeBorder != null)
+            {
+                KpiBlockerBadgeBorder.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(report.BlockedInJeopardy > 0 ? "#FEF2F2" : "#F0FDF4"));
+            }
+            if (KpiBlockerBadgeText != null)
+            {
+                KpiBlockerBadgeText.Text = report.BlockedInJeopardy > 0 ? "ACTION REQ" : "HEALTHY";
+                KpiBlockerBadgeText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(report.BlockedInJeopardy > 0 ? "#B91C1C" : "#15803D"));
+            }
 
             DonutWeekBadgeText.Text = $"FISCAL WEEK {report.FiscalWeek}";
 
@@ -504,7 +571,19 @@ namespace YMInc.StoreDeploymentApp.Views
 
             if (!string.IsNullOrEmpty(_selectedSliceFilter))
             {
-                filtered = filtered.Where(s => s.WeeklyStatus.Equals(_selectedSliceFilter, StringComparison.OrdinalIgnoreCase));
+                if (_selectedSliceFilter.Contains("Blocked", StringComparison.OrdinalIgnoreCase) ||
+                    _selectedSliceFilter.Contains("Jeopardy", StringComparison.OrdinalIgnoreCase) ||
+                    _selectedSliceFilter.Contains("Exception", StringComparison.OrdinalIgnoreCase))
+                {
+                    filtered = filtered.Where(s =>
+                        (s.WeeklyStatus != null && s.WeeklyStatus.Contains("Blocked", StringComparison.OrdinalIgnoreCase)) ||
+                        (s.OverallHealth != null && (s.OverallHealth.Equals("At Risk", StringComparison.OrdinalIgnoreCase) || s.OverallHealth.Equals("Critical Blocker", StringComparison.OrdinalIgnoreCase))) ||
+                        (s.OperationalStatus != null && (s.OperationalStatus.Contains("Blocked", StringComparison.OrdinalIgnoreCase) || s.OperationalStatus.Contains("Hold", StringComparison.OrdinalIgnoreCase))));
+                }
+                else
+                {
+                    filtered = filtered.Where(s => s.WeeklyStatus.Equals(_selectedSliceFilter, StringComparison.OrdinalIgnoreCase));
+                }
             }
 
             if (!string.IsNullOrWhiteSpace(_searchQuery))
@@ -548,14 +627,12 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void NavHomeButton_Click(object sender, RoutedEventArgs e)
         {
-            _isShowingHome = true;
-            UpdateNavigationHeader();
+            NavigateToTab(NavigationTab.Home);
         }
 
         private void NavStoresButton_Click(object sender, RoutedEventArgs e)
         {
-            _isShowingHome = false;
-            UpdateNavigationHeader();
+            NavigateToTab(NavigationTab.Stores);
         }
 
         private void PopulateFiscalWeekComboBox()
@@ -759,7 +836,14 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void HomeSelectedStoreMallRules_Click(object sender, RoutedEventArgs e)
         {
-            MallRulesButton_Click(this, new RoutedEventArgs());
+            if (HomeStoresPreviewGrid?.SelectedItem is StoreDeployment store && !string.IsNullOrEmpty(store.Mall?.MallCode))
+            {
+                OpenLandlordComplianceWindow(store.Mall.MallCode);
+            }
+            else
+            {
+                OpenLandlordComplianceWindow();
+            }
         }
 
         private void HomeSelectedStoreCircuitsChip_Click(object sender, MouseButtonEventArgs e)
@@ -822,6 +906,21 @@ namespace YMInc.StoreDeploymentApp.Views
             }
         }
 
+        private void SidebarToggle_Click(object sender, RoutedEventArgs e)
+        {
+            bool show = SidebarPanel.Visibility != Visibility.Visible;
+            SidebarPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            SidebarColumn.Width = show ? new GridLength(260) : new GridLength(0);
+        }
+
+        private void InspectorToggle_Click(object sender, RoutedEventArgs e)
+        {
+            bool show = InspectorPanel.Visibility != Visibility.Visible;
+            InspectorPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            InspectorColumn.Width = show ? new GridLength(350) : new GridLength(0);
+            InspectorGapColumn.Width = show ? new GridLength(10) : new GridLength(0);
+        }
+
         private void StoresDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (StoresDataGrid?.SelectedItem is StoreDeployment store)
@@ -871,6 +970,10 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 _cellOriginalValue = tb.Text ?? string.Empty;
             }
+            else if (e.Column.GetCellContent(e.Row) is CheckBox cb)
+            {
+                _cellOriginalValue = (cb.IsChecked ?? false).ToString();
+            }
         }
 
         private void StoreGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
@@ -879,7 +982,7 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 string colHeader = e.Column.Header?.ToString() ?? "Field";
                 string prevVal = _cellOriginalValue;
-                string newVal = (e.EditingElement as TextBox)?.Text ?? prevVal;
+                string newVal = (e.EditingElement as TextBox)?.Text ?? (e.EditingElement as CheckBox)?.IsChecked?.ToString() ?? prevVal;
 
                 _ = Dispatcher.BeginInvoke(new Action(async () =>
                 {
@@ -1021,33 +1124,44 @@ namespace YMInc.StoreDeploymentApp.Views
             ApplyFilters();
         }
 
-        private async void FiscalCalendarButton_Click(object sender, RoutedEventArgs e)
+        private void FiscalCalendarButton_Click(object sender, RoutedEventArgs e)
         {
-            try
-            {
-                var calWindow = new FiscalCalendarWindow(_currentWeek) { Owner = this };
-                calWindow.ShowDialog();
-                _allWorkItems = await _databaseService.LoadCalendarWorkItemsAsync(_allStores);
-                LoadWeeklyProgressReport();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Failed to open Fiscal Calendar: {ex.Message}", "Calendar Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            NavigateToTab(NavigationTab.Calendar);
         }
 
-        private async void MallRulesButton_Click(object sender, RoutedEventArgs e)
+        private void MallRulesButton_Click(object sender, RoutedEventArgs e)
         {
-            try
+            OpenLandlordComplianceWindow();
+        }
+
+        private void KpiCardReadiness_Click(object sender, MouseButtonEventArgs e)
+        {
+            NavigateToTab(NavigationTab.Calendar);
+        }
+
+        private void KpiCardFieldWork_Click(object sender, MouseButtonEventArgs e)
+        {
+            NavigateToTab(NavigationTab.Calendar);
+        }
+
+        private void KpiCardFleetStatus_Click(object sender, MouseButtonEventArgs e)
+        {
+            _selectedSliceFilter = null;
+            if (FilterActiveNotice != null) FilterActiveNotice.Visibility = Visibility.Collapsed;
+            NavigateToTab(NavigationTab.Stores);
+            ApplyFilters();
+        }
+
+        private void KpiCardBlockers_Click(object sender, MouseButtonEventArgs e)
+        {
+            _selectedSliceFilter = "Blocked / In Jeopardy";
+            if (FilterActiveNotice != null)
             {
-                var mallWindow = new MallRulesWindow { Owner = this };
-                mallWindow.ShowDialog();
-                await LoadStoresDataAsync();
+                FilterActiveNotice.Text = "Filter: Exceptions & Blockers";
+                FilterActiveNotice.Visibility = Visibility.Visible;
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Failed to open Mall Landlord Rules: {ex.Message}", "Mall Rules Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            NavigateToTab(NavigationTab.Stores);
+            ApplyFilters();
         }
 
         private async void ImportRosterButton_Click(object sender, RoutedEventArgs e)

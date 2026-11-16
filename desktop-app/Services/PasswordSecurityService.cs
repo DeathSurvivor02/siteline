@@ -16,59 +16,20 @@ namespace YMInc.StoreDeploymentApp.Services
         private const int DefaultIterations = 100_000;
         private const int SaltSizeBytes = 32;
         private const int HashSizeBytes = 32;
-        private static readonly string FallbackPepper = "YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5";
-
-        private static string? _cachedPepper;
 
         /// <summary>
-        /// Retrieves the system pepper from the process environment or .env file.
+        /// Retrieves the system pepper from the process environment.
+        /// Throws InvalidOperationException if missing, enforcing fail-closed security.
         /// </summary>
         public static string GetPepper()
         {
-            if (_cachedPepper != null)
-                return _cachedPepper;
-
             string? pepper = Environment.GetEnvironmentVariable("PASSWORD_PEPPER");
-            if (!string.IsNullOrWhiteSpace(pepper))
+            if (string.IsNullOrWhiteSpace(pepper))
             {
-                _cachedPepper = pepper.Trim('"', '\'', ' ');
-                return _cachedPepper;
+                throw new InvalidOperationException("System security pepper is missing or not configured. Set PASSWORD_PEPPER in environment.");
             }
 
-            // Search up directory hierarchy for .env file
-            try
-            {
-                string? currentDir = AppDomain.CurrentDomain.BaseDirectory;
-                for (int i = 0; i < 6 && currentDir != null; i++)
-                {
-                    string envFile = Path.Combine(currentDir, ".env");
-                    if (File.Exists(envFile))
-                    {
-                        foreach (var line in File.ReadAllLines(envFile))
-                        {
-                            var trimmed = line.Trim();
-                            if (trimmed.StartsWith("PASSWORD_PEPPER="))
-                            {
-                                var val = trimmed.Substring("PASSWORD_PEPPER=".Length).Trim('"', '\'', ' ');
-                                if (!string.IsNullOrWhiteSpace(val))
-                                {
-                                    _cachedPepper = val;
-                                    return _cachedPepper;
-                                }
-                            }
-                        }
-                    }
-                    var parent = Directory.GetParent(currentDir);
-                    currentDir = parent?.FullName;
-                }
-            }
-            catch
-            {
-                // Fall back gracefully
-            }
-
-            _cachedPepper = FallbackPepper;
-            return _cachedPepper;
+            return pepper.Trim('"', '\'', ' ');
         }
 
         /// <summary>

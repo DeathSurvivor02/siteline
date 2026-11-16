@@ -66,13 +66,12 @@ namespace YMInc.StoreDeploymentApp.Services
                         continue;
                     }
 
-                    var builder = new NpgsqlConnectionStringBuilder(_connectionString)
-                    {
-                        Pooling = false, // Critical for PostgreSQL LISTEN
-                        KeepAlive = 15,
-                        Timeout = 15,
-                        CommandTimeout = 0
-                    };
+                    var builder = new NpgsqlConnectionStringBuilder(_connectionString);
+                    builder.Host = (builder.Host ?? "").Replace("-pooler", "");
+                    builder.Pooling = false; // Critical for PostgreSQL LISTEN
+                    builder.KeepAlive = 15;
+                    builder.Timeout = 15;
+                    builder.CommandTimeout = 0;
 
                     _listenConn = new NpgsqlConnection(builder.ConnectionString);
                     await _listenConn.OpenAsync(ct);

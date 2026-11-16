@@ -18,6 +18,20 @@ if (!DATABASE_URL) {
 
 const SEED_USERS = [
   {
+    username: 'admin',
+    email: 'admin@yminc.ca',
+    full_name: 'System Administrator',
+    role: 'ADMIN',
+    password: 'admin123'
+  },
+  {
+    username: 'root',
+    email: 'root@yminc.ca',
+    full_name: 'Root Superuser',
+    role: 'ADMIN',
+    password: 'root123'
+  },
+  {
     username: 'pm',
     email: 'mvance@yminc.ca',
     full_name: 'Marcus Vance',

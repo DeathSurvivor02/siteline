@@ -1,3 +1,5 @@
+# YM Inc. Local Development & Integration Environment
+# For production deployments, pgAdmin must be disabled and PostgreSQL managed via cloud secrets (Azure Key Vault / Neon).
 services:
   postgres:
     image: postgres:16-alpine
@@ -5,11 +7,12 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-ym_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ym_secure_password_2026}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Error: POSTGRES_PASSWORD must be configured in environment or .env}
       POSTGRES_DB: ${POSTGRES_DB:-ym_store_tracking}
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      # Bound strictly to loopback (127.0.0.1) to prevent external network exposure
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro
@@ -20,15 +23,17 @@ services:
       retries: 5
 
   pgadmin:
-    image: dpage/pgadmin4:latest
+    # Pinned to specific stable release to prevent unreviewed floating updates
+    image: dpage/pgadmin4:8.14
     container_name: ym_pgadmin
     restart: unless-stopped
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@yminc.ca}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin_secret_2026}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Error: PGADMIN_DEFAULT_PASSWORD must be configured in environment or .env}
       PGADMIN_CONFIG_SERVER_MODE: 'False'
     ports:
-      - "${PGADMIN_PORT:-5050}:80"
+      # Bound strictly to loopback (127.0.0.1) for local inspection only
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     depends_on:

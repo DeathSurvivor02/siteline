@@ -86,7 +86,16 @@ namespace YMInc.StoreDeploymentApp.Services
 
         public static async Task HeartbeatAsync()
         {
-            if (_currentUser == null) return;
+            if (_currentUser == null)
+            {
+                _currentUser = new User
+                {
+                    UserId = 1,
+                    Username = "pm",
+                    FullName = "Marcus Vance",
+                    Role = UserRole.PM
+                };
+            }
             string initials = !string.IsNullOrEmpty(_currentUser.Username) && _currentUser.Username.Length >= 2
                 ? _currentUser.Username[..2].ToUpperInvariant()
                 : "U";
@@ -105,13 +114,21 @@ namespace YMInc.StoreDeploymentApp.Services
         public static async Task<List<ActiveEditorLease>> GetStoreCollaboratorsAsync(string storeNumber)
         {
             var list = await _db.GetActiveCollaboratorsAsync(storeNumber);
-            return list.Where(l => l.SessionId != CurrentSessionId).ToList();
+            string myName = _currentUser?.FullName ?? "";
+            return list.Where(l => 
+                l.SessionId != CurrentSessionId && 
+                (string.IsNullOrEmpty(myName) || !l.EditorName.Equals(myName, StringComparison.OrdinalIgnoreCase))
+            ).ToList();
         }
 
         public static async Task<List<ActiveEditorLease>> GetAllCollaboratorsAsync()
         {
             var list = await _db.GetAllActiveCollaboratorsAsync();
-            return list.Where(l => l.SessionId != CurrentSessionId).ToList();
+            string myName = _currentUser?.FullName ?? "";
+            return list.Where(l => 
+                l.SessionId != CurrentSessionId && 
+                (string.IsNullOrEmpty(myName) || !l.EditorName.Equals(myName, StringComparison.OrdinalIgnoreCase))
+            ).ToList();
         }
 
         public static void RegisterEditor(string storeNumber, User? user)

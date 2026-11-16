@@ -13,4 +13,7 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="10.0.3" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\.env" Link=".env" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

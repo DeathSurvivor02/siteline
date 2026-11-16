@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { StoreDeployment } from '../types/store';
+import { useTheme } from '../context/ThemeContext';
 import { 
   X, 
   Building2, 
@@ -19,6 +20,7 @@ interface StoreDetailModalProps {
 }
 
 export const StoreDetailModal: React.FC<StoreDetailModalProps> = ({ store, onClose }) => {
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'survey' | 'powerPoles' | 'cabling' | 'telecom' | 'mall'>('survey');
 
   if (!store) return null;
@@ -26,18 +28,20 @@ export const StoreDetailModal: React.FC<StoreDetailModalProps> = ({ store, onClo
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+        className={`border rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-colors ${
+          isDark ? 'bg-[#121A2A] border-slate-700/80 text-white' : 'bg-white border-slate-200 text-slate-900'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-6 bg-slate-950/80 border-b border-slate-800 flex items-start justify-between">
+        <div className={`p-6 border-b flex items-start justify-between ${isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 font-bold text-lg shrink-0">
               {store.bannerCode}
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xl font-extrabold text-white">
+                <span className={`font-mono text-xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                   Store #{store.storeNumber}
                 </span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 border border-blue-700/50">
@@ -54,7 +58,7 @@ export const StoreDetailModal: React.FC<StoreDetailModalProps> = ({ store, onClo
                   {store.overallHealth}
                 </span>
               </div>
-              <h2 className="text-base font-semibold text-slate-200 mt-1">
+              <h2 className={`text-base font-semibold mt-1 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
                 {store.storeName}
               </h2>
               <p className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">

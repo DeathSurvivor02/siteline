@@ -27,6 +27,7 @@ namespace YMInc.StoreDeploymentApp.Views
         private async void SubmitButton_Click(object sender, RoutedEventArgs e)
         {
             string identifier = UserIdentifierTextBox.Text.Trim();
+            string verificationSecret = VerificationSecretBox.Password.Trim();
             string newPassword = NewPasswordBox.Password;
             string confirmPassword = ConfirmPasswordBox.Password;
 
@@ -34,6 +35,13 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 ShowMessage("Please enter your username or registered corporate email.", isError: true);
                 UserIdentifierTextBox.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(verificationSecret))
+            {
+                ShowMessage("Account ownership verification required: Please enter your current password or an authorized IT reset token.", isError: true);
+                VerificationSecretBox.Focus();
                 return;
             }
 
@@ -63,7 +71,7 @@ namespace YMInc.StoreDeploymentApp.Views
 
             try
             {
-                var (success, message) = await AuthService.ResetPasswordAsync(identifier, newPassword);
+                var (success, message) = await AuthService.ResetPasswordAsync(identifier, verificationSecret, newPassword);
 
                 if (success)
                 {

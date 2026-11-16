@@ -4,8 +4,11 @@ using System.Linq;
 
 namespace YMInc.StoreDeploymentApp.Models
 {
-    public class CalendarWorkItem
+    public class CalendarWorkItem : System.ComponentModel.INotifyPropertyChanged
     {
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+        protected void OnPropertyChanged(string propName) =>
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(propName));
         public string WorkItemId { get; set; } = Guid.NewGuid().ToString("N").Substring(0, 8);
         public DateTime ActivityDate { get; set; } = DateTime.Today;
         public int FiscalYear { get; set; } = 2026;
@@ -15,7 +18,20 @@ namespace YMInc.StoreDeploymentApp.Models
         public string StoreNumber { get; set; } = string.Empty;
         public string StoreName { get; set; } = string.Empty;
         public string BannerCode { get; set; } = string.Empty;
-        public string Status { get; set; } = "Scheduled";
+        private string _status = "Scheduled";
+        public string Status
+        {
+            get => _status;
+            set
+            {
+                if (_status != value)
+                {
+                    _status = value;
+                    OnPropertyChanged(nameof(Status));
+                    OnPropertyChanged(nameof(IsCompleted));
+                }
+            }
+        }
         public string AssignedTo { get; set; } = string.Empty;
         public string TimeWindow { get; set; } = "08:00 - 12:00";
         public string Notes { get; set; } = string.Empty;
@@ -43,7 +59,15 @@ namespace YMInc.StoreDeploymentApp.Models
             set => AssignedTo = value;
         }
 
-        public bool IsCompleted => Status.Contains("Completed", StringComparison.OrdinalIgnoreCase);
+        public bool IsCompleted
+        {
+            get => Status.Contains("Completed", StringComparison.OrdinalIgnoreCase);
+            set
+            {
+                Status = value ? "Completed" : "Scheduled";
+                OnPropertyChanged(nameof(IsCompleted));
+            }
+        }
 
         public string DateDisplay
         {

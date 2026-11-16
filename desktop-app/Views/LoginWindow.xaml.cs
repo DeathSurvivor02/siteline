@@ -11,11 +11,13 @@ namespace YMInc.StoreDeploymentApp.Views
             InitializeComponent();
             UpdateThemeButtonLabel();
             Loaded += (s, e) => ThemeService.ApplyThemeToWindow(this);
-            ThemeService.ThemeChanged += (s, e) =>
+            EventHandler themeHandler = (s, e) =>
             {
                 UpdateThemeButtonLabel();
                 ThemeService.ApplyThemeToWindow(this);
             };
+            ThemeService.ThemeChanged += themeHandler;
+            Closed += (s, e) => ThemeService.ThemeChanged -= themeHandler;
         }
 
         private void ThemeToggleButton_Click(object sender, RoutedEventArgs e)

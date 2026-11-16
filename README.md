@@ -4,7 +4,9 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 
-An enterprise-grade relational database and analytics platform engineered for **YM Inc.** (Toronto, ON) to track, manage, and optimize retail operations across **800+ physical storefronts** and 10 operating banners in Canada and the United States.
+An enterprise-grade relational database and analytics platform engineered for **YM Inc.** (Toronto, ON) to track, manage, and optimize retail operations across North America:
+- **Total Enterprise Network:** **800+ physical storefronts** across total historical conglomerate operations and real-estate holdings.
+- **Active Modernization Scope (Fiscal 2026 Rollout):** **376 commercial stores** across 13 apparel banners in Canada and the United States currently undergoing active Track A infrastructure upgrades (Cat6 plenum cabling, Wiremold power poles, dual-WAN turn-ups, and landlord compliance).
 
 ---
 

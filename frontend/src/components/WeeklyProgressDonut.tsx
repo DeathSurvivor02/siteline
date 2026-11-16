@@ -23,7 +23,38 @@ export const WeeklyProgressDonut: React.FC<WeeklyProgressDonutProps> = ({
   selectedWeek,
   onSelectWeek,
 }) => {
-  const report: WeeklyProgressReport = mockWeeklyReports[selectedWeek] || mockWeeklyReports[41];
+  const report: WeeklyProgressReport | undefined = mockWeeklyReports[selectedWeek];
+
+  if (!report) {
+    return (
+      <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-8 shadow-2xl backdrop-blur-sm text-center">
+        <div className="flex flex-col items-center justify-center gap-3">
+          <span className="p-3 bg-slate-800 rounded-full text-slate-400">
+            <Zap className="w-6 h-6 text-amber-400" />
+          </span>
+          <h2 className="text-lg font-bold text-white">No Progress Data Recorded for Fiscal Week {selectedWeek}</h2>
+          <p className="text-xs text-slate-400 max-w-md">
+            No milestone or retail turn-up activity is recorded for NRF Week {selectedWeek}.
+            Please select an active fiscal week (e.g. Week 41 or Week 42) or import a store roster dataset.
+          </p>
+          <div className="flex gap-2 mt-2">
+            <button
+              onClick={() => onSelectWeek(41)}
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 rounded-lg cursor-pointer"
+            >
+              Select Week 41
+            </button>
+            <button
+              onClick={() => onSelectWeek(42)}
+              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white rounded-lg cursor-pointer"
+            >
+              Select Week 42
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const chartData = [
     { name: 'Completed & Certified', value: report.completedThisWeek, color: STATUS_COLORS['Completed & Certified'] },

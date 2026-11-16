@@ -11,7 +11,7 @@ namespace YMInc.StoreDeploymentApp.Views
 {
     public partial class StoreDetailWindow : Window
     {
-        private readonly StoreDeployment _store;
+        private StoreDeployment _store;
         private readonly User? _currentUser;
         private readonly DatabaseService _databaseService = new();
         private System.Windows.Threading.DispatcherTimer? _heartbeatTimer;
@@ -39,19 +39,18 @@ namespace YMInc.StoreDeploymentApp.Views
                 DetailTabControl.SelectedIndex = initialTabIndex;
             }
 
+            // Immediately wire events so no user input is ever missed
+            WireAutosaveEvents();
+            DetailTabControl.SelectionChanged += OnTabSelectionChanged;
+            RealtimeSyncService.Instance.Start(_databaseService.UnpooledConnectionString);
+            RealtimeSyncService.Instance.StoreChanged += OnRemoteStoreChange;
+            RealtimeSyncService.Instance.PresenceChanged += OnRemotePresenceChange;
+            SaveNotificationText.Text = "🟢 Autosave & Live Co-editing Active";
+
             Loaded += async (s, e) =>
             {
-                if (initialTabIndex >= 0 && initialTabIndex < DetailTabControl.Items.Count)
-                {
-                    DetailTabControl.SelectedIndex = initialTabIndex;
-                }
                 ThemeService.ApplyThemeToWindow(this);
-                WireAutosaveEvents();
-                DetailTabControl.SelectionChanged += OnTabSelectionChanged;
-                RealtimeSyncService.Instance.StoreChanged += OnRemoteStoreChange;
-                RealtimeSyncService.Instance.PresenceChanged += OnRemotePresenceChange;
-                SaveNotificationText.Text = "🟢 Autosave & Live Co-editing Active";
-
+                await _databaseService.TestConnectionAsync();
                 await PresenceService.EnterStoreAsync(_store.StoreNumber, _currentUser, GetCurrentTabName());
                 await RefreshCollaboratorsAsync();
                 StartHeartbeat();
@@ -488,6 +487,123 @@ namespace YMInc.StoreDeploymentApp.Views
             return g && s && p && c && m;
         }
 
+        private void CloseRefreshDiffBanner_Click(object sender, RoutedEventArgs e)
+        {
+            RefreshDiffBanner.Visibility = Visibility.Collapsed;
+        }
+
+        private async void RefreshButton_Click(object sender, RoutedEventArgs e)
+        {
+            await RefreshFromDatabaseAsync(isManual: true);
+        }
+
+        public async Task RefreshFromDatabaseAsync(bool isManual = true)
+        {
+            if (_store == null) return;
+
+            SaveNotificationText.Text = "⏳ Fetching latest store updates...";
+            var refreshed = await _databaseService.LoadStoreByIdAsync(_store.StoreId);
+            if (refreshed == null)
+            {
+                SaveNotificationText.Text = "⚠️ Unable to load store from database";
+                return;
+            }
+
+            var changes = new List<string>();
+
+            // 1. General
+            if (!string.Equals(_store.StoreName, refreshed.StoreName, StringComparison.Ordinal))
+                changes.Add($"Store Name: '{_store.StoreName}' → '{refreshed.StoreName}'");
+            if (!string.Equals(_store.OperationalStatus, refreshed.OperationalStatus, StringComparison.Ordinal))
+                changes.Add($"Status: '{_store.OperationalStatus}' → '{refreshed.OperationalStatus}'");
+            if (!string.Equals(_store.OverallHealth, refreshed.OverallHealth, StringComparison.Ordinal))
+                changes.Add($"Health: '{_store.OverallHealth}' → '{refreshed.OverallHealth}'");
+
+            // 2. Site Survey
+            if (_store.Survey != null && refreshed.Survey != null)
+            {
+                if (!string.Equals(_store.Survey.StructureNotes, refreshed.Survey.StructureNotes, StringComparison.Ordinal))
+                    changes.Add($"Facility Observations: '{_store.Survey.StructureNotes}' → '{refreshed.Survey.StructureNotes}'");
+                if (!string.Equals(_store.Survey.Status, refreshed.Survey.Status, StringComparison.Ordinal))
+                    changes.Add($"Survey Status: '{_store.Survey.Status}' → '{refreshed.Survey.Status}'");
+                if (!string.Equals(_store.Survey.CeilingType, refreshed.Survey.CeilingType, StringComparison.Ordinal))
+                    changes.Add($"Ceiling Type: '{_store.Survey.CeilingType}' → '{refreshed.Survey.CeilingType}'");
+                if (!string.Equals(_store.Survey.DemarcLocation, refreshed.Survey.DemarcLocation, StringComparison.Ordinal))
+                    changes.Add($"Demarc Location: '{_store.Survey.DemarcLocation}' → '{refreshed.Survey.DemarcLocation}'");
+                if (!string.Equals(_store.Survey.MdfRackLocation, refreshed.Survey.MdfRackLocation, StringComparison.Ordinal))
+                    changes.Add($"Rack Location: '{_store.Survey.MdfRackLocation}' → '{refreshed.Survey.MdfRackLocation}'");
+                if (Math.Abs(_store.Survey.CeilingHeightFeet - refreshed.Survey.CeilingHeightFeet) > 0.01)
+                    changes.Add($"Ceiling Height: {_store.Survey.CeilingHeightFeet:F1}ft → {refreshed.Survey.CeilingHeightFeet:F1}ft");
+            }
+            else if (refreshed.Survey != null && _store.Survey == null)
+            {
+                changes.Add("Site Survey record added");
+            }
+
+            // 3. Cabling
+            if (_store.Cabling != null && refreshed.Cabling != null)
+            {
+                if (_store.Cabling.TotalDataDrops != refreshed.Cabling.TotalDataDrops)
+                    changes.Add($"Total Drops: {_store.Cabling.TotalDataDrops} → {refreshed.Cabling.TotalDataDrops}");
+                if (_store.Cabling.PosDrops != refreshed.Cabling.PosDrops)
+                    changes.Add($"POS Drops: {_store.Cabling.PosDrops} → {refreshed.Cabling.PosDrops}");
+                if (!string.Equals(_store.Cabling.Status, refreshed.Cabling.Status, StringComparison.Ordinal))
+                    changes.Add($"Cabling Status: '{_store.Cabling.Status}' → '{refreshed.Cabling.Status}'");
+                if (!string.Equals(_store.Cabling.Vendor, refreshed.Cabling.Vendor, StringComparison.Ordinal))
+                    changes.Add($"Cabling Vendor: '{_store.Cabling.Vendor}' → '{refreshed.Cabling.Vendor}'");
+                if (!string.Equals(_store.Cabling.LeadTechName, refreshed.Cabling.LeadTechName, StringComparison.Ordinal))
+                    changes.Add($"Lead Tech: '{_store.Cabling.LeadTechName}' → '{refreshed.Cabling.LeadTechName}'");
+            }
+
+            // 4. Power Poles
+            if (_store.PowerPoles != null && refreshed.PowerPoles != null)
+            {
+                if (_store.PowerPoles.InstalledCount != refreshed.PowerPoles.InstalledCount)
+                    changes.Add($"Poles Installed: {_store.PowerPoles.InstalledCount} → {refreshed.PowerPoles.InstalledCount}");
+                if (!string.Equals(_store.PowerPoles.Status, refreshed.PowerPoles.Status, StringComparison.Ordinal))
+                    changes.Add($"Poles Status: '{_store.PowerPoles.Status}' → '{refreshed.PowerPoles.Status}'");
+                if (!string.Equals(_store.PowerPoles.BlockerReason, refreshed.PowerPoles.BlockerReason, StringComparison.Ordinal))
+                    changes.Add($"Poles Blocker: '{_store.PowerPoles.BlockerReason}' → '{refreshed.PowerPoles.BlockerReason}'");
+            }
+
+            // 5. Mall
+            if (_store.Mall != null && refreshed.Mall != null)
+            {
+                if (!string.Equals(_store.Mall.SpecialRules, refreshed.Mall.SpecialRules, StringComparison.Ordinal))
+                    changes.Add($"Mall Rules: '{_store.Mall.SpecialRules}' → '{refreshed.Mall.SpecialRules}'");
+                if (_store.Mall.MallContacted != refreshed.Mall.MallContacted)
+                    changes.Add($"Mall Contacted: {_store.Mall.MallContacted} → {refreshed.Mall.MallContacted}");
+            }
+
+            // Repopulate UI
+            _store = refreshed;
+            PopulateStore(refreshed);
+
+            if (changes.Count > 0)
+            {
+                string deltaText = string.Join("  •  ", changes);
+                RefreshDiffSummaryText.Text = $"⚡ {changes.Count} field(s) updated ({DateTime.Now:HH:mm:ss}): {deltaText}";
+                RefreshDiffBanner.Visibility = Visibility.Visible;
+                SaveNotificationText.Text = $"⚡ Refreshed ({DateTime.Now:HH:mm:ss}) • {changes.Count} updated field(s)";
+
+                AuditHistoryService.RecordChange(
+                    "Database Refresh",
+                    $"Store #{_store.StoreNumber} — {_store.StoreName}",
+                    isManual ? "Manual Refresh" : "Live Realtime Sync",
+                    "Database Delta",
+                    $"{changes.Count} field(s) refreshed",
+                    deltaText,
+                    _store.StoreNumber);
+                RefreshStoreHistory();
+            }
+            else
+            {
+                RefreshDiffSummaryText.Text = $"✓ Refreshed ({DateTime.Now:HH:mm:ss}) — All fields already match latest database state. No changes detected.";
+                RefreshDiffBanner.Visibility = Visibility.Visible;
+                SaveNotificationText.Text = $"✓ Refreshed ({DateTime.Now:HH:mm:ss}) • Up to date";
+            }
+        }
+
         // Live Ingestion from other teammates without clobbering active user inputs
         private void OnRemoteStoreChange(StoreChangeEvent evt)
         {
@@ -495,86 +611,7 @@ namespace YMInc.StoreDeploymentApp.Views
 
             Dispatcher.InvokeAsync(async () =>
             {
-                try
-                {
-                    var refreshed = await _databaseService.LoadStoreByIdAsync(_store.StoreId);
-                    if (refreshed == null) return;
-
-                    if (evt.Table == "cabling_operations" && refreshed.Cabling != null)
-                    {
-                        if (!IsCablingFocused())
-                        {
-                            _isPopulating = true;
-                            _store.Cabling = refreshed.Cabling;
-                            SelectComboItem(CablingStatusCombo, refreshed.Cabling.Status);
-                            CablingTotalDropsTextBox.Text = refreshed.Cabling.TotalDataDrops.ToString();
-                            CablingPosDropsTextBox.Text = refreshed.Cabling.PosDrops.ToString();
-                            CablingApDropsTextBox.Text = refreshed.Cabling.ApDrops.ToString();
-                            SelectComboItemByTag(CablingFlukeCombo, refreshed.Cabling.FlukeCertified.ToString());
-                            CablingVendorTextBox.Text = refreshed.Cabling.Vendor;
-                            CablingTechTextBox.Text = refreshed.Cabling.LeadTechName ?? "";
-                            _isPopulating = false;
-                            SaveNotificationText.Text = $"⚡ Cabling updated live from teammate ({DateTime.Now:HH:mm:ss})";
-                        }
-                    }
-                    else if (evt.Table == "power_poles" && refreshed.PowerPoles != null)
-                    {
-                        if (!IsPowerPolesFocused())
-                        {
-                            _isPopulating = true;
-                            _store.PowerPoles = refreshed.PowerPoles;
-                            SelectComboItem(PowerPoleStatusCombo, refreshed.PowerPoles.Status);
-                            PowerPoleInstalledTextBox.Text = refreshed.PowerPoles.InstalledCount.ToString();
-                            PowerPoleTotalTextBox.Text = refreshed.PowerPoles.TotalRequired.ToString();
-                            PowerPoleColorTextBox.Text = refreshed.PowerPoles.FinishColor;
-                            PowerPoleMountTextBox.Text = refreshed.PowerPoles.CeilingMountType;
-                            PowerPoleDropsTextBox.Text = refreshed.PowerPoles.CashWrapFeedDrops.ToString();
-                            PowerPoleContractorTextBox.Text = refreshed.PowerPoles.ElectricalContractor ?? "";
-                            PowerPoleBlockerTextBox.Text = refreshed.PowerPoles.BlockerReason ?? "";
-                            _isPopulating = false;
-                            SaveNotificationText.Text = $"⚡ Power Poles updated live from teammate ({DateTime.Now:HH:mm:ss})";
-                        }
-                    }
-                    else if (evt.Table == "site_surveys" && refreshed.Survey != null)
-                    {
-                        if (!IsSurveyFocused())
-                        {
-                            _isPopulating = true;
-                            _store.Survey = refreshed.Survey;
-                            SurveyCeilingTypeTextBox.Text = refreshed.Survey.CeilingType;
-                            SurveyCeilingHeightTextBox.Text = refreshed.Survey.CeilingHeightFeet > 0 ? refreshed.Survey.CeilingHeightFeet.ToString("F1") : "Unverified / Pending";
-                            SelectComboItem(SurveyStatusCombo, refreshed.Survey.Status);
-                            SurveyDemarcLocationTextBox.Text = refreshed.Survey.DemarcLocation;
-                            SelectComboItemByTag(SurveyConduitCombo, refreshed.Survey.DemarcConduitAvailable.ToString());
-                            SurveyorTextBox.Text = string.IsNullOrEmpty(refreshed.Survey.SurveyorName) ? refreshed.Survey.SurveyVendor : $"{refreshed.Survey.SurveyorName} ({refreshed.Survey.SurveyVendor})";
-                            SurveyRackLocationTextBox.Text = refreshed.Survey.MdfRackLocation;
-                            SurveyNotesTextBox.Text = refreshed.Survey.StructureNotes;
-                            _isPopulating = false;
-                            SaveNotificationText.Text = $"⚡ Site Survey updated live from teammate ({DateTime.Now:HH:mm:ss})";
-                        }
-                    }
-                    else if (evt.Table == "stores")
-                    {
-                        if (!IsGeneralFocused())
-                        {
-                            _isPopulating = true;
-                            _store.StoreName = refreshed.StoreName;
-                            _store.OperationalStatus = refreshed.OperationalStatus;
-                            _store.OverallHealth = refreshed.OverallHealth;
-                            _store.TargetOpenDate = refreshed.TargetOpenDate;
-                            StoreNameTextBox.Text = refreshed.StoreName;
-                            TargetDateTextBox.Text = refreshed.TargetOpenDate ?? refreshed.OpeningDate ?? "";
-                            SelectComboItem(OperationalStatusCombo, refreshed.OperationalStatus);
-                            SelectComboItem(HealthCombo, refreshed.OverallHealth);
-                            _isPopulating = false;
-                            SaveNotificationText.Text = $"⚡ Store status updated live from teammate ({DateTime.Now:HH:mm:ss})";
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine($"Remote sync error: {ex.Message}");
-                }
+                await RefreshFromDatabaseAsync(isManual: false);
             });
         }
 

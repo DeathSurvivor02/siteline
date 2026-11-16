@@ -53,13 +53,13 @@ namespace YMInc.StoreDeploymentApp.Models
         public string WeekLabel { get; set; } = "Fiscal 2026 — Week 42";
         public string DateRange { get; set; } = "Oct 18 – Oct 24, 2026";
         public string WeekDateRange => DateRange;
-        public int TotalActiveProjects { get; set; } = 24;
+        public int TotalActiveProjects { get; set; } = 0;
         public int TotalActiveFleet => TotalActiveProjects;
-        public int CompletedThisWeek { get; set; } = 17;
-        public int InProgress { get; set; } = 5;
-        public int ScheduledPending { get; set; } = 1;
-        public int BlockedInJeopardy { get; set; } = 1;
-        public int OverallProgressPct { get; set; } = 84;
+        public int CompletedThisWeek { get; set; } = 0;
+        public int InProgress { get; set; } = 0;
+        public int ScheduledPending { get; set; } = 0;
+        public int BlockedInJeopardy { get; set; } = 0;
+        public int OverallProgressPct { get; set; } = 0;
 
         public int WeekTasksTotal { get; set; }
         public int WeekTasksCompleted { get; set; }
