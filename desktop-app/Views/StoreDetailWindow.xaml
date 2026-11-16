@@ -10,44 +10,19 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="40"/>   <!-- Microsoft App Bar -->
-            <RowDefinition Height="Auto"/> <!-- Store Identity Ribbon -->
+            <RowDefinition Height="Auto"/> <!-- Store Header & Presence -->
             <RowDefinition Height="*"/>    <!-- Specification Tabs -->
             <RowDefinition Height="Auto"/> <!-- Footer Action Bar -->
         </Grid.RowDefinitions>
 
-        <!-- ROW 0: MICROSOFT 365 APP BAR -->
-        <Border Grid.Row="0" Background="#0F6CBD" Padding="14,0">
-            <DockPanel>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="YM Inc. Deployment Manager" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,10,0"/>
-                    <TextBlock Text="|" Foreground="#7FBEF2" Margin="0,0,10,0"/>
-                    <TextBlock Text="Store Engineering Specification" FontSize="12.5" Foreground="#EBF3FC"/>
-                </StackPanel>
-                <TextBlock Text="Record Editor" FontSize="11.5" Foreground="#EBF3FC" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-            </DockPanel>
-        </Border>
-
-        <!-- ROW 1: STORE HEADER RIBBON & CONFLICT BANNER -->
-        <StackPanel Grid.Row="1">
-            <!-- LIVE GOOGLE DOCS-STYLE COLLABORATIVE PRESENCE STRIP -->
-            <Border x:Name="CollaboratorRibbon" Background="#F0FDF4" BorderBrush="#86EFAC" BorderThickness="0,0,0,1" 
-                    Padding="16,6">
+        <!-- ROW 0: STORE HEADER & QUIET PRESENCE LINE -->
+        <StackPanel Grid.Row="0" Margin="24,20,24,12">
+            <!-- Quiet Collaborative Presence Strip -->
+            <Border x:Name="CollaboratorRibbon" Margin="0,0,0,10">
                 <DockPanel LastChildFill="True">
-                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Background="#10B981" Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="LIVE CO-EDITING" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="#047857" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    </StackPanel>
-                    
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock x:Name="LiveActivityNoticeText" Text="Edits sync live across all collaborators" FontSize="11" Foreground="#4B5563" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <Border Background="#DCFCE7" BorderBrush="#86EFAC" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,6,0">
-                            <TextBlock Text="⚡ PostgreSQL Realtime" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="#15803D"/>
-                        </Border>
-                        <Button x:Name="RibbonRefreshButton" Content="🔄 Refresh" Click="RefreshButton_Click" Padding="8,2" FontSize="11" FontWeight="SemiBold" ToolTip="Fetch latest updates from database and check what changed"/>
-                    </StackPanel>
+                    <TextBlock x:Name="LiveActivityNoticeText" DockPanel.Dock="Left" Text="Edits sync live across collaborators" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <Button x:Name="RibbonRefreshButton" DockPanel.Dock="Right" Content="Refresh" Click="RefreshButton_Click" Style="{StaticResource TextLinkButton}" VerticalAlignment="Center" ToolTip="Fetch latest updates from database"/>
 
-                    <!-- Collaborator Avatars (MV Marcus Vance, CT Claire Tremblay) -->
                     <ItemsControl x:Name="CollaboratorAvatarsList" VerticalAlignment="Center">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -56,14 +31,10 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="{Binding AvatarBrush}" BorderBrush="#FFFFFF" BorderThickness="1.5" CornerRadius="12" Padding="7,2" Margin="0,0,6,0"
-                                        ToolTip="{Binding TooltipText}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Initials}" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="10.5" Foreground="#FFFFFF" Margin="0,0,4,0"/>
-                                        <TextBlock Text="{Binding DisplayName}" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
-                                        <TextBlock Text="{Binding SectionBadge}" FontSize="10" Foreground="#E0E7FF" Margin="4,0,0,0"/>
-                                    </StackPanel>
-                                </Border>
+                                <TextBlock FontSize="12" Foreground="{DynamicResource AccentBlueBrush}" Margin="0,0,10,0" ToolTip="{Binding TooltipText}">
+                                    <Run Text="{Binding DisplayName}"/>
+                                    <Run Text="{Binding SectionBadge}"/>
+                                </TextBlock>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -71,37 +42,26 @@
             </Border>
 
             <!-- REFRESH DIFF NOTIFICATION BANNER -->
-            <Border x:Name="RefreshDiffBanner" Background="#EFF6FC" BorderBrush="#93C5FD" BorderThickness="0,0,0,1" 
-                    Padding="16,7" Visibility="Collapsed">
+            <Border x:Name="RefreshDiffBanner" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="0,6" Margin="0,0,0,10" Visibility="Collapsed">
                 <DockPanel LastChildFill="True">
-                    <Button DockPanel.Dock="Right" Content="✕" Click="CloseRefreshDiffBanner_Click" Width="20" Height="20" Padding="0" Background="Transparent" BorderThickness="0" Foreground="#1E40AF" Cursor="Hand" FontWeight="Bold"/>
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="🔄" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="RefreshDiffSummaryText" Text="Latest database updates applied" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E40AF" VerticalAlignment="Center" TextWrapping="Wrap"/>
-                    </StackPanel>
+                    <Button DockPanel.Dock="Right" Content="Dismiss" Click="CloseRefreshDiffBanner_Click" Style="{StaticResource TextLinkButton}"/>
+                    <TextBlock x:Name="RefreshDiffSummaryText" Text="Latest database updates applied" FontSize="12" Foreground="{DynamicResource AccentBlueBrush}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                 </DockPanel>
             </Border>
 
-            <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="18,12">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Width="44" Height="44" Background="#EFF6FC" BorderBrush="#0F6CBD" BorderThickness="1" CornerRadius="2" Margin="0,0,14,0" VerticalAlignment="Center">
-                    <TextBlock x:Name="BannerCodeBadge" Text="CR" Foreground="#0F6CBD" FontFamily="{StaticResource MonoFont}" FontSize="15" FontWeight="Bold"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </Border>
-
-                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock x:Name="StoreNumberText" Text="Store #6142" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="2" Padding="6,1" VerticalAlignment="Center" Margin="0,0,14,0">
-                            <TextBlock x:Name="CountryFlagText" Text="US" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </Border>
-                        <TextBlock Text="Health:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock x:Name="StoreNumberText" Text="Store #6142" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="BannerCodeBadge" Text="CR" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="·" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="CountryFlagText" Text="US" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                        <TextBlock Text="Health" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <ComboBox x:Name="HealthCombo" Width="150" MinHeight="32" SelectionChanged="HealthCombo_SelectionChanged">
                             <ComboBoxItem Content="On Track" Tag="On Track"/>
                             <ComboBoxItem Content="At Risk" Tag="At Risk"/>
@@ -110,20 +70,20 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Store Name:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBox x:Name="StoreNameTextBox" Width="260" MinHeight="32" Margin="0,0,14,0"/>
-                        <TextBlock Text="Property:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBlock x:Name="StoreMallText" Text="Yorkdale Shopping Centre" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="Store name" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="StoreNameTextBox" Width="260" MinHeight="32" Margin="0,0,16,0"/>
+                        <TextBlock Text="Property" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="StoreMallText" Text="Yorkdale Shopping Centre" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
-                        <TextBlock Text="Target Open:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBox x:Name="TargetDateTextBox" Width="130" MinHeight="32" FontFamily="{StaticResource MonoFont}"/>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                        <TextBlock Text="Target open" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="TargetDateTextBox" Width="130" MinHeight="32"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <TextBlock Text="Stage:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Stage" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <ComboBox x:Name="OperationalStatusCombo" Width="165" MinHeight="32">
                             <ComboBoxItem Content="Grand Open"/>
                             <ComboBoxItem Content="Fixturing"/>
@@ -135,17 +95,16 @@
                     </StackPanel>
                 </StackPanel>
             </Grid>
-        </Border>
         </StackPanel>
 
-        <!-- ROW 2: TECHNICAL SPECIFICATION TABS -->
-        <TabControl x:Name="DetailTabControl" Grid.Row="2" Margin="14,10,14,0">
+        <!-- ROW 1: TECHNICAL SPECIFICATION TABS -->
+        <TabControl x:Name="DetailTabControl" Grid.Row="1" Margin="24,0,24,0">
             <!-- TAB 1: SITE SURVEY -->
-            <TabItem Header="1. Site Survey">
+            <TabItem Header="Site survey">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="20,16">
-                        <TextBlock Text="STRUCTURAL &amp; DEMARCATION SPECIFICATIONS" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
-                        <Grid Margin="0,0,0,14">
+                    <StackPanel Margin="0,16,12,16">
+                        <TextBlock Text="Structural &amp; demarcation" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <Grid Margin="0,0,0,16">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="18"/>
@@ -153,14 +112,14 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Ceiling Type:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox x:Name="SurveyCeilingTypeTextBox" MinHeight="34" Margin="0,0,0,12"/>
+                                <TextBlock Text="Ceiling type" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="SurveyCeilingTypeTextBox" MinHeight="32" Margin="0,0,0,12"/>
 
-                                <TextBlock Text="Clear Deck Height (Feet):" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox x:Name="SurveyCeilingHeightTextBox" MinHeight="34" FontFamily="{StaticResource MonoFont}" Margin="0,0,0,12"/>
+                                <TextBlock Text="Clear deck height (feet)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="SurveyCeilingHeightTextBox" MinHeight="32" Margin="0,0,0,12"/>
 
-                                <TextBlock Text="Survey Status:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <ComboBox x:Name="SurveyStatusCombo" MinHeight="34" Margin="0,0,0,12">
+                                <TextBlock Text="Survey status" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="SurveyStatusCombo" MinHeight="32" Margin="0,0,0,12">
                                     <ComboBoxItem Content="Completed &amp; Approved"/>
                                     <ComboBoxItem Content="Submitted (Review Pending)"/>
                                     <ComboBoxItem Content="Scheduled"/>
@@ -170,43 +129,39 @@
                             </StackPanel>
 
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Demarc Location:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox x:Name="SurveyDemarcLocationTextBox" MinHeight="34" Margin="0,0,0,12"/>
+                                <TextBlock Text="Demarc location" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="SurveyDemarcLocationTextBox" MinHeight="32" Margin="0,0,0,12"/>
 
-                                <TextBlock Text="Demarc Conduit Status:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <ComboBox x:Name="SurveyConduitCombo" MinHeight="34" Margin="0,0,0,12">
+                                <TextBlock Text="Demarc conduit status" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="SurveyConduitCombo" MinHeight="32" Margin="0,0,0,12">
                                     <ComboBoxItem Content="Clear &amp; Available (Ready)" Tag="True"/>
                                     <ComboBoxItem Content="Blocked / Missing (Requires Riser Work)" Tag="False"/>
                                     <ComboBoxItem Content="Demarc in Backroom (Direct)" Tag="True"/>
                                 </ComboBox>
 
-                                <TextBlock Text="Surveyor / Field Dispatch:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox x:Name="SurveyorTextBox" MinHeight="34" Margin="0,0,0,12"/>
+                                <TextBlock Text="Surveyor / field dispatch" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="SurveyorTextBox" MinHeight="32" Margin="0,0,0,12"/>
                             </StackPanel>
                         </Grid>
 
-                        <Border Background="{DynamicResource BgCanvasBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="2" Padding="14">
-                            <StackPanel>
-                                <TextBlock Text="FIELD OBSERVATIONS &amp; INFRASTRUCTURE NOTES" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10"/>
-                                <Grid Margin="0,0,0,12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="18"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Network Rack Location:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="SurveyRackLocationTextBox" MinHeight="34"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Survey Submission Date:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="SurveyDateTextBox" MinHeight="34" FontFamily="{StaticResource MonoFont}"/>
-                                    </StackPanel>
-                                </Grid>
-                                <TextBlock Text="Facility Observations (Drop Pole, Audio, Ladder, Washrooms):" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                <TextBox x:Name="SurveyNotesTextBox" MinHeight="72" VerticalContentAlignment="Top" Padding="8,6" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                        <TextBlock Text="Field observations &amp; notes" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,12"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="18"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Network rack location" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="SurveyRackLocationTextBox" MinHeight="32"/>
                             </StackPanel>
-                        </Border>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Survey submission date" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="SurveyDateTextBox" MinHeight="32"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Facility observations (drop pole, audio, ladder, washrooms)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="SurveyNotesTextBox" MinHeight="72" VerticalContentAlignment="Top" Padding="8,6" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -518,25 +473,25 @@
             </TabItem>
         </TabControl>
 
-        <!-- ROW 3: FOOTER ACTION BAR -->
-        <Border Grid.Row="3" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,1,0,0" Padding="18,10" Margin="0,10,0,0">
+        <!-- ROW 2: FOOTER ACTION BAR -->
+        <Border Grid.Row="2" Background="{DynamicResource BgCanvasBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="24,12" Margin="0,12,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock x:Name="SaveNotificationText" Grid.Column="0" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#107C10" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SaveNotificationText" Grid.Column="0" Text="" FontSize="12" Foreground="{DynamicResource StatusGreenBrush}" VerticalAlignment="Center"/>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="FooterRefreshButton" Content="🔄 Refresh Live" Click="RefreshButton_Click"
-                            Padding="12,0" MinHeight="32" Margin="0,0,8,0" ToolTip="Fetch latest database state and display what changed"/>
-                    <Button Content="💾 Save Now (Autosave Active)" Click="SaveButton_Click"
-                            Style="{StaticResource PrimaryButton}" Padding="14,0" MinHeight="32" Margin="0,0,8,0"/>
-                    <Button Content="🕒 Change History..." Click="ViewHistoryButton_Click"
+                    <Button x:Name="FooterRefreshButton" Content="Refresh" Click="RefreshButton_Click"
+                            Padding="12,0" MinHeight="32" Margin="0,0,8,0" ToolTip="Fetch latest database state"/>
+                    <Button Content="History..." Click="ViewHistoryButton_Click"
                             Padding="12,0" MinHeight="32" Margin="0,0,8,0"/>
                     <Button Content="Close" Click="CloseButton_Click"
-                            Width="90" MinHeight="32"/>
+                            Padding="12,0" MinHeight="32" Margin="0,0,8,0"/>
+                    <Button Content="Save" Click="SaveButton_Click"
+                            Style="{StaticResource PrimaryButton}" Padding="16,0" MinHeight="32"/>
                 </StackPanel>
             </Grid>
         </Border>
