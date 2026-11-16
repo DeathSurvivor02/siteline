@@ -59,20 +59,13 @@ namespace YMInc.Tests
                 var rootGrid = loginWin.Content as Grid;
                 Assert.NotNull(rootGrid);
 
-                // Ensure no 320px column definition exists in root grid (it uses 3 rows now)
+                // Ensure no 320px column definition exists in root grid (it uses 2 rows: form + status bar)
                 Assert.Empty(rootGrid.ColumnDefinitions);
-                Assert.Equal(3, rootGrid.RowDefinitions.Count);
+                Assert.Equal(2, rootGrid.RowDefinitions.Count);
 
-                // 2. Row 1 houses the centered Fluent card
-                var centerGrid = rootGrid.Children.OfType<Grid>().FirstOrDefault(g => Grid.GetRow(g) == 1);
-                Assert.NotNull(centerGrid);
-                Assert.Equal(VerticalAlignment.Center, centerGrid.VerticalAlignment);
-                Assert.Equal(HorizontalAlignment.Center, centerGrid.HorizontalAlignment);
-
-                var cardBorder = centerGrid.Children.OfType<Border>().FirstOrDefault();
-                Assert.NotNull(cardBorder);
-                Assert.Equal(400, cardBorder.Width);
-                Assert.Equal(new CornerRadius(8), cardBorder.CornerRadius);
+                // 2. Row 0 houses the plain sign-in StackPanel
+                var formStack = rootGrid.Children.OfType<StackPanel>().FirstOrDefault(s => Grid.GetRow(s) == 0);
+                Assert.NotNull(formStack);
 
                 // 3. Check Input Controls via FindName
                 var userBox = (TextBox)loginWin.FindName("UsernameTextBox");
