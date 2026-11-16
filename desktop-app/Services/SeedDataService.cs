@@ -543,7 +543,7 @@ namespace YMInc.StoreDeploymentApp.Services
                     FiscalYear = 2026,
                     FiscalWeek = 42,
                     WeekLabel = "Fiscal 2026 — Week 42",
-                    DateRange = "Oct 18 – Oct 24, 2026",
+                    DateRange = NrfCalendarCalculator.FormatWeekRange(42, 2026),
                     TotalActiveProjects = 24,
                     CompletedThisWeek = 17,
                     InProgress = 5,

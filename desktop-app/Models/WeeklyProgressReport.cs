@@ -51,7 +51,7 @@ namespace YMInc.StoreDeploymentApp.Models
         public int FiscalYear { get; set; } = 2026;
         public int FiscalWeek { get; set; } = 42;
         public string WeekLabel { get; set; } = "Fiscal 2026 — Week 42";
-        public string DateRange { get; set; } = "Oct 18 – Oct 24, 2026";
+        public string DateRange { get; set; } = Services.NrfCalendarCalculator.FormatWeekRange(42, 2026);
         public string WeekDateRange => DateRange;
         public int TotalActiveProjects { get; set; } = 0;
         public int TotalActiveFleet => TotalActiveProjects;
