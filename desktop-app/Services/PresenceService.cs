@@ -45,6 +45,8 @@ namespace YMInc.StoreDeploymentApp.Services
     public static class PresenceService
     {
         public static readonly string CurrentSessionId = Guid.NewGuid().ToString("N");
+        public static bool IsReadOnlyMode =>
+            string.Equals(Environment.GetEnvironmentVariable("SITELINE_READONLY"), "1", StringComparison.Ordinal);
         private static readonly DatabaseService _db = new();
         private static User? _currentUser;
         private static string? _currentStoreNumber;
@@ -80,12 +82,14 @@ namespace YMInc.StoreDeploymentApp.Services
             _currentStoreNumber = null;
             _currentSection = "Lobby";
             _currentField = null;
+            if (IsReadOnlyMode) return;
             await _db.RemovePresenceAsync(CurrentSessionId);
             PresenceUpdated?.Invoke();
         }
 
         public static async Task HeartbeatAsync()
         {
+            if (IsReadOnlyMode) return;
             if (_currentUser == null)
             {
                 _currentUser = new User

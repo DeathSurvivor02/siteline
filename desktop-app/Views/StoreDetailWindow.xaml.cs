@@ -40,20 +40,30 @@ namespace YMInc.StoreDeploymentApp.Views
             }
 
             // Immediately wire events so no user input is ever missed
-            WireAutosaveEvents();
-            DetailTabControl.SelectionChanged += OnTabSelectionChanged;
-            RealtimeSyncService.Instance.Start(_databaseService.UnpooledConnectionString);
-            RealtimeSyncService.Instance.StoreChanged += OnRemoteStoreChange;
-            RealtimeSyncService.Instance.PresenceChanged += OnRemotePresenceChange;
-            SaveNotificationText.Text = "🟢 Autosave & Live Co-editing Active";
+            if (!PresenceService.IsReadOnlyMode)
+            {
+                WireAutosaveEvents();
+                DetailTabControl.SelectionChanged += OnTabSelectionChanged;
+                RealtimeSyncService.Instance.Start(_databaseService.UnpooledConnectionString);
+                RealtimeSyncService.Instance.StoreChanged += OnRemoteStoreChange;
+                RealtimeSyncService.Instance.PresenceChanged += OnRemotePresenceChange;
+                SaveNotificationText.Text = "🟢 Autosave & Live Co-editing Active";
+            }
+            else
+            {
+                SaveNotificationText.Text = "Read-only mode (SITELINE_READONLY=1)";
+            }
 
             Loaded += async (s, e) =>
             {
                 ThemeService.ApplyThemeToWindow(this);
                 await _databaseService.TestConnectionAsync();
-                await PresenceService.EnterStoreAsync(_store.StoreNumber, _currentUser, GetCurrentTabName());
-                await RefreshCollaboratorsAsync();
-                StartHeartbeat();
+                if (!PresenceService.IsReadOnlyMode)
+                {
+                    await PresenceService.EnterStoreAsync(_store.StoreNumber, _currentUser, GetCurrentTabName());
+                    await RefreshCollaboratorsAsync();
+                    StartHeartbeat();
+                }
             };
 
             ThemeService.ThemeChanged += (s, e) => ThemeService.ApplyThemeToWindow(this);
@@ -311,7 +321,7 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void QueueAutosave(string section)
         {
-            if (_isPopulating) return;
+            if (_isPopulating || PresenceService.IsReadOnlyMode) return;
             _pendingAutosaveSection = section;
             _autosaveTimer.Stop();
             _autosaveTimer.Start();

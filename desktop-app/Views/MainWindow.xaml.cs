@@ -67,6 +67,7 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void InitializeLiveSync()
         {
+            if (PresenceService.IsReadOnlyMode) return;
             DatabaseService.StartCalendarWatcher();
             DatabaseService.CalendarChangedExternally += OnExternalCalendarChanged;
 
