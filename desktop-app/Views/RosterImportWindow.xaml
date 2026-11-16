@@ -16,21 +16,23 @@
 
         <!-- Header -->
         <DockPanel Grid.Row="0" Margin="24,20,24,12">
-            <StackPanel>
-                <TextBlock Text="Import store roster" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                <TextBlock x:Name="ImportSubtitleText" Text="Ingest corporate store spreadsheets (.csv or .xlsx) into PostgreSQL." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
-            </StackPanel>
-            <Border x:Name="ImportModeBadge" BorderBrush="#C42B1C" BorderThickness="1" CornerRadius="3" Padding="6,2" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <Border x:Name="ImportModeBadge" DockPanel.Dock="Right" BorderBrush="#C42B1C" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="12,0,0,0" VerticalAlignment="Top">
                 <TextBlock x:Name="ImportModeBadgeText" Text="Production DB" FontSize="12" Foreground="#C42B1C"/>
             </Border>
+            <StackPanel>
+                <TextBlock Text="Import store roster" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock x:Name="ImportSubtitleText" Text="Choose a .csv or .xlsx file. Every row is checked before anything is saved; then store contacts, opening dates and landlord links are updated." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
         </DockPanel>
 
         <!-- File Select Area (no box) -->
         <StackPanel Grid.Row="1" Margin="24,8,24,20">
-            <TextBlock Text="Validates storefront records against the PostgreSQL schema and updates store contacts, opening dates, and landlord links." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
             <TextBlock x:Name="ActionPromptText" Text="Roster spreadsheet" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
             <DockPanel>
-                <Button x:Name="BrowseBtn" DockPanel.Dock="Right" Content="Validate dataset" Click="BrowseButton_Click" MinHeight="32" Padding="14,0" Margin="8,0,0,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                    <Button Content="Choose file..." Click="BrowseButton_Click" MinHeight="32" Padding="12,0" Margin="0,0,8,0"/>
+                    <Button x:Name="BrowseBtn" Content="Check file" Click="BrowseButton_Click" MinHeight="32" Padding="14,0"/>
+                </StackPanel>
                 <TextBlock x:Name="SelectedFileText" Text="importer/sample_store_roster.csv" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
             <TextBlock x:Name="StatusResultText" Text="Ready to parse columns..." FontSize="12" Foreground="{DynamicResource StatusGreenBrush}"
@@ -41,7 +43,7 @@
         <Border Grid.Row="2" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="24,12">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Cancel" Click="CancelButton_Click" MinHeight="32" Padding="14,0" Margin="0,0,8,0"/>
-                <Button x:Name="SyncButton" Content="Commit to database" Click="SyncButton_Click" MinHeight="32" Padding="16,0"
+                <Button x:Name="SyncButton" Content="Import" Click="SyncButton_Click" MinHeight="32" Padding="16,0"
                         Style="{StaticResource PrimaryButton}" IsEnabled="False"/>
             </StackPanel>
         </Border>

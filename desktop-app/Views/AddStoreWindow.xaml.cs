@@ -17,14 +17,7 @@ namespace YMInc.StoreDeploymentApp.Views
         {
             InitializeComponent();
             _databaseService = databaseService ?? new DatabaseService();
-
-            if (isDummyMode)
-            {
-                AddStoreModeBadge.Background = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFF4CE"));
-                AddStoreModeBadge.BorderBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#D97706"));
-                AddStoreModeBadgeText.Text = "STANDALONE DUMMY DB";
-                AddStoreModeBadgeText.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#795500"));
-            }
+            EnvironmentHelper.ApplyBadge(AddStoreModeBadge, AddStoreModeBadgeText, _databaseService, isDummyMode);
 
             // Defaults
             TargetOpenDateBox.Text = DateTime.Now.AddDays(35).ToString("yyyy-MM-dd");

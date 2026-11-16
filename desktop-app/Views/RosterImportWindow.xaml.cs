@@ -20,6 +20,7 @@ namespace YMInc.StoreDeploymentApp.Views
         public RosterImportWindow()
         {
             InitializeComponent();
+            EnvironmentHelper.ApplyBadge(ImportModeBadge, ImportModeBadgeText, _dbService);
             Loaded += (s, e) => ThemeService.ApplyThemeToWindow(this);
             ThemeService.ThemeChanged += (s, e) => ThemeService.ApplyThemeToWindow(this);
         }

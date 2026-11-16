@@ -66,7 +66,7 @@
         <!-- ROW 1: QUIET STATUS BAR -->
         <Border Grid.Row="1" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="32,10">
             <DockPanel>
-                <TextBlock Text="PostgreSQL connected" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="Connected" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                 <Button x:Name="ThemeToggleButton" Content="Dark theme" Click="ThemeToggleButton_Click"
                         Style="{StaticResource TextLinkButton}" HorizontalAlignment="Right" VerticalAlignment="Center"
                         ToolTip="Switch between Light and Dark theme"/>
