@@ -38,6 +38,8 @@ namespace YMInc.StoreDeploymentApp.Models
             get => MallContacted ? "Contacted" : "Not Contacted";
             set => MallContacted = value != null && !value.Contains("Not", StringComparison.OrdinalIgnoreCase) && !value.Equals("No", StringComparison.OrdinalIgnoreCase);
         }
+        public string PlainRequirementsDisplay => HasRequirements ? "Required" : "Not required";
+
         public string RequirementsStatusDisplay
         {
             get => HasRequirements ? "Has Req." : (MallContacted ? "No Req. (Contacted)" : "Not Contacted");

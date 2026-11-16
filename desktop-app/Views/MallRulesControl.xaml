@@ -19,19 +19,17 @@
 
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock x:Name="HasReqsBadgeText" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
-                <TextBlock Text=" has requirements" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,24,2"/>
+                <TextBlock Text=" with requirements · " FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
 
                 <TextBlock x:Name="ContactedNoReqsBadgeText" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
-                <TextBlock Text=" contacted, no req" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,24,2"/>
+                <TextBlock Text=" contacted, none required · " FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
 
                 <TextBlock x:Name="NotContactedBadgeText" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource StatusRedBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
                 <TextBlock Text=" not contacted" FontSize="14" Foreground="{DynamicResource StatusRedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Content="New property" Click="AddNewMallButton_Click" MinHeight="32" Padding="12,0" Margin="0,0,12,0"/>
-                <Button Content="Pop out" Click="PopOutButton_Click" Style="{StaticResource TextLinkButton}" VerticalAlignment="Center"
-                        ToolTip="Open in detached window"/>
+                <Button Content="New property" Click="AddNewMallButton_Click" MinHeight="32" Padding="12,0"/>
             </StackPanel>
         </Grid>
 
@@ -70,8 +68,8 @@
                         </TextBlock>
                     </Grid>
 
-                    <ComboBox x:Name="RequirementsFilterCombo" Width="195" MinHeight="32" Margin="0,0,12,0" SelectionChanged="RequirementsFilterCombo_SelectionChanged">
-                        <ComboBoxItem Content="All Requirement Statuses" Tag="ALL" IsSelected="True"/>
+                    <ComboBox x:Name="RequirementsFilterCombo" Width="175" MinHeight="32" Margin="0,0,12,0" SelectionChanged="RequirementsFilterCombo_SelectionChanged">
+                        <ComboBoxItem Content="All statuses" Tag="ALL" IsSelected="True"/>
                         <ComboBoxItem Content="Has Requirements" Tag="HAS_REQ"/>
                         <ComboBoxItem Content="No Req. (Contacted)" Tag="NO_REQ_CONTACTED"/>
                         <ComboBoxItem Content="Not Contacted" Tag="NOT_CONTACTED"/>
@@ -90,12 +88,12 @@
                           HorizontalScrollBarVisibility="Disabled"
                           SelectionChanged="MallsGrid_SelectionChanged" CellEditEnding="MallsGrid_CellEditEnding">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Code" Binding="{Binding MallCode, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="108"/>
-                        <DataGridTextColumn Header="Property name" Binding="{Binding PropertyName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="*"/>
-                        <DataGridTextColumn Header="City" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="105"/>
-                        <DataGridTextColumn Header="State" Binding="{Binding StateProvince, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="56"/>
-                        <DataGridTextColumn Header="Outreach" Binding="{Binding ContactedDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="96"/>
-                        <DataGridTextColumn Header="Requirements" Binding="{Binding RequirementsStatusDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="104"/>
+                        <DataGridTextColumn Header="Code" Binding="{Binding MallCode, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="96"/>
+                        <DataGridTextColumn Header="Property name" Binding="{Binding PropertyName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="*" MinWidth="220"/>
+                        <DataGridTextColumn Header="City" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="100"/>
+                        <DataGridTextColumn Header="State" Binding="{Binding StateProvince, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="52"/>
+                        <DataGridTextColumn Header="Outreach" Binding="{Binding ContactedDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="92"/>
+                        <DataGridTextColumn Header="Requirements" Binding="{Binding PlainRequirementsDisplay, Mode=OneWay}" Width="105" IsReadOnly="True"/>
                     </DataGrid.Columns>
                 </DataGrid>
 

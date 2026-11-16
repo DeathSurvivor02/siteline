@@ -108,7 +108,9 @@ namespace YMInc.StoreDeploymentApp.Views
 
             var list = filtered.ToList();
             MallsGrid.ItemsSource = list;
-            CountSummaryText.Text = $"Showing {list.Count} of {_allMalls.Count} Mall Properties ({baseSet.Count} in {_countryFilter})";
+            CountSummaryText.Text = list.Count == _allMalls.Count
+                ? $"{list.Count} properties"
+                : $"{list.Count} of {_allMalls.Count} properties";
 
             if (MallsGrid.SelectedItem == null && list.Count > 0)
             {
@@ -187,8 +189,11 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void PopulateForm(MallProperty mall)
         {
-            FormHeaderTitle.Text = $"Edit: {mall.PropertyName} ({mall.RequirementsStatusDisplay})";
-            FormHeaderSubtitle.Text = $"Landlord: {mall.LandlordCompany} | Code: {mall.MallCode} | Team: {(string.IsNullOrWhiteSpace(mall.AssignedTeamMember) ? "Unassigned" : mall.AssignedTeamMember)}";
+            string teamName = string.IsNullOrWhiteSpace(mall.AssignedTeamMember)
+                ? "Unassigned"
+                : mall.AssignedTeamMember.Replace(" (PM)", "").Replace(" (PA)", "");
+            FormHeaderTitle.Text = mall.PropertyName;
+            FormHeaderSubtitle.Text = $"{mall.LandlordCompany} · {mall.MallCode} · {teamName}";
 
             FormMallCodeText.Text = mall.MallCode;
             FormPropertyNameText.Text = mall.PropertyName;
