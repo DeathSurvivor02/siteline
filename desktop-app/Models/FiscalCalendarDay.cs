@@ -94,6 +94,26 @@ namespace YMInc.StoreDeploymentApp.Models
 
         public string ShortTag => TypeShortLabel;
 
+        public string ShortActivityName => ActivityType switch
+        {
+            var t when t.Contains("Turnover", StringComparison.OrdinalIgnoreCase) => "Store turnover",
+            var t when t.Contains("TTU", StringComparison.OrdinalIgnoreCase) => "Turn-up",
+            var t when t.Contains("Circuit", StringComparison.OrdinalIgnoreCase) => "Circuit",
+            var t when t.Contains("Cabling", StringComparison.OrdinalIgnoreCase) => "Cabling",
+            var t when t.Contains("Pole", StringComparison.OrdinalIgnoreCase) => "Power pole",
+            var t when t.Contains("Survey", StringComparison.OrdinalIgnoreCase) => "Site survey",
+            _ => ActivityType
+        };
+
+        public string PlainTimeWindow
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(TimeWindow)) return "";
+                return TimeWindow.Replace(" - ", " to ").Replace("08:00", "8:00").Replace("09:00", "9:00");
+            }
+        }
+
         // Clean Enterprise Light / Dark Theme Badge Colors
         public string TypeBadgeBg => Services.ThemeService.IsDarkTheme
             ? TypeShortLabel switch
@@ -210,6 +230,7 @@ namespace YMInc.StoreDeploymentApp.Models
 
         public bool IsToday => CalendarDate.Date == DateTime.Today;
         public string TodayBadgeVisibility => IsToday ? "Visible" : "Collapsed";
+        public string NotTodayBadgeVisibility => IsToday ? "Collapsed" : "Visible";
         public string CardSelectedVisibility => IsSelected ? "Visible" : "Collapsed";
         public string RetailDayBadge => $"D{DayOfFiscalWeek}";
 
@@ -236,6 +257,10 @@ namespace YMInc.StoreDeploymentApp.Models
         public bool HasActivities => WorkItems.Count > 0;
         public bool HasWorkItems => WorkItems.Count > 0;
         public int CompletedActivitiesCount => WorkItems.Count(w => w.IsCompleted);
+
+        public List<CalendarWorkItem> DayColumnItems => WorkItems.Take(8).ToList();
+        public string OverflowMoreText => WorkItems.Count > 8 ? $"+{WorkItems.Count - 8} more" : "";
+        public string OverflowMoreVisibility => WorkItems.Count > 8 ? "Visible" : "Collapsed";
 
         public string ActivityCountBadge => WorkItems.Count > 0 ? $"{WorkItems.Count} {(WorkItems.Count == 1 ? "Item" : "Items")}" : "0 Items";
         public string WorkItemCountBadge => ActivityCountBadge;

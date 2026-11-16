@@ -90,7 +90,7 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 NewActivityStoreCombo.Items.Add(new ComboBoxItem
                 {
-                    Content = $"{store.StoreNumber} — {store.StoreName} ({store.City})",
+                    Content = $"{store.StoreNumber} · {store.StoreName}",
                     Tag = store
                 });
             }
@@ -331,6 +331,20 @@ namespace YMInc.StoreDeploymentApp.Views
             }
         }
 
+        private void DayMoreLink_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is FiscalCalendarDay day)
+            {
+                SelectDay(day);
+                WorkItemsDataGrid.ItemsSource = day.WorkItems.OrderBy(w => w.StoreNumber).ToList();
+                RecordCountText.Text = $"{day.WorkItems.Count} work orders on {day.ShortDateLabel}";
+                if (CalendarTabControl != null)
+                {
+                    CalendarTabControl.SelectedIndex = 1;
+                }
+            }
+        }
+
         private void DayCard_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (sender is FrameworkElement fe && fe.DataContext is FiscalCalendarDay day)
@@ -377,10 +391,29 @@ namespace YMInc.StoreDeploymentApp.Views
             int cabling = weekOrders.Count(w => w.ActivityType.Contains("Cabling"));
             int poles = weekOrders.Count(w => w.ActivityType.Contains("Pole"));
             int surveys = weekOrders.Count(w => w.ActivityType.Contains("Survey"));
+            int turnovers = weekOrders.Count(w => w.ActivityType.Contains("Turnover", StringComparison.OrdinalIgnoreCase));
 
             if (WeekSummaryLineText != null)
             {
-                WeekSummaryLineText.Text = $"{total} work orders · {completed} done · {ttu} turn-ups · {circuits} {(circuits == 1 ? "circuit" : "circuits")} · {cabling} cabling";
+                var parts = new List<string>
+                {
+                    $"{total} work orders",
+                    $"{completed} done"
+                };
+                if (turnovers == total && total > 0)
+                {
+                    parts.Add("all store turnovers");
+                }
+                else
+                {
+                    if (turnovers > 0) parts.Add($"{turnovers} store turnovers");
+                    if (ttu > 0) parts.Add($"{ttu} turn-ups");
+                    if (circuits > 0) parts.Add($"{circuits} {(circuits == 1 ? "circuit" : "circuits")}");
+                    if (cabling > 0) parts.Add($"{cabling} cabling");
+                    if (poles > 0) parts.Add($"{poles} power poles");
+                    if (surveys > 0) parts.Add($"{surveys} surveys");
+                }
+                WeekSummaryLineText.Text = string.Join(" · ", parts);
             }
 
             BadgeTtuCount.Text = $"TTU (Turn-Up): {ttu}";
