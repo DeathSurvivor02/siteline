@@ -127,9 +127,9 @@ namespace YMInc.Tests
                 var rootGrid = mainWindow.Content as Grid;
                 Assert.NotNull(rootGrid);
 
-                // Verify 2 Columns: Column 0 = 260px Fixed Sidebar, Column 1 = Flexible Main Content
+                // Verify 2 Columns: Column 0 = 228px Fixed Sidebar, Column 1 = Flexible Main Content
                 Assert.Equal(2, rootGrid.ColumnDefinitions.Count);
-                Assert.Equal(260.0, rootGrid.ColumnDefinitions[0].Width.Value);
+                Assert.Equal(228.0, rootGrid.ColumnDefinitions[0].Width.Value);
                 Assert.True(rootGrid.ColumnDefinitions[0].Width.IsAbsolute);
                 Assert.True(rootGrid.ColumnDefinitions[1].Width.IsStar);
 
@@ -149,18 +149,14 @@ namespace YMInc.Tests
                 Assert.Equal(HorizontalAlignment.Left, navCalendar.HorizontalContentAlignment);
                 Assert.Equal(HorizontalAlignment.Left, navCompliance.HorizontalContentAlignment);
 
-                // Inspect Quick Fleet Actions Buttons
+                // Inspect Header Action Controls (moved out of sidebar per Spec B)
                 var saveBtn = (Button)mainWindow.FindName("SaveAllButton");
-                var histBtn = (Button)mainWindow.FindName("HistoryToolbarButton");
+                var histItem = (MenuItem)mainWindow.FindName("HistoryToolbarButton");
                 var toolsBtn = (Button)mainWindow.FindName("ToolsMenuButton");
 
                 Assert.NotNull(saveBtn);
-                Assert.NotNull(histBtn);
+                Assert.NotNull(histItem);
                 Assert.NotNull(toolsBtn);
-
-                Assert.Equal(HorizontalAlignment.Left, saveBtn.HorizontalContentAlignment);
-                Assert.Equal(HorizontalAlignment.Left, histBtn.HorizontalContentAlignment);
-                Assert.Equal(HorizontalAlignment.Left, toolsBtn.HorizontalContentAlignment);
 
                 // Inspect Operator Profile Details
                 var userText = (TextBlock)mainWindow.FindName("CurrentUserNameText");
@@ -215,7 +211,7 @@ namespace YMInc.Tests
                 Assert.Equal(Visibility.Collapsed, homeView.Visibility);
                 Assert.Equal(Visibility.Collapsed, storesView.Visibility);
                 Assert.Equal(Visibility.Visible, calView.Visibility);
-                Assert.Contains("Field Schedule", titleText.Text);
+                Assert.Contains("4-5-4 Calendar", titleText.Text);
 
                 // Switch back to Home
                 mainWindow.NavigateToTab(MainWindow.NavigationTab.Home);
@@ -290,10 +286,10 @@ namespace YMInc.Tests
                 var kpiStyle = mainWindow.Resources["KpiCardStyle"] as Style;
                 Assert.NotNull(kpiStyle);
 
-                // Check MinHeight = 92
+                // Check MinHeight = 96
                 var minHeightSetter = kpiStyle.Setters.OfType<Setter>().FirstOrDefault(s => s.Property == FrameworkElement.MinHeightProperty);
                 Assert.NotNull(minHeightSetter);
-                Assert.Equal(92.0, Convert.ToDouble(minHeightSetter.Value));
+                Assert.Equal(96.0, Convert.ToDouble(minHeightSetter.Value));
 
                 // Check CornerRadius = 6
                 var cornerRadiusSetter = kpiStyle.Setters.OfType<Setter>().FirstOrDefault(s => s.Property == Border.CornerRadiusProperty);
@@ -343,25 +339,20 @@ namespace YMInc.Tests
                 Assert.Contains(filteredStores, s => s.StoreNumber == "1002");
                 Assert.DoesNotContain(filteredStores, s => s.StoreNumber == "1001");
 
-                // 3. Test Drill-Down: "Store Fleet Status" Card Click
+                // 3. Test Drill-Down: "Active In-Flight" Card Click -> filters Store Directory to In Progress
                 var fleetMethod = typeof(MainWindow).GetMethod("KpiCardFleetStatus_Click", BindingFlags.NonPublic | BindingFlags.Instance);
                 Assert.NotNull(fleetMethod);
                 fleetMethod.Invoke(mainWindow, new object?[] { null, null });
 
-                // Verify Tab remains in Stores Directory with all filters cleared
                 Assert.Equal(Visibility.Visible, storesView.Visibility);
-                Assert.Equal(Visibility.Collapsed, filterNotice.Visibility);
+                Assert.Equal(Visibility.Visible, filterNotice.Visibility);
 
-                var allStoresInGrid = storesGrid.ItemsSource?.Cast<StoreDeployment>().ToList();
-                Assert.NotNull(allStoresInGrid);
-                Assert.Equal(3, allStoresInGrid.Count);
-
-                // 4. Test Drill-Down: "Week Readiness" Card Click -> switches to Calendar
+                // 4. Test Drill-Down: "Fleet Readiness" Card Click -> filters Store Directory to Certified
                 var readinessMethod = typeof(MainWindow).GetMethod("KpiCardReadiness_Click", BindingFlags.NonPublic | BindingFlags.Instance);
                 Assert.NotNull(readinessMethod);
                 readinessMethod.Invoke(mainWindow, new object?[] { null, null });
-                Assert.Equal(Visibility.Visible, calView.Visibility);
-                Assert.Equal(Visibility.Collapsed, storesView.Visibility);
+                Assert.Equal(Visibility.Visible, storesView.Visibility);
+                Assert.Equal(Visibility.Visible, filterNotice.Visibility);
 
                 mainWindow.Close();
             });

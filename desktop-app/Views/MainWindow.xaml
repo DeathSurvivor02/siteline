@@ -17,9 +17,9 @@
             <Setter Property="BorderBrush" Value="{DynamicResource BorderLineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Padding" Value="16,12"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="MinHeight" Value="92"/>
+            <Setter Property="MinHeight" Value="96"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
@@ -32,7 +32,7 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition x:Name="SidebarColumn" Width="260"/> <!-- Column 0: Fixed Left-Hand Vertical Navigation Sidebar -->
+            <ColumnDefinition x:Name="SidebarColumn" Width="228"/> <!-- Column 0: Fixed Left-Hand Vertical Navigation Sidebar -->
             <ColumnDefinition Width="*"/>   <!-- Column 1: Main Content Workspace Area -->
         </Grid.ColumnDefinitions>
 
@@ -44,135 +44,65 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/> <!-- Section 1: Corporate Branding & Environment -->
                     <RowDefinition Height="Auto"/> <!-- Section 2: Primary Navigation Items -->
-                    <RowDefinition Height="Auto"/> <!-- Section 3: Quick Fleet Actions -->
                     <RowDefinition Height="*"/>    <!-- Spacer -->
-                    <RowDefinition Height="Auto"/> <!-- Section 4: Operator Profile Pill -->
+                    <RowDefinition Height="Auto"/> <!-- Section 3: Operator Footer -->
                 </Grid.RowDefinitions>
 
-                <!-- SECTION 1: CORPORATE BRANDING & ENVIRONMENT BADGE -->
-                <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="14,12">
+                <!-- SECTION 1: CORPORATE BRANDING & SINGLE ENVIRONMENT BADGE -->
+                <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="16,14">
                     <StackPanel>
-                        <DockPanel Margin="0,0,0,8">
-                            <Border Width="28" Height="28" Background="#0F6CBD" CornerRadius="4" Margin="0,0,10,0">
+                        <DockPanel Margin="0,0,0,10">
+                            <Border Width="28" Height="28" Background="{DynamicResource AccentBlueBrush}" CornerRadius="4" Margin="0,0,10,0">
                                 <TextBlock Text="YM" Foreground="#FFFFFF" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="11.5"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="YM Inc." FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="Store Deployment" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBlueBrush}"/>
+                                <TextBlock Text="YM Inc." FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Store Deployment" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                             </StackPanel>
                         </DockPanel>
 
-                        <!-- Live Environment Badges -->
-                        <WrapPanel Margin="0,2,0,0">
-                            <Border x:Name="TopWorkspaceBadge" Background="#0C5596" BorderBrush="#62ABF5" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,6,4">
-                                <TextBlock x:Name="TopWorkspaceBadgeText" Text="PROD DB" FontFamily="{StaticResource MonoFont}" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/>
-                            </Border>
-
-                            <Border x:Name="WorkspaceModePill" Background="#DBEAFE" BorderBrush="#0F6CBD" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,6,4">
-                                <TextBlock x:Name="WorkspaceModePillText" Text="LIVE DB" FontFamily="{StaticResource MonoFont}" FontSize="9.5" FontWeight="Bold" Foreground="#1E3A8A"/>
-                            </Border>
-
-                            <Border x:Name="TopCollaboratorsBadge" Background="#059669" BorderBrush="#34D399" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,4" Visibility="Collapsed">
-                                <TextBlock x:Name="TopCollaboratorsText" Text="👥 Online" FontFamily="{StaticResource MonoFont}" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF"/>
-                            </Border>
-                        </WrapPanel>
+                        <Border x:Name="TopWorkspaceBadge" Background="#FEF2F2" BorderBrush="#C42B1C" BorderThickness="1" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left">
+                            <TextBlock x:Name="TopWorkspaceBadgeText" Text="Production DB" FontSize="11.5" FontWeight="SemiBold" Foreground="#C42B1C"/>
+                        </Border>
+                        <Border x:Name="WorkspaceModePill" Visibility="Collapsed">
+                            <TextBlock x:Name="WorkspaceModePillText" Text=""/>
+                        </Border>
+                        <Border x:Name="TopCollaboratorsBadge" Background="#059669" BorderBrush="#34D399" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,6,0,0" HorizontalAlignment="Left" Visibility="Collapsed">
+                            <TextBlock x:Name="TopCollaboratorsText" Text="Online" FontSize="11.5" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        </Border>
                     </StackPanel>
                 </Border>
 
-                <!-- SECTION 2: PRIMARY NAVIGATION ITEMS -->
-                <StackPanel Grid.Row="1" Margin="10,12,10,6">
-                    <TextBlock Text="Navigation" Style="{StaticResource SectionLabelTextStyle}" Margin="8,0,0,6"/>
+                <!-- SECTION 2: PRIMARY NAVIGATION ITEMS (4 DESTINATIONS ONLY) -->
+                <StackPanel Grid.Row="1" Margin="8,14,8,8">
+                    <TextBlock Text="Navigation" Style="{StaticResource SectionLabelTextStyle}" Margin="12,0,0,8"/>
 
-                    <Button x:Name="NavHomeButton" Click="NavHomeButton_Click" Height="36" Margin="0,2" HorizontalContentAlignment="Left" Padding="12,0" Cursor="Hand">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📊" FontSize="13" Margin="0,0,10,0"/>
-                            <TextBlock Text="Overview" FontSize="12.5"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button x:Name="NavStoresButton" Click="NavStoresButton_Click" Height="36" Margin="0,2" HorizontalContentAlignment="Left" Padding="12,0" Cursor="Hand">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🏬" FontSize="13" Margin="0,0,10,0"/>
-                            <TextBlock Text="Store Directory" FontSize="12.5"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button x:Name="NavCalendarButton" Click="FiscalCalendarButton_Click" Height="36" Margin="0,2" HorizontalContentAlignment="Left" Padding="12,0" Cursor="Hand">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📅" FontSize="13" Margin="0,0,10,0"/>
-                            <TextBlock Text="4-5-4 Calendar" FontSize="12.5"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button x:Name="NavComplianceButton" Click="MallRulesButton_Click" Height="36" Margin="0,2" HorizontalContentAlignment="Left" Padding="12,0" Cursor="Hand"
-                            ToolTip="Open dedicated Landlord Compliance &amp; Mall Rules tool window">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📋" FontSize="13" Margin="0,0,10,0"/>
-                            <TextBlock Text="Landlord Compliance" FontSize="12.5"/>
-                        </StackPanel>
-                    </Button>
+                    <Button x:Name="NavHomeButton" Click="NavHomeButton_Click" Style="{StaticResource SidebarNavButton}" Content="Overview" Margin="0,2"/>
+                    <Button x:Name="NavStoresButton" Click="NavStoresButton_Click" Style="{StaticResource SidebarNavButton}" Content="Store Directory" Margin="0,2"/>
+                    <Button x:Name="NavCalendarButton" Click="FiscalCalendarButton_Click" Style="{StaticResource SidebarNavButton}" Content="4-5-4 Calendar" Margin="0,2"/>
+                    <Button x:Name="NavComplianceButton" Click="MallRulesButton_Click" Style="{StaticResource SidebarNavButton}" Content="Landlord Compliance" Margin="0,2"
+                            ToolTip="Open Landlord Compliance &amp; Mall Rules"/>
                 </StackPanel>
 
-                <!-- SECTION 3: QUICK FLEET ACTIONS -->
-                <StackPanel Grid.Row="2" Margin="10,8,10,6">
-                    <Separator Background="{DynamicResource BorderLightBrush}" Margin="4,0,4,10"/>
-                    <TextBlock Text="Fleet actions" Style="{StaticResource SectionLabelTextStyle}" Margin="8,0,0,6"/>
-
-                    <Button Content="➕  Add Store" Click="AddNewStoreButton_Click"
-                            Style="{StaticResource PrimaryButton}" Height="34" Margin="0,2" Padding="12,0" HorizontalContentAlignment="Left"
-                            ToolTip="Register a new store into the deployment fleet"/>
-
-                    <Button x:Name="SaveAllButton" Content="💾  Save (Ctrl+S)" Click="SaveAllChangesButton_Click"
-                            Height="32" Margin="0,2" Padding="12,0" HorizontalContentAlignment="Left" FontWeight="SemiBold"
-                            ToolTip="Commit all table edits, store specs, and schedules to database (Ctrl+S)"/>
-
-                    <Button x:Name="HistoryToolbarButton" Content="🕒  History" Click="OpenHistoryButton_Click"
-                            Height="32" Margin="0,2" Padding="12,0" HorizontalContentAlignment="Left" FontWeight="SemiBold"
-                            ToolTip="Open chronological audit log of edited records"/>
-
-                    <Button Content="🔄  Refresh Fleet" Click="ReconnectButton_Click"
-                            Height="32" Margin="0,2" Padding="12,0" HorizontalContentAlignment="Left"
-                            ToolTip="Refresh Fleet State from PostgreSQL"/>
-
-                    <Button x:Name="ToolsMenuButton" Content="⚙️  Tools &amp; Utilities ▾" Click="ToolsMenuButton_Click"
-                            Height="32" Margin="0,2" Padding="12,0" HorizontalContentAlignment="Left"
-                            ToolTip="Database and roster utilities">
-                        <Button.ContextMenu>
-                            <ContextMenu x:Name="ToolsContextMenu">
-                                <MenuItem Header="➕ Add New Store Deployment..." Click="AddNewStoreButton_Click"/>
-                                <Separator/>
-                                <MenuItem x:Name="ImportRosterButton" Header="📁 Import Store Roster (CSV)..." Click="ImportRosterButton_Click"/>
-                                <Separator/>
-                                <MenuItem Header="🔌 Reconnect to PostgreSQL 16" Click="ReconnectButton_Click"/>
-                            </ContextMenu>
-                        </Button.ContextMenu>
-                    </Button>
-                </StackPanel>
-
-                <!-- SECTION 4: BOTTOM OPERATOR PROFILE PILL -->
-                <Border Grid.Row="4" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" CornerRadius="6" Margin="10" Padding="10">
+                <!-- SECTION 3: OPERATOR FOOTER -->
+                <Border Grid.Row="3" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="16,12">
                     <StackPanel>
-                        <DockPanel>
-                            <Border Width="28" Height="28" Background="{DynamicResource AccentBlueBrush}" CornerRadius="14" Margin="0,0,8,0">
-                                <TextBlock Text="👤" FontSize="12" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="CurrentUserNameText" Text="Jordan Vance" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock x:Name="CurrentUserRoleBadge" Text="(PM)" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}"/>
-                            </StackPanel>
-                        </DockPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock x:Name="CurrentUserNameText" Text="Jordan Vance" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="CurrentUserRoleBadge" Text="(PM)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
 
-                        <Grid Margin="0,8,0,0">
+                        <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="8"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="ThemeToggleButton" Content="🌙 Dark" Click="ThemeToggleButton_Click"
-                                    Height="26" FontSize="11" Padding="4,0" ToolTip="Switch between Light and Dark Theme"/>
+                            <Button x:Name="ThemeToggleButton" Content="Dark" Click="ThemeToggleButton_Click"
+                                    MinHeight="32" FontSize="12" Padding="8,0" ToolTip="Switch between Light and Dark Theme"/>
                             <Button Grid.Column="2" Content="Sign Out" Click="SignOutButton_Click"
-                                    Height="26" FontSize="11" Padding="4,0" ToolTip="Switch Operator or Sign Out"/>
+                                    MinHeight="32" FontSize="12" Padding="8,0" ToolTip="Switch Operator or Sign Out"/>
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -184,41 +114,60 @@
         <!-- ========================================================================= -->
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="44"/> <!-- Row 0: Minimal Top Bar -->
+                <RowDefinition Height="48"/> <!-- Row 0: Header Bar -->
                 <RowDefinition Height="*"/>   <!-- Row 1: Main Workspace Area -->
-                <RowDefinition Height="26"/>  <!-- Row 2: Bottom Status Bar -->
+                <RowDefinition Height="28"/>  <!-- Row 2: Bottom Status Bar -->
             </Grid.RowDefinitions>
 
-            <!-- ROW 0: MINIMAL TOP BAR (BREADCRUMBS & FISCAL WEEK PICKER) -->
+            <!-- ROW 0: HEADER BAR (BREADCRUMBS, FISCAL WEEK PICKER, PRIMARY & MORE ACTIONS) -->
             <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="16,8">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/> <!-- Contextual Breadcrumbs -->
                         <ColumnDefinition Width="*"/>    <!-- Centered Fiscal Week Picker -->
-                        <ColumnDefinition Width="Auto"/> <!-- Live Status / Save Indicator -->
+                        <ColumnDefinition Width="Auto"/> <!-- Actions & Save Indicator -->
                     </Grid.ColumnDefinitions>
 
                     <!-- Contextual Breadcrumbs -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="SidebarToggleButton" Content="☰" Click="SidebarToggle_Click" Height="26" Width="28" Padding="0" Margin="0,0,10,0" ToolTip="Show / hide sidebar"/>
-                        <TextBlock Text="YM Inc." FontSize="12" Foreground="{DynamicResource TextMutedBrush}"/>
-                        <TextBlock Text=" › " FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0"/>
-                        <TextBlock x:Name="PageHeaderTitle" Text="Overview — Project Rollout Summary" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <Button x:Name="SidebarToggleButton" Content="Menu" Click="SidebarToggle_Click" MinHeight="32" Padding="10,0" Margin="0,0,12,0" FontSize="12" ToolTip="Show / hide sidebar"/>
+                        <TextBlock Text="YM Inc." FontSize="13" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text=" / " FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="PageHeaderTitle" Text="Overview" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <!-- Centered Fiscal Week Picker -->
                     <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="FISCAL WEEK:" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" 
+                        <TextBlock Text="Fiscal week:" FontSize="12" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                        <Button Content="◀" Click="PrevWeekButton_Click" Height="26" Width="26" Padding="0" Margin="0,0,2,0" ToolTip="Previous Fiscal Week"/>
-                        <ComboBox x:Name="FiscalWeekComboBox" Width="220" Height="26" VerticalContentAlignment="Center" 
-                                  FontFamily="{StaticResource MonoFont}" FontSize="11" SelectionChanged="FiscalWeekComboBox_SelectionChanged"/>
-                        <Button Content="▶" Click="NextWeekButton_Click" Height="26" Width="26" Padding="0" Margin="2,0,0,0" ToolTip="Next Fiscal Week"/>
+                        <Button Content="&lt;" Click="PrevWeekButton_Click" MinHeight="32" Width="32" Padding="0" Margin="0,0,4,0" ToolTip="Previous Fiscal Week"/>
+                        <ComboBox x:Name="FiscalWeekComboBox" Width="220" Height="32" VerticalContentAlignment="Center"
+                                  FontFamily="{StaticResource MonoFont}" FontSize="12" SelectionChanged="FiscalWeekComboBox_SelectionChanged"/>
+                        <Button Content="&gt;" Click="NextWeekButton_Click" MinHeight="32" Width="32" Padding="0" Margin="4,0,0,0" ToolTip="Next Fiscal Week"/>
                     </StackPanel>
 
-                    <!-- Live Save & Sync Status -->
+                    <!-- Save, Primary Add Store, and More Menu -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock x:Name="LastSaveStatusText" Text="✓ All Changes Saved" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="SemiBold" Foreground="#15803D" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="LastSaveStatusText" Text="Saved" FontFamily="{StaticResource MonoFont}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StatusGreenBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <Button x:Name="SaveAllButton" Content="Save (Ctrl+S)" Click="SaveAllChangesButton_Click"
+                                MinHeight="32" Padding="12,0" FontSize="13" Margin="0,0,8,0"
+                                ToolTip="Commit all table edits, store specs, and schedules to database (Ctrl+S)"/>
+                        <Button Content="Add Store" Click="AddNewStoreButton_Click"
+                                Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="14,0" FontSize="13" Margin="0,0,8,0"
+                                ToolTip="Register a new store into the deployment fleet"/>
+                        <Button x:Name="ToolsMenuButton" Content="More" Click="ToolsMenuButton_Click"
+                                MinHeight="32" Padding="12,0" FontSize="13"
+                                ToolTip="History, refresh, and roster utilities">
+                            <Button.ContextMenu>
+                                <ContextMenu x:Name="ToolsContextMenu">
+                                    <MenuItem x:Name="HistoryToolbarButton" Header="Change History..." Click="OpenHistoryButton_Click"/>
+                                    <MenuItem Header="Refresh Fleet" Click="ReconnectButton_Click"/>
+                                    <Separator/>
+                                    <MenuItem x:Name="ImportRosterButton" Header="Import Store Roster (CSV)..." Click="ImportRosterButton_Click"/>
+                                    <MenuItem Header="Reconnect to PostgreSQL" Click="ReconnectButton_Click"/>
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -236,7 +185,7 @@
                         <RowDefinition Height="*"/>    <!-- Row 2: Store Rollout Status DataGrid -->
                     </Grid.RowDefinitions>
 
-                    <!-- ROW 0: 3 STANDARDIZED HIGH-SIGNAL METRIC CARDS -->
+                    <!-- ROW 0: 3 EQUAL, CALM KPI CARDS -->
                     <Grid Grid.Row="0" Margin="0,0,0,10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -249,14 +198,14 @@
                         <!-- Card 1: Fleet Readiness -->
                         <Border Grid.Column="0" Style="{StaticResource KpiCardStyle}"
                                 MouseLeftButtonUp="KpiCardReadiness_Click"
-                                ToolTip="Click to inspect rollout schedule in 4-5-4 Calendar">
+                                ToolTip="Click to view certified stores in Store Directory">
                             <StackPanel>
-                                <DockPanel>
-                                    <TextBlock x:Name="KpiWeekLabel" Text="FLEET READINESS" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                    <TextBlock x:Name="KpiDeltaBadge" Text="+12% vs Wk 40" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="#15803D" HorizontalAlignment="Right"/>
-                                </DockPanel>
-                                <TextBlock x:Name="KpiOverallPctText" Text="95% Certified" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,2"/>
-                                <TextBlock x:Name="KpiCertifiedStoresText" Text="355 / 376 Stores Certified" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="KpiWeekLabel" Text="Week 42 fleet readiness" Style="{StaticResource CaptionTextStyle}"/>
+                                <TextBlock x:Name="KpiOverallPctText" Text="79% Certified" Style="{StaticResource KpiValueTextStyle}" Margin="0,4,0,4"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="KpiCertifiedStoresText" Text="158 / 200 stores deployed" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="KpiDeltaBadge" Text="+0% vs Wk 41" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StatusGreenBrush}" Margin="8,0,0,0"/>
+                                </StackPanel>
                                 <TextBlock x:Name="KpiWeekDateRangeText" Text="" Visibility="Collapsed"/>
                             </StackPanel>
                         </Border>
@@ -264,14 +213,12 @@
                         <!-- Card 2: Active In-Flight -->
                         <Border Grid.Column="2" Style="{StaticResource KpiCardStyle}"
                                 MouseLeftButtonUp="KpiCardFleetStatus_Click"
-                                ToolTip="Click to explore all in-flight stores in Store Directory">
+                                ToolTip="Click to view in-progress stores in Store Directory">
                             <StackPanel>
-                                <DockPanel>
-                                    <TextBlock Text="ACTIVE IN-FLIGHT" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                    <TextBlock x:Name="KpiActiveFleetBadge" Text="19 In Progress" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" HorizontalAlignment="Right"/>
-                                </DockPanel>
-                                <TextBlock x:Name="KpiInProgressStoresText" Text="19 In Progress" FontSize="24" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,4,0,2"/>
-                                <TextBlock x:Name="KpiWeekTasksText" Text="Cabling, Poles &amp; Circuits Active" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="Active in-flight" Style="{StaticResource CaptionTextStyle}"/>
+                                <TextBlock x:Name="KpiInProgressStoresText" Text="34 In Progress" Style="{StaticResource KpiValueTextStyle}" Margin="0,4,0,4"/>
+                                <TextBlock x:Name="KpiWeekTasksText" Text="1 pending • 200 active tasks" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="KpiActiveFleetBadge" Text="" Visibility="Collapsed"/>
                                 <TextBlock x:Name="KpiTaskExecPctBadge" Text="" Visibility="Collapsed"/>
                                 <TextBlock x:Name="KpiWeekCategoryBreakdownText" Text="" Visibility="Collapsed"/>
                             </StackPanel>
@@ -282,14 +229,12 @@
                                 MouseLeftButtonUp="KpiCardBlockers_Click"
                                 ToolTip="Click to filter critical blockers and escalations in Store Directory">
                             <StackPanel>
-                                <DockPanel>
-                                    <TextBlock Text="EXCEPTIONS &amp; BLOCKERS" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                    <Border x:Name="KpiBlockerBadgeBorder" Background="#FEF2F2" CornerRadius="2" Padding="6,1" HorizontalAlignment="Right">
-                                        <TextBlock x:Name="KpiBlockerBadgeText" Text="PRIORITY ↗" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="#B91C1C"/>
-                                    </Border>
-                                </DockPanel>
-                                <TextBlock x:Name="KpiBlockedStoresText" Text="1 Blocked" FontSize="24" FontWeight="Bold" Foreground="#B91C1C" Margin="0,4,0,2"/>
-                                <TextBlock x:Name="KpiBlockedSubText" Text="Requires landlord / circuit escalation" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="Exceptions &amp; blockers" Style="{StaticResource CaptionTextStyle}"/>
+                                <TextBlock x:Name="KpiBlockedStoresText" Text="7 Blocked" Style="{StaticResource KpiValueTextStyle}" Foreground="{DynamicResource StatusRedBrush}" Margin="0,4,0,4"/>
+                                <TextBlock x:Name="KpiBlockedSubText" Text="Requires landlord / circuit escalation" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <Border x:Name="KpiBlockerBadgeBorder" Visibility="Collapsed">
+                                    <TextBlock x:Name="KpiBlockerBadgeText" Text=""/>
+                                </Border>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -319,42 +264,42 @@
                                 </Border>
 
                                 <!-- 5 Milestones Progress Bars -->
-                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="12,6">
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="14,8">
                                     <StackPanel>
                                         <!-- Milestone 1: Site Surveys -->
-                                        <DockPanel Margin="0,3,0,2">
-                                            <TextBlock Text="1. Site Surveys" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone1Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
+                                        <DockPanel Margin="0,4,0,4">
+                                            <TextBlock Text="1. Site Surveys" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock x:Name="Milestone1Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
                                         </DockPanel>
-                                        <ProgressBar x:Name="Milestone1Bar" Height="5" Minimum="0" Maximum="100" Value="80" Background="{DynamicResource BorderLightBrush}" Foreground="#0F6CBD" BorderThickness="0" Margin="0,0,0,6"/>
+                                        <ProgressBar x:Name="Milestone1Bar" Height="4" Minimum="0" Maximum="100" Value="80" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
 
                                         <!-- Milestone 2: Wiremold Power Poles -->
-                                        <DockPanel Margin="0,3,0,2">
-                                            <TextBlock Text="2. Power Poles" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone2Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
+                                        <DockPanel Margin="0,4,0,4">
+                                            <TextBlock Text="2. Power Poles" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock x:Name="Milestone2Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
                                         </DockPanel>
-                                        <ProgressBar x:Name="Milestone2Bar" Height="5" Minimum="0" Maximum="100" Value="70" Background="{DynamicResource BorderLightBrush}" Foreground="#0F6CBD" BorderThickness="0" Margin="0,0,0,6"/>
+                                        <ProgressBar x:Name="Milestone2Bar" Height="4" Minimum="0" Maximum="100" Value="70" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
 
                                         <!-- Milestone 3: Cat6 Plenum Cabling -->
-                                        <DockPanel Margin="0,3,0,2">
-                                            <TextBlock Text="3. Cat6 Cabling" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone3Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
+                                        <DockPanel Margin="0,4,0,4">
+                                            <TextBlock Text="3. Cat6 Cabling" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock x:Name="Milestone3Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
                                         </DockPanel>
-                                        <ProgressBar x:Name="Milestone3Bar" Height="5" Minimum="0" Maximum="100" Value="60" Background="{DynamicResource BorderLightBrush}" Foreground="#0F6CBD" BorderThickness="0" Margin="0,0,0,6"/>
+                                        <ProgressBar x:Name="Milestone3Bar" Height="4" Minimum="0" Maximum="100" Value="60" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
 
                                         <!-- Milestone 4: Dual-WAN Telecom -->
-                                        <DockPanel Margin="0,3,0,2">
-                                            <TextBlock Text="4. Dual-WAN Circuit" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone4Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
+                                        <DockPanel Margin="0,4,0,4">
+                                            <TextBlock Text="4. Dual-WAN Circuit" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock x:Name="Milestone4Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
                                         </DockPanel>
-                                        <ProgressBar x:Name="Milestone4Bar" Height="5" Minimum="0" Maximum="100" Value="50" Background="{DynamicResource BorderLightBrush}" Foreground="#15803D" BorderThickness="0" Margin="0,0,0,6"/>
+                                        <ProgressBar x:Name="Milestone4Bar" Height="4" Minimum="0" Maximum="100" Value="50" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0" Margin="0,0,0,10"/>
 
                                         <!-- Milestone 5: POS Commissioning & QA -->
-                                        <DockPanel Margin="0,3,0,2">
-                                            <TextBlock Text="5. POS QA &amp; Go-Live" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="Milestone5Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
+                                        <DockPanel Margin="0,4,0,4">
+                                            <TextBlock Text="5. POS QA &amp; Go-Live" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock x:Name="Milestone5Text" Text="0/0 (0%)" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
                                         </DockPanel>
-                                        <ProgressBar x:Name="Milestone5Bar" Height="5" Minimum="0" Maximum="100" Value="45" Background="{DynamicResource BorderLightBrush}" Foreground="#D97706" BorderThickness="0"/>
+                                        <ProgressBar x:Name="Milestone5Bar" Height="4" Minimum="0" Maximum="100" Value="45" Background="{DynamicResource BorderLightBrush}" Foreground="{DynamicResource AccentBlueBrush}" BorderThickness="0"/>
                                     </StackPanel>
                                 </ScrollViewer>
                             </Grid>
@@ -368,11 +313,11 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
 
-                                <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,6">
+                                <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,8">
                                     <DockPanel>
-                                        <TextBlock x:Name="WeekScheduleFeedHeader" Text="WEEK 41 SCHEDULED FIELD OPERATIONS" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                        <Button Content="📅 Full 4-5-4 Calendar ↗" Click="FiscalCalendarButton_Click"
-                                                Height="24" Padding="10,0" FontSize="11" HorizontalAlignment="Right"
+                                        <TextBlock x:Name="WeekScheduleFeedHeader" Text="Week 42 scheduled field work" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"/>
+                                        <Button Content="Full 4-5-4 Calendar" Click="FiscalCalendarButton_Click"
+                                                MinHeight="28" Padding="10,0" FontSize="12" HorizontalAlignment="Right"
                                                 ToolTip="Open full NRF 4-5-4 fiscal calendar and daily operational board"/>
                                     </DockPanel>
                                 </Border>
@@ -411,174 +356,56 @@
                         </StackPanel>
                     </Grid>
 
-                <!-- ROW 2: STORE ROLLOUT STATUS TABLE -->
-                <Border Grid.Row="2" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1">
+                <!-- ROW 2: NEEDS ATTENTION LIST (BLOCKED STORES & OPEN FIELD WORK, MAX 8 ROWS) -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="0">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1" Padding="12,6">
+                        <Border Grid.Row="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="14,10">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Text="Store rollout roster" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"
-                                               ToolTip="Hover to preview, click to inspect, double-click for specs"/>
-                                    <TextBlock x:Name="ActiveProjectTitleText" Text="" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="8,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Needs attention" Style="{StaticResource SectionLabelTextStyle}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="NeedsAttentionSummaryText" Text="Blocked stores and open field work" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="ActiveProjectTitleText" Text="" Visibility="Collapsed"/>
                                     <TextBlock x:Name="ActiveProjectSubText" Text="" Visibility="Collapsed"/>
                                 </StackPanel>
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <Button Content="➕ Add Store..." Click="AddNewStoreButton_Click" Height="26" Padding="8,0" FontSize="11" FontWeight="SemiBold" Margin="0,0,6,0" ToolTip="Register a new store into the deployment fleet"/>
-                                    <Button Content="💾 Save" Click="SaveAllChangesButton_Click" Style="{StaticResource PrimaryButton}" Height="26" Padding="8,0" FontSize="11" Margin="0,0,6,0" ToolTip="Save Roster Edits"/>
-                                    <Button Content="🕒 History" Click="OpenHistoryButton_Click" Height="26" Padding="8,0" FontSize="11" Margin="0,0,6,0" ToolTip="View History"/>
-                                    <Button Content="Store Directory ►" Click="NavStoresButton_Click" Height="26" Padding="8,0" FontSize="11" ToolTip="Open Full Store Directory &amp; Property Inspector"/>
-                                </StackPanel>
+                                <Button Grid.Column="1" Content="View all in Store Directory" Click="NavStoresButton_Click"
+                                        MinHeight="28" Padding="10,0" FontSize="12"
+                                        ToolTip="Open full Store Directory &amp; Property Inspector"/>
                             </Grid>
                         </Border>
 
-                        <DataGrid x:Name="HomeStoresPreviewGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False"
-                                  BorderThickness="0"
-                                  HorizontalScrollBarVisibility="Auto"
-                                  VerticalScrollBarVisibility="Auto"
-                                  RowStyle="{StaticResource StoreDataGridRowStyle}"
-                                  SelectionChanged="HomeStoresPreviewGrid_SelectionChanged"
-                                  MouseDoubleClick="HomeStoresPreviewGrid_MouseDoubleClick"
-                                  BeginningEdit="Grid_BeginningEdit" CellEditEnding="StoreGrid_CellEditEnding">
+                        <DataGrid x:Name="HomeNeedsAttentionGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                                  BorderThickness="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                  MouseDoubleClick="HomeNeedsAttentionGrid_MouseDoubleClick">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="72" Width="78" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
-                                <DataGridTemplateColumn Header="Co-edit" Width="75" IsReadOnly="True">
+                                <DataGridTextColumn Header="Store #" Binding="{Binding StoreNumber}" MinWidth="72" Width="80" FontFamily="{StaticResource MonoFont}" FontWeight="Bold"/>
+                                <DataGridTextColumn Header="Store name" Binding="{Binding StoreName}" Width="200" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="140"/>
+                                <DataGridTextColumn Header="Stage / status" Binding="{Binding StatusText}" Width="180"/>
+                                <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*"/>
+                                <DataGridTemplateColumn Header="Action" Width="96" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="3" Padding="4,1" Margin="2,0"
-                                                    Visibility="{Binding HasCollaborator, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}"
-                                                    ToolTip="Active teammate currently co-editing this store">
-                                                <TextBlock Text="{Binding ActiveCollaboratorPill}" FontFamily="{StaticResource MonoFont}" FontSize="9" FontWeight="Bold" Foreground="#1E40AF"/>
-                                            </Border>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="Banner" Binding="{Binding BannerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
-                                <DataGridTextColumn Header="Store name" Binding="{Binding StoreName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160" FontWeight="SemiBold"/>
-                                <DataGridTextColumn Header="Mall / property" Binding="{Binding MallName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="180"/>
-                                <DataGridTextColumn Header="City / prov" Binding="{Binding CityState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
-                                <DataGridTextColumn Header="Region" Binding="{Binding CountryFlag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="60" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTextColumn Header="Stage" Binding="{Binding OperationalStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160"/>
-                                <DataGridTextColumn Header="Power poles" Binding="{Binding PowerPoleSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
-                                <DataGridTextColumn Header="Cabling" Binding="{Binding CablingSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170"/>
-                                <DataGridTextColumn Header="Circuits" Binding="{Binding CircuitSummary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="95"/>
-                                <DataGridTextColumn Header="Health" Binding="{Binding OverallHealth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="110" FontWeight="SemiBold"/>
-                                <DataGridTextColumn Header="Target open" Binding="{Binding TargetOpenDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="96" Width="105" FontFamily="{StaticResource MonoFont}"/>
-                                <DataGridTemplateColumn Header="Record" Width="75" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <Button Content="Specs..." Tag="{Binding}" Click="RowOpenSpecsButton_Click" Padding="6,2" FontSize="11"/>
+                                            <Button Content="Inspect" Tag="{Binding}" Click="NeedsAttentionInspectButton_Click" MinHeight="26" Padding="10,0" FontSize="12"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
 
-                        <!-- ROW 2: SELECTED STORE QUICK INSPECTOR (ON-CLICK DOCKED PANEL) -->
-                        <Border Grid.Row="2" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,1,0,0" Padding="14,9">
-                            <Grid>
-                                <!-- EMPTY STATE: NO STORE SELECTED -->
-                                <Border x:Name="HomeEmptyStoreBanner" Visibility="Visible" Padding="4,2">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="🏬" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="CLICK ANY STORE IN THE ROSTER TO INSPECT REAL-TIME TECHNICAL SPECIFICATIONS, WAN CIRCUITS &amp; LANDLORD RULES"
-                                                   FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
-                                        <TextBlock Text="— or double-click to open full engineering record" FontSize="11" Foreground="#9CA3AF" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Border>
-
-                                <!-- ACTIVE SELECTION STATE -->
-                                <Grid x:Name="HomeSelectedStoreBanner" Visibility="Collapsed">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/> <!-- Store Tag / Banner / Name / Location -->
-                                        <ColumnDefinition Width="16"/>   <!-- Spacer -->
-                                        <ColumnDefinition Width="*"/>    <!-- Quick Specs Chips -->
-                                        <ColumnDefinition Width="Auto"/> <!-- Action Buttons -->
-                                    </Grid.ColumnDefinitions>
-
-                                    <!-- Col 0: Store Identity & Location -->
-                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
-                                            <Border Background="#0F6CBD" CornerRadius="3" Padding="6,2" Margin="0,0,6,0">
-                                                <TextBlock x:Name="HomeSelectedStoreNumberBadge" Text="STORE #1024" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="10.5" Foreground="#FFFFFF"/>
-                                            </Border>
-                                            <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,6,0">
-                                                <TextBlock x:Name="HomeSelectedStoreBannerBadge" Text="Charlotte Russe" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                            </Border>
-                                            <TextBlock x:Name="HomeSelectedStoreNameText" Text="Yorkdale Shopping Centre" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock x:Name="HomeSelectedStoreLocationText" Text="📍 Toronto, ON (CA) • Yorkdale Shopping Centre" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                            <TextBlock Text=" • " Foreground="#9CA3AF"/>
-                                            <TextBlock x:Name="HomeSelectedStoreTargetDateText" Text="Target Open: 2026-11-15" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
-                                        </StackPanel>
-                                    </StackPanel>
-
-                                    <!-- Col 2: Live Technical Specs Chips -->
-                                    <WrapPanel Grid.Column="2" VerticalAlignment="Center" Margin="10,0">
-                                        <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2,8,2">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="STAGE: " FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
-                                                <TextBlock x:Name="HomeSelectedStoreStageText" Text="Ready" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="#15803D"/>
-                                            </StackPanel>
-                                        </Border>
-
-                                        <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2,8,2">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="HEALTH: " FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
-                                                <TextBlock x:Name="HomeSelectedStoreHealthText" Text="Normal" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}"/>
-                                            </StackPanel>
-                                        </Border>
-
-                                        <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2,8,2"
-                                                Cursor="Hand" MouseLeftButtonUp="HomeSelectedStoreCircuitsChip_Click" ToolTip="Click to inspect Dual Circuits (Tab 4)">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="🌐 CIRCUITS: " FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}"/>
-                                                <TextBlock x:Name="HomeSelectedStoreCircuitsText" Text="Bell Fiber / LTE" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            </StackPanel>
-                                        </Border>
-
-                                        <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2,8,2"
-                                                Cursor="Hand" MouseLeftButtonUp="HomeSelectedStoreCablingChip_Click" ToolTip="Click to inspect Structured Cabling (Tab 3)">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="🔌 CABLING: " FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}"/>
-                                                <TextBlock x:Name="HomeSelectedStoreCablingText" Text="12 drops Cat6" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            </StackPanel>
-                                        </Border>
-
-                                        <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2,0,2"
-                                                Cursor="Hand" MouseLeftButtonUp="HomeSelectedStorePolesChip_Click" ToolTip="Click to inspect Wiremold Power Poles (Tab 2)">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="⚡ POLES: " FontFamily="{StaticResource MonoFont}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}"/>
-                                                <TextBlock x:Name="HomeSelectedStorePolesText" Text="4 Installed" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </WrapPanel>
-
-                                    <!-- Col 3: Direct Action Shortcuts -->
-                                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Button Content="📋 Full Specs..." Click="HomeSelectedStoreOpenSpecs_Click"
-                                                Style="{StaticResource PrimaryButton}" Height="28" Padding="10,0" Margin="0,0,6,0"
-                                                ToolTip="Open complete engineering and deployment specifications for this store"/>
-                                        <Button Content="🏬 In Directory ►" Click="HomeSelectedStoreViewInDirectory_Click"
-                                                Height="28" Padding="10,0" Margin="0,0,6,0"
-                                                ToolTip="Jump to Store Directory tab with this store selected"/>
-                                        <Button Content="📜 Mall Rules..." Click="HomeSelectedStoreMallRules_Click"
-                                                Height="28" Padding="10,0"
-                                                ToolTip="Inspect landlord compliance rules for this property"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Grid>
-                        </Border>
+                        <TextBlock x:Name="NeedsAttentionEmptyText" Grid.Row="1"
+                                   Text="No blocked stores or open field work for this week."
+                                   FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Visibility="Collapsed"/>
                     </Grid>
                 </Border>
             </Grid>
@@ -791,12 +618,21 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Button Grid.Column="0" Content="🔌 Cabling" Click="InspectorCabling_Click" Height="26" Padding="4,0" Margin="0,0,3,0" ToolTip="Open Structured Cabling specs directly"/>
-                                        <Button Grid.Column="1" Content="🌐 Circuits" Click="InspectorCircuits_Click" Height="26" Padding="4,0" Margin="3,0,3,0" ToolTip="Open Dual Circuits specs directly"/>
-                                        <Button Grid.Column="2" Content="⚡ Poles" Click="InspectorPoles_Click" Height="26" Padding="4,0" Margin="3,0,0,0" ToolTip="Open Power Poles specs directly"/>
+                                        <Button Grid.Column="0" Content="Cabling" Click="InspectorCabling_Click" MinHeight="28" Padding="4,0" Margin="0,0,3,0" FontSize="12" ToolTip="Open Structured Cabling specs directly"/>
+                                        <Button Grid.Column="1" Content="Circuits" Click="InspectorCircuits_Click" MinHeight="28" Padding="4,0" Margin="3,0,3,0" FontSize="12" ToolTip="Open Dual Circuits specs directly"/>
+                                        <Button Grid.Column="2" Content="Poles" Click="InspectorPoles_Click" MinHeight="28" Padding="4,0" Margin="3,0,0,0" FontSize="12" ToolTip="Open Power Poles specs directly"/>
                                     </Grid>
-                                    <Button Content="📋 Full Store Specifications..." Click="InspectSelectedButton_Click"
-                                            Style="{StaticResource PrimaryButton}" Height="28" HorizontalAlignment="Stretch"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="6"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Content="Full Store Specifications..." Click="InspectSelectedButton_Click"
+                                                Style="{StaticResource PrimaryButton}" MinHeight="32" HorizontalAlignment="Stretch"/>
+                                        <Button Grid.Column="2" Content="Mall Rules..." Click="InspectorMallRules_Click"
+                                                MinHeight="32" Padding="10,0" FontSize="12" ToolTip="Inspect landlord compliance rules for this property"/>
+                                    </Grid>
                                 </StackPanel>
                             </Border>
                         </Grid>
