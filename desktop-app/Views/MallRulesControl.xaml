@@ -6,148 +6,124 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Row 0: Command & KPI Ribbon -->
+            <RowDefinition Height="Auto"/> <!-- Row 0: Summary Line & Actions -->
             <RowDefinition Height="*"/>    <!-- Row 1: Master-Detail Split Workspace -->
-            <RowDefinition Height="24"/>   <!-- Row 2: Status Bar -->
         </Grid.RowDefinitions>
 
-        <!-- ==================== ROW 0: COMMAND & KPI RIBBON ==================== -->
-        <Border Grid.Row="0" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="14,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+        <!-- ==================== ROW 0: SUMMARY LINE & ACTIONS ==================== -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                    <TextBlock Text="Manage property outreach status, TTU/cabling mandates, COI thresholds, and loading dock windows. Cells and fields are directly editable."
-                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                </StackPanel>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="HasReqsBadgeText" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
+                <TextBlock Text=" has requirements" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,24,2"/>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="2" Padding="10,4" Margin="0,0,6,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="#107C10" Margin="0,0,6,0"/>
-                            <TextBlock Text="Has Req: " FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                            <TextBlock x:Name="HasReqsBadgeText" Text="0" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        </StackPanel>
-                    </Border>
-                    <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="2" Padding="10,4" Margin="0,0,6,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="#D97706" Margin="0,0,6,0"/>
-                            <TextBlock Text="No Req (Contacted): " FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                            <TextBlock x:Name="ContactedNoReqsBadgeText" Text="0" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        </StackPanel>
-                    </Border>
-                    <Border Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="2" Padding="10,4" Margin="0,0,12,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="#B91C1C" Margin="0,0,6,0"/>
-                            <TextBlock Text="Not Contacted: " FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                            <TextBlock x:Name="NotContactedBadgeText" Text="0" FontSize="11.5" FontWeight="Bold" Foreground="#EF4444"/>
-                        </StackPanel>
-                    </Border>
+                <TextBlock x:Name="ContactedNoReqsBadgeText" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
+                <TextBlock Text=" contacted, no req" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="0,0,24,2"/>
 
-                    <Button Content="💾 Save Selected" Click="SaveButton_Click"
-                            Style="{StaticResource PrimaryButton}" MinHeight="30" Padding="12,0" Margin="0,0,6,0"/>
-                    <Button Content="+ New Property" Click="AddNewMallButton_Click"
-                            MinHeight="30" Padding="12,0" Margin="0,0,6,0"/>
-                    <Button Content="🕒 Change History..." Click="OpenHistoryButton_Click"
-                            MinHeight="30" Padding="12,0" Margin="0,0,6,0"/>
-                    <Button Content="↗ Pop Out" Click="PopOutButton_Click" MinHeight="30" Padding="10,0"
-                            ToolTip="Open in detached window"/>
-                </StackPanel>
-            </Grid>
-        </Border>
+                <TextBlock x:Name="NotContactedBadgeText" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource StatusRedBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Bottom"/>
+                <TextBlock Text=" not contacted" FontSize="14" Foreground="{DynamicResource StatusRedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="New property" Click="AddNewMallButton_Click" MinHeight="32" Padding="12,0" Margin="0,0,12,0"/>
+                <Button Content="Pop out" Click="PopOutButton_Click" Style="{StaticResource TextLinkButton}" VerticalAlignment="Center"
+                        ToolTip="Open in detached window"/>
+            </StackPanel>
+        </Grid>
 
         <!-- ==================== ROW 1: MASTER-DETAIL SPLIT ==================== -->
-        <Grid Grid.Row="1" Margin="14,10">
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1.35*"/>
-                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1.25*"/>
+                <ColumnDefinition Width="24"/>
                 <ColumnDefinition Width="1.0*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- LEFT PANE: Directory List & Filter -->
-            <Border Grid.Column="0" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" Padding="12">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+            <!-- LEFT PANE: Directory List & Filter (NO BOX) -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                    <Grid Grid.Row="0" Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <TextBox x:Name="SearchBox" Grid.Column="0" TextChanged="SearchBox_TextChanged"
-                                 MinHeight="32" Margin="0,0,8,0" ToolTip="Filter by mall code, property name, landlord, or city..."/>
-
-                        <ComboBox x:Name="RequirementsFilterCombo" Grid.Column="1" Width="195" MinHeight="32" Margin="0,0,8,0" SelectionChanged="RequirementsFilterCombo_SelectionChanged">
-                            <ComboBoxItem Content="All Requirement Statuses" Tag="ALL" IsSelected="True"/>
-                            <ComboBoxItem Content="Has Requirements" Tag="HAS_REQ"/>
-                            <ComboBoxItem Content="No Req. (Contacted)" Tag="NO_REQ_CONTACTED"/>
-                            <ComboBoxItem Content="Not Contacted" Tag="NOT_CONTACTED"/>
-                            <ComboBoxItem Content="All Contacted Malls" Tag="ALL_CONTACTED"/>
-                            <ComboBoxItem Content="All Missing Requirements" Tag="ALL_NO_REQ"/>
-                        </ComboBox>
-
-                        <ComboBox x:Name="CountryFilterCombo" Grid.Column="2" Width="125" MinHeight="32" SelectionChanged="CountryFilterCombo_SelectionChanged">
-                            <ComboBoxItem Content="All Regions" Tag="ALL" IsSelected="True"/>
-                            <ComboBoxItem Content="US — United States" Tag="US"/>
-                            <ComboBoxItem Content="CA — Canada" Tag="CA"/>
-                        </ComboBox>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                    <Grid Width="220" Margin="0,0,12,0">
+                        <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" MinHeight="32"
+                                 ToolTip="Filter by mall code, property name, landlord, or city"/>
+                        <TextBlock Text="Search properties" IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,0,0"
+                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                     </Grid>
 
-                    <DataGrid x:Name="MallsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False" CanUserAddRows="False"
-                              SelectionChanged="MallsGrid_SelectionChanged" CellEditEnding="MallsGrid_CellEditEnding">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="CODE" Binding="{Binding MallCode, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="88" FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="PROPERTY NAME" Binding="{Binding PropertyName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="1.5*" MinWidth="135" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="CITY" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="95"/>
-                            <DataGridTextColumn Header="ST" Binding="{Binding StateProvince, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="48" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="OUTREACH" Binding="{Binding ContactedDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="98" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="REQUIREMENTS STATUS" Binding="{Binding RequirementsStatusDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="140" FontWeight="SemiBold"/>
-                            <DataGridTextColumn Header="COI" Binding="{Binding CoiDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="50" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="AFTER HRS" Binding="{Binding AfterHoursDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="78" FontFamily="{StaticResource MonoFont}"/>
-                            <DataGridTextColumn Header="CABLING CO" Binding="{Binding CablingVendor, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="92"/>
-                            <DataGridTextColumn Header="DELIVERY WINDOW" Binding="{Binding DeliveryWindow, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="135" FontFamily="{StaticResource MonoFont}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
+                    <ComboBox x:Name="RequirementsFilterCombo" Width="195" MinHeight="32" Margin="0,0,12,0" SelectionChanged="RequirementsFilterCombo_SelectionChanged">
+                        <ComboBoxItem Content="All Requirement Statuses" Tag="ALL" IsSelected="True"/>
+                        <ComboBoxItem Content="Has Requirements" Tag="HAS_REQ"/>
+                        <ComboBoxItem Content="No Req. (Contacted)" Tag="NO_REQ_CONTACTED"/>
+                        <ComboBoxItem Content="Not Contacted" Tag="NOT_CONTACTED"/>
+                        <ComboBoxItem Content="All Contacted Malls" Tag="ALL_CONTACTED"/>
+                        <ComboBoxItem Content="All Missing Requirements" Tag="ALL_NO_REQ"/>
+                    </ComboBox>
 
-                    <TextBlock x:Name="CountSummaryText" Grid.Row="2" Text="Showing Mall Properties"
-                               FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0"/>
-                </Grid>
-            </Border>
+                    <ComboBox x:Name="CountryFilterCombo" Width="125" MinHeight="32" SelectionChanged="CountryFilterCombo_SelectionChanged">
+                        <ComboBoxItem Content="All Regions" Tag="ALL" IsSelected="True"/>
+                        <ComboBoxItem Content="US — United States" Tag="US"/>
+                        <ComboBoxItem Content="CA — Canada" Tag="CA"/>
+                    </ComboBox>
+                </StackPanel>
 
-            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+                <DataGrid x:Name="MallsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False" CanUserAddRows="False"
+                          HorizontalScrollBarVisibility="Disabled"
+                          SelectionChanged="MallsGrid_SelectionChanged" CellEditEnding="MallsGrid_CellEditEnding">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Code" Binding="{Binding MallCode, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="108"/>
+                        <DataGridTextColumn Header="Property name" Binding="{Binding PropertyName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="*"/>
+                        <DataGridTextColumn Header="City" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="105"/>
+                        <DataGridTextColumn Header="State" Binding="{Binding StateProvince, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="56"/>
+                        <DataGridTextColumn Header="Outreach" Binding="{Binding ContactedDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="96"/>
+                        <DataGridTextColumn Header="Requirements" Binding="{Binding RequirementsStatusDisplay, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="104"/>
+                    </DataGrid.Columns>
+                </DataGrid>
 
-            <!-- RIGHT PANE: Mall Requirements Form -->
-            <Border Grid.Column="2" Background="{DynamicResource BgPanelBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" Padding="14">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="CountSummaryText" Grid.Row="2" Text="Showing Mall Properties"
+                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,0"/>
+            </Grid>
+
+            <!-- RIGHT PANE: Mall Requirements Form (NO BOX) -->
+            <Border Grid.Column="2" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1,0,0,0" Padding="20,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,24,0">
                     <StackPanel>
-                        <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" CornerRadius="2" Padding="12,8" Margin="0,0,0,12">
-                            <StackPanel>
-                                <TextBlock x:Name="FormHeaderTitle" Text="Property Compliance Record" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock x:Name="FormHeaderSubtitle" Text="Select a property from the table or create a new record." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
-                            </StackPanel>
-                        </Border>
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock x:Name="FormHeaderTitle" Text="Property compliance record" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="FormHeaderSubtitle" Text="Select a property from the table or create a new record." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
 
-                        <Grid Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="12"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Mall Code:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                <TextBox x:Name="FormMallCodeText" MinHeight="32" FontFamily="{StaticResource MonoFont}"/>
+                                <TextBlock Text="Mall code" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormMallCodeText" MinHeight="32"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Country:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                <TextBlock Text="Country" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                                 <ComboBox x:Name="FormCountryCombo" MinHeight="32">
                                     <ComboBoxItem Content="CA — Canada" Tag="CA" IsSelected="True"/>
                                     <ComboBoxItem Content="US — United States" Tag="US"/>
@@ -155,33 +131,125 @@
                             </StackPanel>
                         </Grid>
 
-                        <StackPanel Margin="0,0,0,8">
-                            <TextBlock Text="Property Name:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Property name" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                             <TextBox x:Name="FormPropertyNameText" MinHeight="32"/>
                         </StackPanel>
 
-                        <StackPanel Margin="0,0,0,8">
-                            <TextBlock Text="Street Address:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Street address" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                             <TextBox x:Name="FormAddressText" MinHeight="32"/>
                         </StackPanel>
 
-                        <Grid Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="12"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Landlord Company:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                <TextBlock Text="Landlord company" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                                 <TextBox x:Name="FormLandlordText" MinHeight="32"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Property Type:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                <TextBlock Text="Property type" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                                 <ComboBox x:Name="FormPropertyTypeCombo" MinHeight="32">
                                     <ComboBoxItem Content="Enclosed Regional Mall" IsSelected="True"/>
                                     <ComboBoxItem Content="Power Centre / Strip Mall"/>
                                     <ComboBoxItem Content="Outlet Centre"/>
                                     <ComboBoxItem Content="Street Front Flagship"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="City" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormCityText" MinHeight="32"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Province / state" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormStateProvinceText" MinHeight="32"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Property management contacts" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Operations contact" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormContactNameText" MinHeight="32"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Operations phone" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormContactPhoneText" MinHeight="32"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Operations email" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormContactEmailText" MinHeight="32"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Security dispatch phone" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormSecurityPhoneText" MinHeight="32"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Outreach status &amp; deployment protocols" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Landlord contacted" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="FormMallContactedCombo" MinHeight="32">
+                                    <ComboBoxItem Content="Yes — Contacted" Tag="True" IsSelected="True"/>
+                                    <ComboBoxItem Content="No — Not Contacted" Tag="False"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Assigned team member" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormTeamMemberText" MinHeight="32"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="COI required" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="FormCoiCombo" MinHeight="32">
+                                    <ComboBoxItem Content="Yes — Certificate Required" Tag="True" IsSelected="True"/>
+                                    <ComboBoxItem Content="No — Exempt" Tag="False"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="After hours required" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="FormAfterHoursCombo" MinHeight="32">
+                                    <ComboBoxItem Content="Yes — Night Shift Only" Tag="True"/>
+                                    <ComboBoxItem Content="No — Daytime Permitted" Tag="False" IsSelected="True"/>
                                 </ComboBox>
                             </StackPanel>
                         </Grid>
@@ -193,164 +261,55 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="City:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                <TextBox x:Name="FormCityText" MinHeight="32"/>
+                                <TextBlock Text="Delivery window" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormDeliveryWindowText" MinHeight="32" Text="06:00 - 09:30"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Province / State:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                <TextBox x:Name="FormStateProvinceText" MinHeight="32" FontFamily="{StaticResource MonoFont}"/>
+                                <TextBlock Text="Min. general liability ($)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormLiabilityText" MinHeight="32" Text="5000000"/>
                             </StackPanel>
                         </Grid>
 
-                        <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" CornerRadius="2" Padding="12" Margin="0,0,0,10">
-                            <StackPanel>
-                                <TextBlock Text="PROPERTY MANAGEMENT CONTACTS" FontSize="11" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,8"/>
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Operations Contact Name:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormContactNameText" MinHeight="32"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Operations Phone:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormContactPhoneText" MinHeight="32" FontFamily="{StaticResource MonoFont}"/>
-                                    </StackPanel>
-                                </Grid>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Operations Email:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormContactEmailText" MinHeight="32"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Security Dispatch Phone:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormSecurityPhoneText" MinHeight="32" FontFamily="{StaticResource MonoFont}"/>
-                                    </StackPanel>
-                                </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Assigned cabling contractor" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormCablingVendorText" MinHeight="32"/>
                             </StackPanel>
-                        </Border>
-
-                        <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="1" CornerRadius="2" Padding="12" Margin="0,0,0,10">
-                            <StackPanel>
-                                <TextBlock Text="OUTREACH STATUS &amp; DEPLOYMENT PROTOCOLS" FontSize="11" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,8"/>
-
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Landlord Contacted:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <ComboBox x:Name="FormMallContactedCombo" MinHeight="32">
-                                            <ComboBoxItem Content="Yes — Contacted" Tag="True" IsSelected="True"/>
-                                            <ComboBoxItem Content="No — Not Contacted" Tag="False"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Assigned Team Member:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormTeamMemberText" MinHeight="32"/>
-                                    </StackPanel>
-                                </Grid>
-
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="COI Required:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <ComboBox x:Name="FormCoiCombo" MinHeight="32">
-                                            <ComboBoxItem Content="Yes — Certificate Required" Tag="True" IsSelected="True"/>
-                                            <ComboBoxItem Content="No — Exempt" Tag="False"/>
-                                        </ComboBox>
-                                    </StackPanel>
-
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="After Hours Required:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <ComboBox x:Name="FormAfterHoursCombo" MinHeight="32">
-                                            <ComboBoxItem Content="Yes — Night Shift Only" Tag="True"/>
-                                            <ComboBoxItem Content="No — Daytime Permitted" Tag="False" IsSelected="True"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                </Grid>
-
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Delivery Window:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormDeliveryWindowText" MinHeight="32" FontFamily="{StaticResource MonoFont}" Text="06:00 - 09:30"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Min. General Liability ($):" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormLiabilityText" MinHeight="32" FontFamily="{StaticResource MonoFont}" Text="5000000"/>
-                                    </StackPanel>
-                                </Grid>
-
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Assigned Cabling Contractor:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormCablingVendorText" MinHeight="32" FontFamily="{StaticResource MonoFont}"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Lead Field Technician:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                                        <TextBox x:Name="FormLeadTechText" MinHeight="32"/>
-                                    </StackPanel>
-                                </Grid>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Lead field technician" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                <TextBox x:Name="FormLeadTechText" MinHeight="32"/>
                             </StackPanel>
-                        </Border>
+                        </Grid>
 
-                        <StackPanel Margin="0,0,0,8">
-                            <TextBlock Text="Requirements for TTU &amp; Cabling:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                            <TextBox x:Name="FormSpecialRulesText" MinHeight="68" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
-                        </StackPanel>
-
-                        <StackPanel Margin="0,0,0,8">
-                            <TextBlock Text="Requirements for Circuits (ISP / Demarc / Rooftop):" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
-                            <TextBox x:Name="FormCircuitsRulesText" MinHeight="64" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Requirements for TTU &amp; cabling" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="FormSpecialRulesText" MinHeight="64" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
                         </StackPanel>
 
                         <StackPanel Margin="0,0,0,10">
-                            <TextBlock Text="Intermediate Steps &amp; Outreach Log:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                            <TextBlock Text="Requirements for circuits" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="FormCircuitsRulesText" MinHeight="64" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock Text="Intermediate steps &amp; outreach log" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                             <TextBox x:Name="FormIntermediateStepsText" MinHeight="64" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
                         </StackPanel>
 
-                        <TextBlock x:Name="FormStatusText" Text="" FontSize="11.5" FontWeight="SemiBold" Foreground="#107C10" Margin="0,0,0,6" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="FormStatusText" Text="" FontSize="12" Foreground="{DynamicResource StatusGreenBrush}" Margin="0,0,0,8" HorizontalAlignment="Right"/>
 
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Content="Save Property Record" Click="SaveButton_Click"
-                                    Style="{StaticResource PrimaryButton}" Width="175" MinHeight="34"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+                            <Button Content="Save property" Click="SaveButton_Click"
+                                    Style="{StaticResource PrimaryButton}" MinHeight="32" Padding="16,0"/>
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
         </Grid>
-
-        <!-- ==================== ROW 2: STATUS BAR ==================== -->
-        <Border Grid.Row="2" Background="#0078D4" Padding="14,0">
-            <DockPanel>
-                <TextBlock Text="Ready — Landlord Compliance Registry" FontSize="11" Foreground="#FFFFFF" VerticalAlignment="Center"/>
-                <TextBlock Text="YM Inc. Store Rollout Manager" FontSize="11" Foreground="#EBF3FC" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-            </DockPanel>
-        </Border>
     </Grid>
 </UserControl>
