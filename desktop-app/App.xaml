@@ -33,6 +33,36 @@
         <SolidColorBrush x:Key="GridRowSelectedBrush" Color="#EEF2FF"/>
         <SolidColorBrush x:Key="GridRowSelectedTextBrush" Color="#0F172A"/>
 
+
+        <!-- ==================== CALENDAR WORK-TYPE COLOURS (light defaults; ThemeService swaps for dark) ==================== -->
+        <SolidColorBrush x:Key="WorkTurnoverTintBrush" Color="#FCE7F3"/>
+        <SolidColorBrush x:Key="WorkTurnoverAccentBrush" Color="#EC4899"/>
+        <SolidColorBrush x:Key="WorkTurnoverTextBrush" Color="#9D174D"/>
+        <SolidColorBrush x:Key="WorkTtuTintBrush" Color="#DCFCE7"/>
+        <SolidColorBrush x:Key="WorkTtuAccentBrush" Color="#22C55E"/>
+        <SolidColorBrush x:Key="WorkTtuTextBrush" Color="#166534"/>
+        <SolidColorBrush x:Key="WorkCircuitTintBrush" Color="#DBEAFE"/>
+        <SolidColorBrush x:Key="WorkCircuitAccentBrush" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="WorkCircuitTextBrush" Color="#1E40AF"/>
+        <SolidColorBrush x:Key="WorkCablingTintBrush" Color="#EDE9FE"/>
+        <SolidColorBrush x:Key="WorkCablingAccentBrush" Color="#8B5CF6"/>
+        <SolidColorBrush x:Key="WorkCablingTextBrush" Color="#5B21B6"/>
+        <SolidColorBrush x:Key="WorkPolesTintBrush" Color="#FEF3C7"/>
+        <SolidColorBrush x:Key="WorkPolesAccentBrush" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="WorkPolesTextBrush" Color="#92400E"/>
+        <SolidColorBrush x:Key="WorkSurveyTintBrush" Color="#E0F2FE"/>
+        <SolidColorBrush x:Key="WorkSurveyAccentBrush" Color="#0EA5E9"/>
+        <SolidColorBrush x:Key="WorkSurveyTextBrush" Color="#075985"/>
+        <SolidColorBrush x:Key="WorkPosTintBrush" Color="#CCFBF1"/>
+        <SolidColorBrush x:Key="WorkPosAccentBrush" Color="#14B8A6"/>
+        <SolidColorBrush x:Key="WorkPosTextBrush" Color="#115E59"/>
+        <SolidColorBrush x:Key="WorkPermitTintBrush" Color="#FFEDD5"/>
+        <SolidColorBrush x:Key="WorkPermitAccentBrush" Color="#F97316"/>
+        <SolidColorBrush x:Key="WorkPermitTextBrush" Color="#9A3412"/>
+        <SolidColorBrush x:Key="WorkTaskTintBrush" Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="WorkTaskAccentBrush" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="WorkTaskTextBrush" Color="#334155"/>
+
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
         <FontFamily x:Key="MonoFont">Consolas, Cascadia Mono</FontFamily>

@@ -94,6 +94,20 @@ namespace YMInc.StoreDeploymentApp.Models
 
         public string ShortTag => TypeShortLabel;
 
+        /// <summary>Work-type key used by the calendar to pick theme colour brushes (Work{Key}TintBrush etc.).</summary>
+        public string TypeColorKey => (ActivityType ?? string.Empty) switch
+        {
+            var t when t.Contains("Turnover", StringComparison.OrdinalIgnoreCase) || t.Contains("Opening", StringComparison.OrdinalIgnoreCase) => "Turnover",
+            var t when t.Contains("TTU", StringComparison.OrdinalIgnoreCase) || t.Contains("Turn-Up", StringComparison.OrdinalIgnoreCase) || t.Contains("Turn Up", StringComparison.OrdinalIgnoreCase) => "Ttu",
+            var t when t.Contains("Circuit", StringComparison.OrdinalIgnoreCase) || t.Contains("WAN", StringComparison.OrdinalIgnoreCase) => "Circuit",
+            var t when t.Contains("Cabling", StringComparison.OrdinalIgnoreCase) || t.Contains("Cat6", StringComparison.OrdinalIgnoreCase) => "Cabling",
+            var t when t.Contains("Pole", StringComparison.OrdinalIgnoreCase) => "Poles",
+            var t when t.Contains("Survey", StringComparison.OrdinalIgnoreCase) => "Survey",
+            var t when t.Contains("POS", StringComparison.OrdinalIgnoreCase) => "Pos",
+            var t when t.Contains("Landlord", StringComparison.OrdinalIgnoreCase) || t.Contains("Permit", StringComparison.OrdinalIgnoreCase) => "Permit",
+            _ => "Task"
+        };
+
         public string ShortActivityName => ActivityType switch
         {
             var t when t.Contains("Turnover", StringComparison.OrdinalIgnoreCase) => "Store turnover",

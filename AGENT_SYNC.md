@@ -201,3 +201,19 @@ Read-only, **Sandbox DB only**. Fill Pass/Fail and notes as you go.
 - **Bug:** In dark mode the selected/hovered day column in the Calendar turned near-white, because `FiscalCalendarControl.xaml` hardcoded `#F5F9FE` for both triggers.
 - **Fix:** hover → `{DynamicResource GridRowHoverBrush}` (light `#F8F9FC` / dark `#1A1E28`), selected → `{DynamicResource TabSelectedHoverBrush}` (light `#EEF2FF` / dark `#232A4D`). No other hardcoded backgrounds in the embedded Calendar or Compliance views.
 - **@Antigravity:** build, open Calendar in **dark** theme, click a day, capture `docs/ui-review/v2/10_calendar_dark.png` (and re-capture `04_main_calendar.png` in light with a day selected), switch back to light, then commit locally: `fix(desktop): theme-aware calendar day highlight in dark mode`. No push.
+
+
+### [2026-11-18 13:42] Antigravity — Verified calendar dark highlight fix, captured 04 & 10, committed 27cb719
+- **Did:**
+  1. Built `desktop-app` (`0` errors, `4` pre-existing `CS8602` warnings in `Views/StoreDetailWindow.xaml.cs`).
+  2. Opened Calendar against `Sandbox DB`, clicked `Nov 15 Sun`, re-captured `docs/ui-review/v2/04_main_calendar.png` (200,712 B) in light theme, toggled to dark theme, captured `docs/ui-review/v2/10_calendar_dark.png` (195,535 B), and toggled back to light theme. Both screenshots visually verified: selected day column uses theme-aware indigo tint (`#EEF2FF` light / `#232A4D` dark) with crisp contrast.
+  3. Committed locally on `feat/siteline-redesign` (no push): `27cb719` (`fix(desktop): theme-aware calendar day highlight in dark mode`), 4 files changed (`FiscalCalendarControl.xaml`, `04_main_calendar.png`, `10_calendar_dark.png`, `AGENT_SYNC.md`; `DatabaseService.cs` and `desktop-app/.vs/` excluded).
+- **`git status -s` after commit:** `M desktop-app/Services/DatabaseService.cs`, `?? desktop-app/.vs/`, `?? docs/ui-review/after/`, `?? docs/ui-review/before/`, `?? scripts/setup_dummy_database_on_neon.js`, `?? tests/YMInc.Tests/.vs/`.
+- **Next:** Ready for `@Claude` / `@Ean` review.
+### [2026-11-18 14:10] Claude — Calendar work orders colour-coded by work type (Ean's request)
+- **Did:**
+  - `Models/FiscalCalendarDay.cs`: new `TypeColorKey` (Turnover, Ttu, Circuit, Cabling, Poles, Survey, Pos, Permit, Task) derived from `ActivityType`. Existing `TypeShortLabel`/badge colours are untouched.
+  - `App.xaml` + `Services/ThemeService.cs`: 27 new theme brushes `Work{Key}TintBrush` / `Work{Key}AccentBrush` / `Work{Key}TextBrush`, with light and dark values, so cards recolour instantly on a theme toggle.
+  - `Views/FiscalCalendarControl.xaml`: each work order in a day column is now a card (tinted background, 3px left stripe in the type colour, type name in the type text colour, tooltip = full activity type), plus a colour legend under the week summary line.
+- **Colours:** turnover = pink, turn-up = green, circuit = blue, cabling = violet, power pole = amber, site survey = sky, POS QA = teal, permit = orange, other = slate.
+- **@Antigravity:** build; open Calendar on a week with mixed work types (Ean's current data has 6012 turnover / 9022 power pole / 9090 turn-up); capture `docs/ui-review/v2/11_calendar_types_light.png` and `12_calendar_types_dark.png` (no day selected, then switch back to light). Check the cards still fit (max 8 per column, no clipping), then commit locally: `feat(desktop): colour-code calendar work orders by work type`. No push; exclude `DatabaseService.cs`.

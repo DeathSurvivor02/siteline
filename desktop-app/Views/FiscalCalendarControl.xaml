@@ -24,6 +24,98 @@
             </Style.Triggers>
         </Style>
 
+        <!-- Work order card: tint + left stripe in the work type's colour -->
+        <Style x:Key="WorkTypeCard" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource WorkTaskTintBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource WorkTaskAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="3,0,0,0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8,5,6,5"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Turnover">
+                    <Setter Property="Background" Value="{DynamicResource WorkTurnoverTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Ttu">
+                    <Setter Property="Background" Value="{DynamicResource WorkTtuTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Circuit">
+                    <Setter Property="Background" Value="{DynamicResource WorkCircuitTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Cabling">
+                    <Setter Property="Background" Value="{DynamicResource WorkCablingTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Poles">
+                    <Setter Property="Background" Value="{DynamicResource WorkPolesTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Survey">
+                    <Setter Property="Background" Value="{DynamicResource WorkSurveyTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Pos">
+                    <Setter Property="Background" Value="{DynamicResource WorkPosTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Permit">
+                    <Setter Property="Background" Value="{DynamicResource WorkPermitTintBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Turnover">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkTurnoverAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Ttu">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkTtuAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Circuit">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkCircuitAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Cabling">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkCablingAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Poles">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkPolesAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Survey">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkSurveyAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Pos">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkPosAccentBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Permit">
+                    <Setter Property="BorderBrush" Value="{DynamicResource WorkPermitAccentBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="WorkTypeText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource WorkTaskTextBrush}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Turnover">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkTurnoverTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Ttu">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkTtuTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Circuit">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkCircuitTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Cabling">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkCablingTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Poles">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkPolesTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Survey">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkSurveyTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Pos">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkPosTextBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding TypeColorKey}" Value="Permit">
+                    <Setter Property="Foreground" Value="{DynamicResource WorkPermitTextBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <!-- Clean Work Item Row in Day Column -->
         <Style x:Key="WorkItemCardPill" TargetType="Border">
             <Setter Property="Padding" Value="0,2"/>
@@ -45,10 +137,51 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock x:Name="WeekSummaryLineText" Grid.Column="0"
-                       Text="0 work orders · 0 done · 0 turn-ups · 0 circuits · 0 cabling"
-                       FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}"
-                       Typography.NumeralAlignment="Tabular" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock x:Name="WeekSummaryLineText"
+                           Text="0 work orders · 0 done · 0 turn-ups · 0 circuits · 0 cabling"
+                           FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}"
+                           Typography.NumeralAlignment="Tabular"/>
+                <!-- Work-type colour legend -->
+                <WrapPanel x:Name="WorkTypeLegend" Margin="0,8,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkTurnoverAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Store turnover" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkTtuAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Turn-up" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkCircuitAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Circuit" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkCablingAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Cabling" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkPolesAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Power pole" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkSurveyAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Site survey" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkPosAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="POS QA" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkPermitAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Permit" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource WorkTaskAccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Other" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </WrapPanel>
+            </StackPanel>
 
             <!-- Hidden compatibility elements -->
             <StackPanel Visibility="Collapsed">
@@ -147,11 +280,13 @@
                                             <ItemsControl Grid.Row="3" ItemsSource="{Binding DayColumnItems}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
-                                                        <StackPanel Margin="0,0,0,10">
-                                                            <TextBlock Text="{Binding StoreNumber}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                            <TextBlock Text="{Binding ShortActivityName, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                            <TextBlock Text="{Binding PlainTimeWindow}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                                        </StackPanel>
+                                                        <Border Style="{StaticResource WorkTypeCard}" ToolTip="{Binding ActivityType}">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{Binding StoreNumber}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                                <TextBlock Text="{Binding ShortActivityName, Mode=OneWay}" Style="{StaticResource WorkTypeText}" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="{Binding PlainTimeWindow}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                            </StackPanel>
+                                                        </Border>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
