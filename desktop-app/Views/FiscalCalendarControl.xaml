@@ -7,7 +7,7 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <!-- 7-Column Week Day Style (white background, thin 1px EEF0F2 right divider, F5F9FE when selected) -->
+        <!-- 7-Column Week Day Style (panel background, 1px divider, theme-aware hover/selected tint) -->
         <Style x:Key="InteractiveDayCardBorder" TargetType="Border">
             <Setter Property="BorderThickness" Value="0,0,1,0"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}"/>
@@ -16,10 +16,10 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#F5F9FE"/>
+                    <Setter Property="Background" Value="{DynamicResource GridRowHoverBrush}"/>
                 </Trigger>
                 <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                    <Setter Property="Background" Value="#F5F9FE"/>
+                    <Setter Property="Background" Value="{DynamicResource TabSelectedHoverBrush}"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>

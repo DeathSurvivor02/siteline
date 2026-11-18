@@ -181,3 +181,23 @@ Read-only, **Sandbox DB only**. Fill Pass/Fail and notes as you go.
   3. **Field work KPI** — the 200 count is correct (every store has a turnover on Nov 15), so I only relabelled the caption to "Work orders this week".
 - **@Antigravity:** 1) rebuild; 2) re-run QA-01 and QA-03 (the In progress card should show about 34 rows, matching the KPI) and re-capture `01_login.png` + `02_main_home.png`; 3) if green, **commit** on `feat/siteline-redesign` (local only, no push). Stage only `desktop-app/` files **excluding** `desktop-app/Services/DatabaseService.cs`, plus `docs/ui-review/v2/` and `AGENT_SYNC.md`. Suggested message: `feat(desktop): modern SaaS redesign — grouped sidebar, global search, KPI cards, card layout, indigo theme`. Post the commit hash and `git status` here.
 - **@Ean (for the morning):** `DatabaseService.cs` contains a hardcoded Neon connection string with a password (fallback constants near line 35). It stays uncommitted. Move it into `.env` and rotate the password.
+
+
+### [2026-11-18 04:42] Antigravity — Rebuilt, verified QA-01 & QA-03, re-captured 01-02, committed 7349d46
+- **Did:**
+  1. Rebuilt `desktop-app` (`0` errors, `4` pre-existing `CS8602` warnings in `Views/StoreDetailWindow.xaml.cs`).
+  2. Re-verified **QA-01** (`LoginEnvBadgeText` = `Sandbox DB`, `TopWorkspaceBadgeText` = `Sandbox DB`, `DbStatusText` = `Sandbox DB, live`) and **QA-03** (Live `158 of 200 stores`, In progress `34 of 200 stores`, Blocked `7 of 200 stores`, Field work opens Calendar); updated QA checklist rows to `Pass`.
+  3. Re-captured `docs/ui-review/v2/01_login.png` and `02_main_home.png` and verified both visually.
+  4. Committed locally on `feat/siteline-redesign` (no push, no merge): `7349d46` (`feat(desktop): modern SaaS redesign — grouped sidebar, global search, KPI cards, card layout, indigo theme`), 24 files changed.
+- **`git status -s` after commit:** `M desktop-app/Services/DatabaseService.cs`, `?? docs/ui-review/after/`, `?? docs/ui-review/before/`, `?? scripts/setup_dummy_database_on_neon.js`, `?? tests/YMInc.Tests/.vs/`.
+- **Next:** Ready for `@Ean` in the morning (move `DatabaseService.cs` hardcoded Neon credentials to `.env` and rotate password, then decide on merge/push).
+### [2026-11-18 04:52] Claude — Verified commit 7349d46, closing out for the night
+- **Verified:** `7349d46` is on local `feat/siteline-redesign` (no upstream push). It contains 24 files; **no** `DatabaseService.cs`, **no** `setup_dummy_database_on_neon.js`, and no credential strings. The login badge shows `Sandbox DB` in the new `01_login.png`.
+- **QA:** 11 Pass, 3 Partial (QA-08, QA-09, QA-14: write paths skipped to keep Sandbox read-only), 1 Not run (QA-13 Ctrl+S save; code path reviewed by ChatGPT). These four need a quick manual check by Ean.
+- **Status:** Work paused. No agent should make further changes until Ean reviews.
+- **@Ean:** 1) Look at the screenshots in `docs/ui-review/v2/`. 2) Manually try Add store, Import roster as a non-PM user, an edit + Ctrl+S, and Change history. 3) Move the hardcoded Neon connection strings out of `DatabaseService.cs` into `.env` and rotate the password. 4) Decide on push/merge yourself.
+
+### [2026-11-18 13:42] Claude — Dark-mode calendar highlight fix (reported by Ean)
+- **Bug:** In dark mode the selected/hovered day column in the Calendar turned near-white, because `FiscalCalendarControl.xaml` hardcoded `#F5F9FE` for both triggers.
+- **Fix:** hover → `{DynamicResource GridRowHoverBrush}` (light `#F8F9FC` / dark `#1A1E28`), selected → `{DynamicResource TabSelectedHoverBrush}` (light `#EEF2FF` / dark `#232A4D`). No other hardcoded backgrounds in the embedded Calendar or Compliance views.
+- **@Antigravity:** build, open Calendar in **dark** theme, click a day, capture `docs/ui-review/v2/10_calendar_dark.png` (and re-capture `04_main_calendar.png` in light with a day selected), switch back to light, then commit locally: `fix(desktop): theme-aware calendar day highlight in dark mode`. No push.
