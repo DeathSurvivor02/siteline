@@ -112,7 +112,7 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 string names = string.Join(", ", list.Select(c => $"{c.DisplayName} ({c.EditorRole})"));
                 LiveActivityNoticeText.Text = $"👥 {names} co-editing right now";
-                LiveActivityNoticeText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F6CBD"));
+                LiveActivityNoticeText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4F46E5"));
                 LiveActivityNoticeText.FontWeight = FontWeights.SemiBold;
             }
             else

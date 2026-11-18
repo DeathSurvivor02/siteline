@@ -170,7 +170,7 @@
             <TabItem Header="Power poles">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
-                        <TextBlock Text="WIREMOLD 25DTP-4 CASH WRAP DUAL-CHANNEL FEEDS" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
+                        <TextBlock Text="WIREMOLD 25DTP-4 CASH WRAP DUAL-CHANNEL FEEDS" FontSize="11.5" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,12"/>
                         <Grid Margin="0,0,0,14">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -235,7 +235,7 @@
             <TabItem Header="Structured cabling">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
-                        <TextBlock Text="CAT6 PLENUM STRUCTURED CABLING MATRIX" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
+                        <TextBlock Text="CAT6 PLENUM STRUCTURED CABLING MATRIX" FontSize="11.5" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,12"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -295,7 +295,7 @@
             <TabItem Header="WAN circuits">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
-                        <TextBlock Text="DUAL-WAN CARRIER CIRCUIT INVENTORY (DIRECTLY EDITABLE)" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,12"/>
+                        <TextBlock Text="DUAL-WAN CARRIER CIRCUIT INVENTORY (DIRECTLY EDITABLE)" FontSize="11.5" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,12"/>
                         <ItemsControl x:Name="CircuitsItemsControl">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -311,7 +311,7 @@
                                                 <ColumnDefinition Width="160"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="{Binding Role}" FontSize="11" FontWeight="Bold" Foreground="#0F6CBD" Margin="0,0,0,4"/>
+                                                <TextBlock Text="{Binding Role}" FontSize="11" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,4"/>
                                                 <TextBlock Text="Carrier:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
                                                 <TextBox Text="{Binding CarrierName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinHeight="32"/>
                                             </StackPanel>
@@ -349,7 +349,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,16">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
-                            <TextBlock x:Name="MallNameHeading" Text="LANDLORD COMPLIANCE &amp; DELIVERY REQUIREMENTS" FontSize="11.5" FontWeight="Bold" Foreground="#0F6CBD" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock x:Name="MallNameHeading" Text="LANDLORD COMPLIANCE &amp; DELIVERY REQUIREMENTS" FontSize="11.5" FontWeight="Bold" Foreground="#4F46E5" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <Border x:Name="MallReqStatusBadgeBorder" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="2" Padding="8,2">
                                 <TextBlock x:Name="MallReqStatusBadgeText" Text="Has Req." FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
                             </Border>
@@ -454,7 +454,7 @@
                     </Grid.RowDefinitions>
 
                     <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                        <TextBlock Text="CHRONOLOGICAL STORE &amp; PROPERTY AUDIT TRAIL" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="#0F6CBD" VerticalAlignment="Center"/>
+                        <TextBlock Text="CHRONOLOGICAL STORE &amp; PROPERTY AUDIT TRAIL" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="Bold" Foreground="#4F46E5" VerticalAlignment="Center"/>
                         <Button Content="🕒 Open Global History Window..." Click="ViewHistoryButton_Click" MinHeight="28" Padding="10,0" HorizontalAlignment="Right"/>
                     </DockPanel>
 

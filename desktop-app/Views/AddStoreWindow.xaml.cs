@@ -126,7 +126,7 @@ namespace YMInc.StoreDeploymentApp.Views
 
             SaveStoreButton.IsEnabled = false;
             ValidationStatusText.Foreground = new System.Windows.Media.SolidColorBrush(
-                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#0F6CBD"));
+                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#4F46E5"));
             ValidationStatusText.Text = "Registering store in deployment database...";
 
             try

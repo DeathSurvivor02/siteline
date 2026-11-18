@@ -266,12 +266,12 @@ namespace YMInc.StoreDeploymentApp.Models
         public string WorkItemCountBadge => ActivityCountBadge;
 
         public string DayCardBackground => Services.ThemeService.IsDarkTheme
-            ? (IsSelected ? "#1E3A5F" : (HasWorkItems ? "#252526" : "#1E1E1E"))
+            ? (IsSelected ? "#312E81" : (HasWorkItems ? "#252526" : "#1E1E1E"))
             : (IsSelected ? "#EFF6FF" : (HasWorkItems ? "#FFFFFF" : "#F9FAFB"));
 
         public string DayCardBorder => Services.ThemeService.IsDarkTheme
             ? (IsSelected ? "#60A5FA" : (HasWorkItems ? "#3B82F6" : (IsHoliday ? "#D97706" : "#3E3E42")))
-            : (IsSelected ? "#0F6CBD" : (HasWorkItems ? "#0F6CBD" : (IsHoliday ? "#D97706" : "#D1D5DB")));
+            : (IsSelected ? "#4F46E5" : (HasWorkItems ? "#4F46E5" : (IsHoliday ? "#D97706" : "#D1D5DB")));
 
         public double DayCardBorderThickness => IsSelected ? 2.0 : 1.2;
 

@@ -33,15 +33,15 @@ namespace YMInc.StoreDeploymentApp.Models
         public bool IsSelected { get; set; }
         public double BarHeightPx => System.Math.Max(8, ProgressPct * 0.85);
         public string BarBackground => IsSelected
-            ? "#0F6CBD"
+            ? "#4F46E5"
             : (Services.ThemeService.IsDarkTheme ? "#3E3E42" : "#CBD5E1");
         public string BarBorder => IsSelected
-            ? "#0C4A82"
+            ? "#3730A3"
             : (Services.ThemeService.IsDarkTheme ? "#52525B" : "#94A3B8");
         public string BarFillBrush => BarBackground;
         public string BarBorderBrush => BarBorder;
         public string LabelForeground => IsSelected
-            ? (Services.ThemeService.IsDarkTheme ? "#60A5FA" : "#0F6CBD")
+            ? (Services.ThemeService.IsDarkTheme ? "#60A5FA" : "#4F46E5")
             : (Services.ThemeService.IsDarkTheme ? "#D1D5DB" : "#4B5563");
         public string LabelColor => LabelForeground;
     }

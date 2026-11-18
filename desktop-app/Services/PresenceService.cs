@@ -23,7 +23,7 @@ namespace YMInc.StoreDeploymentApp.Services
             get
             {
                 if (EditorRole.Contains("PM", StringComparison.OrdinalIgnoreCase))
-                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F6CBD"));
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4F46E5"));
                 if (EditorRole.Contains("PA", StringComparison.OrdinalIgnoreCase))
                     return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#059669"));
                 if (EditorRole.Contains("PS1", StringComparison.OrdinalIgnoreCase))

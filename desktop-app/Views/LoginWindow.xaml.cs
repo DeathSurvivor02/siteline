@@ -10,6 +10,14 @@ namespace YMInc.StoreDeploymentApp.Views
         {
             InitializeComponent();
             UpdateThemeButtonLabel();
+            try
+            {
+                EnvironmentHelper.ApplyBadge(LoginEnvBadge, LoginEnvBadgeText, new DatabaseService());
+            }
+            catch
+            {
+                // Badge is informational only; never block sign-in.
+            }
             Loaded += (s, e) => ThemeService.ApplyThemeToWindow(this);
             EventHandler themeHandler = (s, e) =>
             {

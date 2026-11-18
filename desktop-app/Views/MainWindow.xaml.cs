@@ -240,10 +240,29 @@ namespace YMInc.StoreDeploymentApp.Views
 
         private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.S && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            bool ctrl = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
+            if (!ctrl) return;
+
+            switch (e.Key)
             {
-                e.Handled = true;
-                SaveAllChangesButton_Click(this, new RoutedEventArgs());
+                case Key.S:
+                    e.Handled = true;
+                    SaveAllChangesButton_Click(this, new RoutedEventArgs());
+                    break;
+                case Key.K:
+                case Key.F:
+                    e.Handled = true;
+                    GlobalSearchBox?.Focus();
+                    GlobalSearchBox?.SelectAll();
+                    break;
+                case Key.N:
+                    e.Handled = true;
+                    AddNewStoreButton_Click(this, new RoutedEventArgs());
+                    break;
+                case Key.D1: e.Handled = true; NavigateToTab(NavigationTab.Home); break;
+                case Key.D2: e.Handled = true; NavigateToTab(NavigationTab.Stores); break;
+                case Key.D3: e.Handled = true; NavigateToTab(NavigationTab.Calendar); break;
+                case Key.D4: e.Handled = true; OpenLandlordComplianceWindow(); break;
             }
         }
 
@@ -299,6 +318,11 @@ namespace YMInc.StoreDeploymentApp.Views
         {
             if (_currentUser == null) return;
             if (CurrentUserNameText != null) CurrentUserNameText.Text = _currentUser.FullName;
+            if (UserInitialsText != null)
+            {
+                var parts = (_currentUser.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                UserInitialsText.Text = parts.Length == 0 ? "?" : string.Concat(parts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
+            }
             if (CurrentUserRoleBadge != null)
             {
                 CurrentUserRoleBadge.Text = _currentUser.Role.ToString().ToUpperInvariant() switch
@@ -312,6 +336,11 @@ namespace YMInc.StoreDeploymentApp.Views
             if (ImportRosterButton != null)
             {
                 ImportRosterButton.IsEnabled = _currentUser.CanImportRoster;
+                if (SidebarImportButton != null)
+                {
+                    SidebarImportButton.IsEnabled = _currentUser.CanImportRoster;
+                    if (!_currentUser.CanImportRoster) SidebarImportButton.ToolTip = "Roster import requires PM or PA role.";
+                }
                 if (!_currentUser.CanImportRoster)
                 {
                     ImportRosterButton.ToolTip = "Roster import requires PM or PA role.";
@@ -338,9 +367,9 @@ namespace YMInc.StoreDeploymentApp.Views
         private void UpdateNavigationHeader()
         {
             bool dark = ThemeService.IsDarkTheme;
-            var activeBg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#1E3A5F" : "#E8F1FB"));
-            var activeFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#93C5FD" : "#0F6CBD"));
-            var activeBorder = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F6CBD"));
+            var activeBg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#312E81" : "#EEF2FF"));
+            var activeFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#A5B4FC" : "#4F46E5"));
+            var activeBorder = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4F46E5"));
             var inactiveBg = Brushes.Transparent;
             var inactiveFg = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? "#CBD5E1" : "#4B5563"));
 
@@ -349,8 +378,7 @@ namespace YMInc.StoreDeploymentApp.Views
                 if (btn == null) return;
                 btn.Background = isActive ? activeBg : inactiveBg;
                 btn.Foreground = isActive ? activeFg : inactiveFg;
-                btn.BorderBrush = isActive ? activeBorder : Brushes.Transparent;
-                btn.BorderThickness = isActive ? new Thickness(3, 0, 0, 0) : new Thickness(0);
+                btn.Tag = isActive ? "active" : null;
                 btn.FontWeight = isActive ? FontWeights.SemiBold : FontWeights.Normal;
             }
 
@@ -369,19 +397,35 @@ namespace YMInc.StoreDeploymentApp.Views
                 PageHeaderTitle.Text = _activeTab switch
                 {
                     NavigationTab.Home => "Overview",
-                    NavigationTab.Stores => "Store Directory",
-                    NavigationTab.Calendar => "4-5-4 Calendar",
-                    NavigationTab.Compliance => "Landlord Compliance",
-                    _ => "Store Deployment"
+                    NavigationTab.Stores => "Stores",
+                    NavigationTab.Calendar => "Calendar",
+                    NavigationTab.Compliance => "Landlord compliance",
+                    _ => "SiteLine"
                 };
+            }
+
+            if (PageHeaderSubtitle != null)
+            {
+                PageHeaderSubtitle.Text = _activeTab switch
+                {
+                    NavigationTab.Home => $"Rollout health for fiscal week {_currentWeek}",
+                    NavigationTab.Stores => "Every store in the rollout. Select a row to preview, double-click to open.",
+                    NavigationTab.Calendar => "NRF 4-5-4 fiscal calendar and scheduled field work",
+                    NavigationTab.Compliance => "Mall and landlord rules per property",
+                    _ => ""
+                };
+            }
+
+            if (WeekPickerPanel != null)
+            {
+                WeekPickerPanel.Visibility = (_activeTab == NavigationTab.Home || _activeTab == NavigationTab.Calendar)
+                    ? Visibility.Visible : Visibility.Collapsed;
             }
 
             if (HeaderAddStoreButton != null)
             {
-                bool isPrimary = _activeTab == NavigationTab.Home || _activeTab == NavigationTab.Stores;
-                HeaderAddStoreButton.Style = isPrimary
-                    ? (Style)FindResource("PrimaryButton")
-                    : (Style)FindResource(typeof(Button));
+                bool showAdd = _activeTab == NavigationTab.Home || _activeTab == NavigationTab.Stores;
+                HeaderAddStoreButton.Visibility = showAdd ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 
@@ -434,6 +478,8 @@ namespace YMInc.StoreDeploymentApp.Views
                 : $"{envLabel}, disconnected";
             DbStatusText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty,
                 _databaseService.IsConnected ? "TextSecondaryBrush" : "StatusRedBrush");
+            DbStatusDot?.SetResourceReference(System.Windows.Shapes.Shape.FillProperty,
+                _databaseService.IsConnected ? "StatusGreenBrush" : "StatusRedBrush");
 
             EnvironmentHelper.ApplyBadge(TopWorkspaceBadge, TopWorkspaceBadgeText, _databaseService);
 
@@ -469,6 +515,11 @@ namespace YMInc.StoreDeploymentApp.Views
             }
 
             DonutWeekBadgeText.Text = $"Week {report.FiscalWeek}";
+            if (KpiFieldWorkCountText != null) KpiFieldWorkCountText.Text = $"{report.WeekActivities.Count}";
+            if (PageHeaderSubtitle != null && _activeTab == NavigationTab.Home)
+            {
+                PageHeaderSubtitle.Text = $"Rollout health for fiscal week {report.FiscalWeek}";
+            }
 
             if (StageProgressGrid != null)
             {
@@ -633,9 +684,21 @@ namespace YMInc.StoreDeploymentApp.Views
                         (s.WeeklyStatus != null && (s.WeeklyStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) || s.WeeklyStatus.Equals("Certified", StringComparison.OrdinalIgnoreCase))) ||
                         (s.OperationalStatus != null && (s.OperationalStatus.Equals("Grand Open", StringComparison.OrdinalIgnoreCase) || s.OperationalStatus.Equals("Open", StringComparison.OrdinalIgnoreCase))));
                 }
+                else if (_selectedSliceFilter.Equals("In Progress", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Same definition as the Overview KPI: not live, not blocked, not merely scheduled.
+                    filtered = filtered.Where(s =>
+                    {
+                        bool atRisk = s.OverallHealth == "At Risk" || s.OverallHealth == "Critical Blocker";
+                        bool live = (s.WeeklyStatus == "Completed & Certified" || s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open") && !atRisk;
+                        bool blocked = s.WeeklyStatus == "Blocked / In Jeopardy" || atRisk;
+                        bool scheduled = s.WeeklyStatus == "Scheduled / Pending" || s.OperationalStatus == "Site Survey";
+                        return !live && !blocked && !scheduled;
+                    });
+                }
                 else
                 {
-                    filtered = filtered.Where(s => s.WeeklyStatus.Equals(_selectedSliceFilter, StringComparison.OrdinalIgnoreCase));
+                    filtered = filtered.Where(s => string.Equals(s.WeeklyStatus, _selectedSliceFilter, StringComparison.OrdinalIgnoreCase));
                 }
             }
 
@@ -670,6 +733,12 @@ namespace YMInc.StoreDeploymentApp.Views
 
             var list = filtered.ToList();
             StoresDataGrid.ItemsSource = list;
+            if (StoreCountText != null)
+            {
+                StoreCountText.Text = list.Count == _allStores.Count
+                    ? $"{list.Count} stores"
+                    : $"{list.Count} of {_allStores.Count} stores";
+            }
 
             if (CoEditColumn != null)
             {
@@ -848,6 +917,43 @@ namespace YMInc.StoreDeploymentApp.Views
             ApplyFilters();
         }
 
+        private void GlobalSearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!IsLoaded || GlobalSearchBox == null || SearchBox == null) return;
+            string text = GlobalSearchBox.Text;
+            if (!string.IsNullOrWhiteSpace(text) && _activeTab != NavigationTab.Stores)
+            {
+                NavigateToTab(NavigationTab.Stores);
+            }
+            if (SearchBox.Text != text) SearchBox.Text = text; // triggers SearchBox_TextChanged -> ApplyFilters
+        }
+
+        private void GlobalSearchBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                NavigateToTab(NavigationTab.Stores);
+                if (StoresDataGrid != null && StoresDataGrid.Items.Count > 0)
+                {
+                    StoresDataGrid.SelectedIndex = 0;
+                    StoresDataGrid.ScrollIntoView(StoresDataGrid.SelectedItem);
+                }
+            }
+            else if (e.Key == Key.Escape && GlobalSearchBox != null)
+            {
+                e.Handled = true;
+                GlobalSearchBox.Text = string.Empty;
+            }
+        }
+
+        private void ClearSliceFilter_Click(object sender, RoutedEventArgs e)
+        {
+            _selectedSliceFilter = null;
+            if (FilterActiveNotice != null) FilterActiveNotice.Visibility = Visibility.Collapsed;
+            ApplyFilters();
+        }
+
         private void SearchFieldCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (SearchFieldCombo?.SelectedItem is ComboBoxItem item && item.Tag is string tag)
@@ -979,6 +1085,8 @@ namespace YMInc.StoreDeploymentApp.Views
                 InspectorStoreTitle.Text = $"Store {store.StoreNumber} — {store.StoreName}";
                 InspectorStoreSubtitle.Text = $"{store.BannerName} ({store.BannerCode}) • {store.City}, {store.StateProvince} ({store.CountryCode})";
                 InspectorMallText.Text = store.MallName;
+                if (InspectorStageText != null) InspectorStageText.Text = string.IsNullOrWhiteSpace(store.OperationalStatus) ? "No stage" : store.OperationalStatus;
+                if (InspectorHealthText != null) InspectorHealthText.Text = string.IsNullOrWhiteSpace(store.OverallHealth) ? "No health" : store.OverallHealth;
                 InspectorAddressText.Text = store.FullAddress;
                 InspectorDeliveryText.Text = store.DeliveryOptionDisplay;
                 InspectorSurveyText.Text = store.SiteSurveyStatus;
