@@ -180,7 +180,11 @@ async function main() {
   console.log(`Discovered ${rows.length} store records in spreadsheet.`);
 
   // Connect to PostgreSQL
-  const connStr = process.env.DATABASE_URL || 'postgresql://ym_admin:ym_secure_password_2026@localhost:5432/ym_store_tracking';
+  const connStr = process.env.DATABASE_URL;
+  if (!connStr) {
+    console.error('[FAIL] DATABASE_URL is not set in environment or .env.');
+    process.exit(1);
+  }
   const isLocal = connStr.includes('localhost') || connStr.includes('127.0.0.1');
   const client = new Client({
     connectionString: connStr,

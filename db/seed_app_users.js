@@ -9,10 +9,14 @@ const crypto = require('crypto');
 require('dotenv').config();
 
 const DATABASE_URL = process.env.DATABASE_URL;
-const PEPPER = process.env.PASSWORD_PEPPER || 'YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5';
+const PEPPER = process.env.PASSWORD_PEPPER;
 
 if (!DATABASE_URL) {
   console.error('[FAIL] DATABASE_URL is not set.');
+  process.exit(1);
+}
+if (!PEPPER) {
+  console.error('[FAIL] PASSWORD_PEPPER is not set.');
   process.exit(1);
 }
 

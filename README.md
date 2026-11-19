@@ -61,14 +61,25 @@ The platform integrates two core enterprise operational workflows into a single 
 ```bash
 cp .env.example .env
 ```
+Populate `.env` with your PostgreSQL/Neon connection strings and security pepper before running the desktop app or Node scripts:
+- `DATABASE_URL` — primary pooled PostgreSQL connection string
+- `DATABASE_URL_UNPOOLED` — direct unpooled PostgreSQL connection string (used by real-time `LISTEN` and migration/setup scripts)
+- `PASSWORD_PEPPER` — high-entropy secret pepper used for PBKDF2 password hashing
 
 ### 3. Spin Up PostgreSQL 16 & pgAdmin
 ```bash
 docker compose up -d
 ```
-* **PostgreSQL:** Running on `localhost:5432` (User: `ym_admin`, DB: `ym_store_tracking`)
-* **pgAdmin 4:** Accessible at [http://localhost:5050](http://localhost:5050) (User: `admin@yminc.ca`, Pass: `admin_secret_2026`)
+* **PostgreSQL:** Running on `localhost:5432` (credentials configured in `.env`)
+* **pgAdmin 4:** Accessible at [http://localhost:5050](http://localhost:5050) (credentials configured via `PGADMIN_DEFAULT_EMAIL` / `PGADMIN_DEFAULT_PASSWORD` in `.env`)
 * *Note: The database automatically initializes the complete schema and master seeds on first boot via `db/init/`.*
+
+### 4. Running the Desktop App (WPF)
+```powershell
+dotnet build desktop-app
+dotnet run --project desktop-app
+```
+The desktop app automatically loads `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and `PASSWORD_PEPPER` from process environment variables or the nearest `.env` file.
 
 ### 4. Running Migrations Manually (Against Any Postgres Instance)
 

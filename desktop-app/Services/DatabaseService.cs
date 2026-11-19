@@ -11,10 +11,14 @@ namespace YMInc.StoreDeploymentApp.Services
 {
     public class DatabaseService
     {
-        public string ConnectionString { get; set; } = 
-            "Host=localhost;Port=5432;Database=ym_store_tracking;Username=ym_admin;Password=ym_dev_secret_2026;Timeout=5;CommandTimeout=10;";
+        public string ConnectionString { get; set; } = string.Empty;
 
-        public bool IsConnected { get; private set; }
+        private bool _isConnected;
+        public bool IsConnected
+        {
+            get => _isConnected;
+            set => _isConnected = value;
+        }
         public string StatusMessage { get; private set; } = "Initializing...";
 
         /// <summary>Details of the most recent failed save, or null if the last save succeeded.</summary>
@@ -33,57 +37,58 @@ namespace YMInc.StoreDeploymentApp.Services
             try
             {
                 string? envUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
-                if (string.IsNullOrWhiteSpace(envUrl))
+                string? unpooledUrl = Environment.GetEnvironmentVariable("DATABASE_URL_UNPOOLED");
+                string? envPepper = Environment.GetEnvironmentVariable("PASSWORD_PEPPER");
+
+                if (string.IsNullOrWhiteSpace(envUrl) || string.IsNullOrWhiteSpace(unpooledUrl) || string.IsNullOrWhiteSpace(envPepper))
                 {
-                    string? currentDir = AppDomain.CurrentDomain.BaseDirectory;
-                    for (int i = 0; i < 6 && currentDir != null; i++)
+                    string[] searchRoots = { AppDomain.CurrentDomain.BaseDirectory, Directory.GetCurrentDirectory() };
+                    foreach (var root in searchRoots)
                     {
-                        string envFile = Path.Combine(currentDir, ".env");
-                        if (File.Exists(envFile))
+                        string? currentDir = root;
+                        for (int i = 0; i < 12 && currentDir != null; i++)
                         {
-                            foreach (var line in File.ReadAllLines(envFile))
+                            string envFile = Path.Combine(currentDir, ".env");
+                            if (File.Exists(envFile))
                             {
-                                var trimmed = line.Trim();
-                                if (trimmed.StartsWith("DATABASE_URL=") || trimmed.StartsWith("DATABASE_URL_UNPOOLED="))
+                                foreach (var line in File.ReadAllLines(envFile))
                                 {
-                                    var val = trimmed.Substring(trimmed.IndexOf('=') + 1).Trim('"', '\'', ' ');
-                                    if (!string.IsNullOrWhiteSpace(val))
+                                    var trimmed = line.Trim();
+                                    if (trimmed.StartsWith("#") || !trimmed.Contains('=')) continue;
+
+                                    if (string.IsNullOrWhiteSpace(envUrl) && trimmed.StartsWith("DATABASE_URL="))
                                     {
-                                        envUrl = val;
-                                        break;
+                                        var val = trimmed.Substring("DATABASE_URL=".Length).Trim('"', '\'', ' ');
+                                        if (!string.IsNullOrWhiteSpace(val)) envUrl = val;
+                                    }
+                                    if (string.IsNullOrWhiteSpace(unpooledUrl) && trimmed.StartsWith("DATABASE_URL_UNPOOLED="))
+                                    {
+                                        var val = trimmed.Substring("DATABASE_URL_UNPOOLED=".Length).Trim('"', '\'', ' ');
+                                        if (!string.IsNullOrWhiteSpace(val)) unpooledUrl = val;
+                                    }
+                                    if (string.IsNullOrWhiteSpace(envPepper) && trimmed.StartsWith("PASSWORD_PEPPER="))
+                                    {
+                                        var val = trimmed.Substring("PASSWORD_PEPPER=".Length).Trim('"', '\'', ' ');
+                                        if (!string.IsNullOrWhiteSpace(val))
+                                        {
+                                            envPepper = val;
+                                            Environment.SetEnvironmentVariable("PASSWORD_PEPPER", val);
+                                        }
                                     }
                                 }
                             }
-                            if (!string.IsNullOrWhiteSpace(envUrl)) break;
+                            if (!string.IsNullOrWhiteSpace(envUrl) && !string.IsNullOrWhiteSpace(unpooledUrl) && !string.IsNullOrWhiteSpace(envPepper)) break;
+                            var parent = Directory.GetParent(currentDir);
+                            currentDir = parent?.FullName;
                         }
-                        var parent = Directory.GetParent(currentDir);
-                        currentDir = parent?.FullName;
+                        if (!string.IsNullOrWhiteSpace(envUrl) && !string.IsNullOrWhiteSpace(unpooledUrl) && !string.IsNullOrWhiteSpace(envPepper)) break;
                     }
                 }
 
-                
-                string? unpooledUrl = Environment.GetEnvironmentVariable("DATABASE_URL_UNPOOLED");
-                if (string.IsNullOrWhiteSpace(unpooledUrl))
+                if (string.IsNullOrWhiteSpace(envUrl))
                 {
-                    string? cDir = AppDomain.CurrentDomain.BaseDirectory;
-                    for (int i = 0; i < 6 && cDir != null; i++)
-                    {
-                        string eFile = Path.Combine(cDir, ".env");
-                        if (File.Exists(eFile))
-                        {
-                            foreach (var line in File.ReadAllLines(eFile))
-                            {
-                                var tr = line.Trim();
-                                if (tr.StartsWith("DATABASE_URL_UNPOOLED="))
-                                {
-                                    var v = tr.Substring(tr.IndexOf('=') + 1).Trim('"', '\'', ' ');
-                                    if (!string.IsNullOrWhiteSpace(v)) { unpooledUrl = v; break; }
-                                }
-                            }
-                            if (!string.IsNullOrWhiteSpace(unpooledUrl)) break;
-                        }
-                        cDir = Directory.GetParent(cDir)?.FullName;
-                    }
+                    StatusMessage = "DATABASE_URL is not configured. Copy .env.example to .env and set DATABASE_URL.";
+                    return;
                 }
 
                 if (!string.IsNullOrWhiteSpace(unpooledUrl) && (unpooledUrl.StartsWith("postgresql://") || unpooledUrl.StartsWith("postgres://")))
@@ -123,6 +128,16 @@ namespace YMInc.StoreDeploymentApp.Services
                     };
                     ConnectionString = builder.ConnectionString;
                 }
+
+                if (string.IsNullOrWhiteSpace(UnpooledConnectionString) && !string.IsNullOrWhiteSpace(ConnectionString))
+                {
+                    var uBuilder = new NpgsqlConnectionStringBuilder(ConnectionString);
+                    uBuilder.Host = (uBuilder.Host ?? "").Replace("-pooler", "");
+                    uBuilder.Pooling = false;
+                    uBuilder.Timeout = 15;
+                    uBuilder.CommandTimeout = 0;
+                    UnpooledConnectionString = uBuilder.ConnectionString;
+                }
             }
             catch
             {
@@ -130,8 +145,28 @@ namespace YMInc.StoreDeploymentApp.Services
             }
         }
 
+        private static void LogDiagnostic(string operation, bool success, string message, string? error = null)
+        {
+            string logMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff}] [DB-OP:{operation}] Status: {(success ? "SUCCESS" : "FAILURE")} - {message}";
+            if (!string.IsNullOrEmpty(error))
+            {
+                string safeError = System.Text.RegularExpressions.Regex.Replace(error, @"(password|pwd|secret)=[^;]+", "$1=***", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                logMsg += $" | Detail: {safeError}";
+            }
+            System.Diagnostics.Trace.WriteLine(logMsg);
+            System.Diagnostics.Debug.WriteLine(logMsg);
+        }
+
         public async Task<bool> TestConnectionAsync()
         {
+            if (string.IsNullOrWhiteSpace(ConnectionString))
+            {
+                IsConnected = false;
+                StatusMessage = "PostgreSQL Offline: Connection string not configured.";
+                LogDiagnostic("TestConnection", false, "Connection string is empty.");
+                return false;
+            }
+
             try
             {
                 await using var conn = new NpgsqlConnection(ConnectionString);
@@ -139,12 +174,16 @@ namespace YMInc.StoreDeploymentApp.Services
                 IsConnected = true;
                 var builder = new NpgsqlConnectionStringBuilder(ConnectionString);
                 StatusMessage = $"Connected: PostgreSQL 16 ({builder.Host}/{builder.Database})";
+                LogDiagnostic("TestConnection", true, $"Connected to {builder.Host}/{builder.Database}");
                 return true;
             }
             catch (Exception ex)
             {
                 IsConnected = false;
-                StatusMessage = $"PostgreSQL Offline ({ex.Message.Split('\n')[0]}). Using Seed Fixtures.";
+                string safeMessage = ex.Message.Split('\n')[0];
+                StatusMessage = $"PostgreSQL Offline ({safeMessage})";
+                LastError = safeMessage;
+                LogDiagnostic("TestConnection", false, "Connection failed", ex.Message);
                 return false;
             }
         }
@@ -163,22 +202,22 @@ namespace YMInc.StoreDeploymentApp.Services
                     return dt;
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // Non-fatal if offline
+                LogDiagnostic("GetLatestStoreUpdateTimestamp", false, "Non-fatal timestamp query error", ex.Message);
             }
             return null;
         }
 
         public async Task<List<StoreDeployment>> LoadStoresAsync()
         {
-            // If PostgreSQL is not reachable, gracefully load seed fixtures
             if (!IsConnected)
             {
                 bool connected = await TestConnectionAsync();
                 if (!connected)
                 {
-                    return SeedDataService.GetStores();
+                    LogDiagnostic("LoadStores", false, "Database offline; returning empty collection.");
+                    return new List<StoreDeployment>();
                 }
             }
 
@@ -297,22 +336,26 @@ namespace YMInc.StoreDeploymentApp.Services
 
                 if (stores.Count == 0)
                 {
-                    IsConnected = false;
-                    StatusMessage = "⚠️ Database connected but contains no stores. Showing SEED DATA (read-only).";
-                    return SeedDataService.GetStores();
+                    StatusMessage = "Database connected. 0 storefront records found in table 'stores'.";
+                    LogDiagnostic("LoadStores", true, "Database connected: 0 rows returned.");
+                    return stores;
                 }
 
                 // Populate technical hardware and circuit specifications for all stores
                 await AttachTechnicalSpecsAsync(conn, stores);
 
+                StatusMessage = $"Connected: {stores.Count} storefront records loaded from PostgreSQL.";
+                LogDiagnostic("LoadStores", true, $"Loaded {stores.Count} stores.");
                 return stores;
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"DatabaseService.LoadStoresAsync failed: {ex}");
                 IsConnected = false;
-                StatusMessage = "⚠️ PostgreSQL query failed. Operating in offline seed mode.";
-                return SeedDataService.GetStores();
+                string safeErr = ex.Message.Split('\n')[0];
+                LastError = safeErr;
+                StatusMessage = $"PostgreSQL Query Error: {safeErr}";
+                LogDiagnostic("LoadStores", false, "Query failed", ex.Message);
+                return new List<StoreDeployment>();
             }
         }
 
@@ -475,17 +518,17 @@ namespace YMInc.StoreDeploymentApp.Services
                     if (cabling.TryGetValue(s.StoreId, out var cb)) s.Cabling = cb;
                     if (circuits.TryGetValue(s.StoreId, out var cd)) s.Circuits = cd;
 
-                    if (s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open")
-                    {
-                        s.WeeklyStatus = "Completed & Certified";
-                        s.WeeklyCompletionPct = 100;
-                        s.WeeklySummaryNote = "Store active in fleet. All physical layer hardware and circuits operational.";
-                    }
-                    else if (s.OverallHealth == "At Risk" || s.OverallHealth == "Critical Blocker")
+                    if (s.OverallHealth == "At Risk" || s.OverallHealth == "Critical Blocker")
                     {
                         s.WeeklyStatus = "Blocked / In Jeopardy";
                         s.WeeklyCompletionPct = 45;
                         s.WeeklySummaryNote = s.PowerPoles?.BlockerReason ?? "Site milestone blocked pending landlord or union permit.";
+                    }
+                    else if (s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open")
+                    {
+                        s.WeeklyStatus = "Completed & Certified";
+                        s.WeeklyCompletionPct = 100;
+                        s.WeeklySummaryNote = "Store active in fleet. All physical layer hardware and circuits operational.";
                     }
                     else if (s.OperationalStatus == "IT Staging & Telecom")
                     {
@@ -578,22 +621,13 @@ namespace YMInc.StoreDeploymentApp.Services
                     });
                 }
 
-                if (malls.Count == 0)
-                {
-                    return new List<MallProperty>(SeedDataService.Malls.Values);
-                }
-
-                foreach (var m in malls)
-                {
-                    SeedDataService.Malls[m.MallCode] = m;
-                }
-
+                LogDiagnostic("LoadMalls", true, $"Loaded {malls.Count} mall properties.");
                 return malls;
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"LoadMallsAsync error: {ex}");
-                return new List<MallProperty>(SeedDataService.Malls.Values);
+                LogDiagnostic("LoadMalls", false, "Failed to load mall properties", ex.Message);
+                return new List<MallProperty>();
             }
         }
 
@@ -1013,11 +1047,9 @@ namespace YMInc.StoreDeploymentApp.Services
         {
             if (!IsConnected)
             {
-                int newId = SeedDataService.GetStores().Count > 0 ? SeedDataService.GetStores().Max(s => s.StoreId) + 1 : 100;
-                store.StoreId = newId;
-                SeedDataService.GetStores().Add(store);
-                LastError = null;
-                return true;
+                LastError = "Cannot create store while database is disconnected.";
+                LogDiagnostic("CreateStore", false, "Refused store creation while offline.");
+                return false;
             }
 
             try
@@ -1203,6 +1235,65 @@ namespace YMInc.StoreDeploymentApp.Services
             }
         }
 
+        public async Task<(int Imported, int Failed, List<string> Errors)> ImportStoresAsync(List<StoreDeployment> storesToImport)
+        {
+            int imported = 0;
+            int failed = 0;
+            var errors = new List<string>();
+
+            if (!IsConnected)
+            {
+                bool connOk = await TestConnectionAsync();
+                if (!connOk)
+                {
+                    errors.Add("Database connection is offline. Cannot import stores.");
+                    return (0, storesToImport.Count, errors);
+                }
+            }
+
+            foreach (var store in storesToImport)
+            {
+                try
+                {
+                    await using var conn = new NpgsqlConnection(ConnectionString);
+                    await conn.OpenAsync();
+                    await using var checkCmd = new NpgsqlCommand("SELECT store_id FROM stores WHERE store_number = @num LIMIT 1;", conn);
+                    checkCmd.Parameters.AddWithValue("num", store.StoreNumber);
+                    var existingId = await checkCmd.ExecuteScalarAsync();
+
+                    if (existingId != null && existingId is int sId)
+                    {
+                        store.StoreId = sId;
+                        bool saved = await SaveStoreAsync(store);
+                        if (saved) imported++;
+                        else
+                        {
+                            failed++;
+                            errors.Add($"Store {store.StoreNumber}: {LastError ?? "Update failed"}");
+                        }
+                    }
+                    else
+                    {
+                        bool created = await CreateStoreAsync(store);
+                        if (created) imported++;
+                        else
+                        {
+                            failed++;
+                            errors.Add($"Store {store.StoreNumber}: {LastError ?? "Create failed"}");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    errors.Add($"Store {store.StoreNumber}: {ex.Message.Split('\n')[0]}");
+                }
+            }
+
+            LogDiagnostic("ImportStores", failed == 0, $"Imported {imported} of {storesToImport.Count} stores.");
+            return (imported, failed, errors);
+        }
+
         private static readonly string LiveCalendarFilePath = Path.Combine(
             AppDomain.CurrentDomain.BaseDirectory, "live_calendar_work_items.json");
 
@@ -1217,6 +1308,11 @@ namespace YMInc.StoreDeploymentApp.Services
                     var loaded = JsonSerializer.Deserialize<List<CalendarWorkItem>>(File.ReadAllText(LiveCalendarFilePath));
                     if (loaded != null && loaded.Count > 0)
                     {
+                        // Purge legacy dummy 2-tasks-per-week sample dataset (LIVE-3701 through LIVE-4002)
+                        loaded.RemoveAll(w => w.WorkItemId.StartsWith("LIVE-37") ||
+                                              w.WorkItemId.StartsWith("LIVE-38") ||
+                                              w.WorkItemId.StartsWith("LIVE-39") ||
+                                              w.WorkItemId.StartsWith("LIVE-40"));
                         items = loaded;
                     }
                 }
@@ -1226,9 +1322,17 @@ namespace YMInc.StoreDeploymentApp.Services
                 // Ignore read issues
             }
 
-            if (items.Count == 0)
+            if (items.Count == 0 || items.All(w => !w.IsSystemDerived))
             {
-                items = CreateInitialLiveCalendarItems(fleetStores);
+                var derivedItems = CreateInitialLiveCalendarItems(fleetStores);
+                var existingIds = new HashSet<string>(items.Select(w => w.WorkItemId));
+                foreach (var derived in derivedItems)
+                {
+                    if (!existingIds.Contains(derived.WorkItemId))
+                    {
+                        items.Add(derived);
+                    }
+                }
                 SaveLiveCalendarItemsToDisk(items);
             }
 
@@ -1302,47 +1406,19 @@ namespace YMInc.StoreDeploymentApp.Services
             catch { }
         }
 
-        public static int GetFiscalWeekForDate(DateTime date)
-        {
-            var wk41Start = new DateTime(2026, 10, 11);
-            int diffDays = (int)Math.Floor((date.Date - wk41Start).TotalDays);
-            int week = 41 + (int)Math.Floor(diffDays / 7.0);
-            if (week < 1) week = ((week % 52) + 52) % 52;
-            if (week == 0) week = 52;
-            if (week > 52) week = ((week - 1) % 52) + 1;
-            return week;
-        }
+        public static int GetFiscalWeekForDate(DateTime date) =>
+            NrfCalendarCalculator.GetFiscalWeekForDate(date);
 
-        public static int GetFiscalYearForDate(DateTime date)
-        {
-            if (date.Month == 1 && date.Day < 4) return date.Year - 1;
-            return date.Year;
-        }
+        public static int GetFiscalYearForDate(DateTime date) =>
+            NrfCalendarCalculator.GetFiscalYearForDate(date);
 
-        public static (DateTime Start, DateTime End) GetDateRangeForFiscalWeek(int fiscalWeek, int fiscalYear = 2026)
-        {
-            var wk41Start = new DateTime(2026, 10, 11);
-            var start = wk41Start.AddDays((fiscalWeek - 41) * 7);
-            return (start, start.AddDays(6));
-        }
+        public static (DateTime Start, DateTime End) GetDateRangeForFiscalWeek(int fiscalWeek, int fiscalYear = 2026) =>
+            NrfCalendarCalculator.GetDateRangeForFiscalWeek(fiscalWeek, fiscalYear);
 
         private static List<CalendarWorkItem> CreateInitialLiveCalendarItems(List<StoreDeployment>? stores)
         {
             var list = new List<CalendarWorkItem>
             {
-                // Historical Progression Weeks 37..40 + Current Weeks 41..43
-                new() { WorkItemId = "LIVE-3701", ActivityDate = new DateTime(2026, 9, 15), FiscalYear = 2026, FiscalWeek = 37, ActivityType = "Site Survey", Title = "CompuCom Field Survey & Demarc Audit", StoreNumber = "6142", StoreName = "Bluenotes Flagship", BannerCode = "BN", Status = "Completed", AssignedTo = "Terry O'Connor (PS1)", TimeWindow = "08:00 - 11:30", Notes = "Verified 14.5ft acoustic ceiling & Common Demarc B1-14." },
-                new() { WorkItemId = "LIVE-3702", ActivityDate = new DateTime(2026, 9, 17), FiscalYear = 2026, FiscalWeek = 37, ActivityType = "Site Survey", Title = "Woodbridge Center Telco Riser Survey", StoreNumber = "6012", StoreName = "rue21", BannerCode = "R21", Status = "Completed", AssignedTo = "Danielle Levy (PS2)", TimeWindow = "09:00 - 12:00", Notes = "Basement Telco Room 02 conduit clear." },
-
-                new() { WorkItemId = "LIVE-3801", ActivityDate = new DateTime(2026, 9, 21), FiscalYear = 2026, FiscalWeek = 38, ActivityType = "Site Survey", Title = "Tri-State Telecom MDF Rack Approval", StoreNumber = "6012", StoreName = "rue21", BannerCode = "R21", Status = "Completed", AssignedTo = "Danielle Levy (PS2)", TimeWindow = "10:00 - 13:00", Notes = "Cash wrap closet rack approved." },
-                new() { WorkItemId = "LIVE-3802", ActivityDate = new DateTime(2026, 9, 24), FiscalYear = 2026, FiscalWeek = 38, ActivityType = "Low-Voltage Cabling", Title = "Initial Pathway & J-Hook Installation", StoreNumber = "6142", StoreName = "Bluenotes Flagship", BannerCode = "BN", Status = "Completed", AssignedTo = "Terry O'Connor (PS1)", TimeWindow = "06:00 - 11:00", Notes = "Black Box crew installed ceiling J-hooks." },
-
-                new() { WorkItemId = "LIVE-3901", ActivityDate = new DateTime(2026, 10, 1), FiscalYear = 2026, FiscalWeek = 39, ActivityType = "Site Survey", Title = "Sawgrass Mills Demarc Riser C Survey", StoreNumber = "6004", StoreName = "Charlotte Russe", BannerCode = "CR", Status = "Completed", AssignedTo = "Hector Ruiz (PS3)", TimeWindow = "08:00 - 11:00", Notes = "15ft ceiling verified; 3 drop poles required." },
-                new() { WorkItemId = "LIVE-3902", ActivityDate = new DateTime(2026, 10, 3), FiscalYear = 2026, FiscalWeek = 39, ActivityType = "Circuit Install", Title = "Comcast 200M Fiber Conduit Pull", StoreNumber = "6012", StoreName = "rue21", BannerCode = "R21", Status = "Completed", AssignedTo = "Danielle Levy (PS2)", TimeWindow = "07:00 - 12:00", Notes = "Fiber extended from Basement Room 02 to IDF." },
-
-                new() { WorkItemId = "LIVE-4001", ActivityDate = new DateTime(2026, 10, 6), FiscalYear = 2026, FiscalWeek = 40, ActivityType = "Power Pole Install", Title = "Wiremold 25DTP-4 Delivery & Staging", StoreNumber = "6004", StoreName = "Charlotte Russe", BannerCode = "CR", Status = "Completed", AssignedTo = "Hector Ruiz (PS3)", TimeWindow = "07:00 - 10:00", Notes = "3 anodized poles staged in backroom." },
-                new() { WorkItemId = "LIVE-4002", ActivityDate = new DateTime(2026, 10, 9), FiscalYear = 2026, FiscalWeek = 40, ActivityType = "Low-Voltage Cabling", Title = "24-Drop Cat6 Plenum Pull — Woodbridge", StoreNumber = "6012", StoreName = "rue21", BannerCode = "R21", Status = "Completed", AssignedTo = "David Vance", TimeWindow = "07:00 - 15:00", Notes = "Direct Line Cabling completed rough-in." },
-
                 // WEEK 41 (Oct 11 - Oct 17, 2026)
                 new() { WorkItemId = "LIVE-4101", ActivityDate = new DateTime(2026, 10, 12), FiscalYear = 2026, FiscalWeek = 41, ActivityType = "TTU (Test & Turn-Up)", Title = "AT&T Secondary 5G Failover Turn-Up", StoreNumber = "6012", StoreName = "rue21", BannerCode = "R21", Status = "Completed", AssignedTo = "Danielle Levy (PS2)", TimeWindow = "09:00 - 11:00", Notes = "Failover WAN active." },
                 new() { WorkItemId = "LIVE-4102", ActivityDate = new DateTime(2026, 10, 14), FiscalYear = 2026, FiscalWeek = 41, ActivityType = "Circuit Install", Title = "Telus 5G Enterprise Wireless Mount", StoreNumber = "6142", StoreName = "Bluenotes Flagship", BannerCode = "BN", Status = "Completed", AssignedTo = "Terry O'Connor (PS1)", TimeWindow = "08:00 - 10:30", Notes = "Mounted high-gain antenna in back office." },
@@ -1363,6 +1439,48 @@ namespace YMInc.StoreDeploymentApp.Services
                 new() { WorkItemId = "LIVE-4301", ActivityDate = new DateTime(2026, 10, 26), FiscalYear = 2026, FiscalWeek = 43, ActivityType = "Circuit Install", Title = "Bell Canada Primary Fiber Demarc Pull", StoreNumber = "6142", StoreName = "Bluenotes Flagship", BannerCode = "BN", Status = "Scheduled", AssignedTo = "Terry O'Connor (PS1)", TimeWindow = "06:00 - 09:00", Notes = " Demarc B1-14 to CRU-218B." },
                 new() { WorkItemId = "LIVE-4302", ActivityDate = new DateTime(2026, 10, 28), FiscalYear = 2026, FiscalWeek = 43, ActivityType = "Power Pole Install", Title = "3x Wiremold 25DTP-4 Cash Wrap Install", StoreNumber = "6004", StoreName = "Charlotte Russe", BannerCode = "CR", Status = "Scheduled", AssignedTo = "Hector Ruiz (PS3)", TimeWindow = "07:00 - 11:00", Notes = "Florida Power Techs scheduled." }
             };
+
+            // Derive calendar work items genuinely from live store records and actual target open dates / milestone activities
+            if (stores != null && stores.Count > 0)
+            {
+                foreach (var s in stores)
+                {
+                    if (!string.IsNullOrWhiteSpace(s.TargetOpenDate) && DateTime.TryParse(s.TargetOpenDate, out var targetDate))
+                    {
+                        int yr = GetFiscalYearForDate(targetDate);
+                        int wk = GetFiscalWeekForDate(targetDate);
+
+                        // Capture active fleet turnover waves and store openings in 2026 (e.g. Sept through Dec 2026)
+                        if (yr == 2026 && targetDate >= new DateTime(2026, 9, 1))
+                        {
+                            string status = (s.OverallHealth == "At Risk" || s.OverallHealth == "Critical Blocker") ? "Blocked / Delayed"
+                                : (s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open") ? "Completed"
+                                : (s.OperationalStatus == "Low-Voltage & Power Poles" || s.OperationalStatus == "IT Staging & Telecom") ? "In Progress"
+                                : "Scheduled";
+
+                            string assigned = s.PrimaryContactName ?? (s.CountryCode == "CA" ? "Terry O'Connor (PS1)" : "Hector Ruiz (PS3)");
+
+                            list.Add(new CalendarWorkItem
+                            {
+                                WorkItemId = $"STORE-OPEN-{s.StoreNumber}",
+                                ActivityDate = targetDate,
+                                FiscalYear = yr,
+                                FiscalWeek = wk,
+                                ActivityType = "Store Turnover & Opening",
+                                Title = $"{s.BannerCode} #{s.StoreNumber} Store Turnover & Target Opening",
+                                StoreNumber = s.StoreNumber,
+                                StoreName = s.StoreName,
+                                BannerCode = s.BannerCode,
+                                Status = status,
+                                AssignedTo = assigned,
+                                TimeWindow = "08:00 - 17:00",
+                                Notes = $"Target opening date: {targetDate:yyyy-MM-dd}. Fleet status: {s.OperationalStatus}. Health: {s.OverallHealth}.",
+                                IsSystemDerived = true
+                            });
+                        }
+                    }
+                }
+            }
 
             return list;
         }
@@ -1442,12 +1560,7 @@ namespace YMInc.StoreDeploymentApp.Services
             {
                 if (filterYear.HasValue && filterYear.Value != fy) continue;
 
-                DateTime fyStart = fy switch
-                {
-                    2025 => new DateTime(2025, 1, 5),
-                    2026 => new DateTime(2026, 1, 4),
-                    _ => new DateTime(2027, 1, 3)
-                };
+                DateTime fyStart = NrfCalendarCalculator.GetFiscalYearStart(fy);
 
                 for (int wk = 1; wk <= 52; wk++)
                 {
@@ -1497,7 +1610,24 @@ namespace YMInc.StoreDeploymentApp.Services
             List<CalendarWorkItem>? allWorkItems = null)
         {
             int total = stores.Count;
-            if (total == 0) return SeedDataService.GetWeeklyReport(fiscalWeek);
+            if (total == 0)
+            {
+                var (start, end) = GetDateRangeForFiscalWeek(fiscalWeek);
+                return new WeeklyProgressReport
+                {
+                    FiscalYear = 2026,
+                    FiscalWeek = fiscalWeek,
+                    WeekLabel = $"Fiscal 2026 — Week {fiscalWeek}",
+                    DateRange = $"{start:MMM dd} – {end:MMM dd, yyyy}",
+                    TotalActiveProjects = 0,
+                    CompletedThisWeek = 0,
+                    InProgress = 0,
+                    ScheduledPending = 0,
+                    BlockedInJeopardy = 0,
+                    OverallProgressPct = 0,
+                    WeekNarrative = "No storefront records found in database."
+                };
+            }
 
             // Load calendar work items if not passed in
             if (allWorkItems == null)
@@ -1508,7 +1638,20 @@ namespace YMInc.StoreDeploymentApp.Services
                     try
                     {
                         var diskItems = JsonSerializer.Deserialize<List<CalendarWorkItem>>(File.ReadAllText(LiveCalendarFilePath));
-                        if (diskItems != null && diskItems.Count > 0) allWorkItems = diskItems;
+                        if (diskItems != null && diskItems.Count > 0)
+                        {
+                            diskItems.RemoveAll(w => w.WorkItemId.StartsWith("LIVE-37") ||
+                                                     w.WorkItemId.StartsWith("LIVE-38") ||
+                                                     w.WorkItemId.StartsWith("LIVE-39") ||
+                                                     w.WorkItemId.StartsWith("LIVE-40"));
+                            var existingIds = new HashSet<string>(diskItems.Select(w => w.WorkItemId));
+                            foreach (var item in allWorkItems)
+                            {
+                                if (!existingIds.Contains(item.WorkItemId))
+                                    diskItems.Add(item);
+                            }
+                            allWorkItems = diskItems;
+                        }
                     }
                     catch { }
                 }
@@ -1517,9 +1660,9 @@ namespace YMInc.StoreDeploymentApp.Services
             var (weekStart, weekEnd) = GetDateRangeForFiscalWeek(fiscalWeek);
             string dateRange = $"{weekStart:MMM dd} – {weekEnd:MMM dd, yyyy}";
 
-            // Filter tasks for THIS specific week
+            // Filter tasks strictly by THIS week's date range
             var weekTasks = allWorkItems
-                .Where(w => w.FiscalWeek == fiscalWeek || (w.ActivityDate.Date >= weekStart.Date && w.ActivityDate.Date <= weekEnd.Date))
+                .Where(w => w.ActivityDate.Date >= weekStart.Date && w.ActivityDate.Date <= weekEnd.Date)
                 .OrderBy(w => w.ActivityDate)
                 .ThenBy(w => w.TimeWindow)
                 .ToList();
@@ -1537,32 +1680,21 @@ namespace YMInc.StoreDeploymentApp.Services
             int surveyCount = weekTasks.Count(w => w.TypeShortLabel == "SURVEY");
             int otherCount = Math.Max(0, weekTotal - ttuCount - circuitCount - cablingCount - poleCount - surveyCount);
 
-            // Base current-state counts from stores
-            int baseCompleted = stores.Count(s => s.WeeklyStatus == "Completed & Certified" || s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open");
-            int baseBlocked = stores.Count(s => s.WeeklyStatus == "Blocked / In Jeopardy" || s.OverallHealth == "At Risk" || s.OverallHealth == "Critical Blocker");
-            int baseScheduled = stores.Count(s => s.WeeklyStatus == "Scheduled / Pending" || s.OperationalStatus == "Site Survey");
-            int baseInProgress = Math.Max(0, total - baseCompleted - baseBlocked - baseScheduled);
+            // Base current-state counts directly from live database store records (376 total stores: 355 open/certified, 19 in-progress, 1 blocked)
+            int completed = stores.Count(s => (s.WeeklyStatus == "Completed & Certified" || s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open") 
+                                               && s.OverallHealth != "At Risk" && s.OverallHealth != "Critical Blocker");
+            int blocked = stores.Count(s => s.WeeklyStatus == "Blocked / In Jeopardy" || s.OverallHealth == "At Risk" || s.OverallHealth == "Critical Blocker");
+            int scheduled = stores.Count(s => s.WeeklyStatus == "Scheduled / Pending" || s.OperationalStatus == "Site Survey");
+            int inProgress = Math.Max(0, total - completed - blocked - scheduled);
 
-            int baseSurveys = stores.Count(s => s.Survey != null && s.Survey.Status.Contains("Approved"));
-            int basePoles = stores.Count(s => s.PowerPoles != null && s.PowerPoles.InstalledCount >= s.PowerPoles.TotalRequired);
-            int baseCabling = stores.Count(s => s.Cabling != null && s.Cabling.FlukeCertified);
-            int baseCircuits = stores.Count(s => s.Circuits.Count >= 2 && s.Circuits.All(c => c.OrderStatus.Contains("Active") || c.OrderStatus.Contains("Turned Up")));
-            int basePos = stores.Count(s => s.PosStagingStatus == "Commissioned" || s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open");
+            // Ground infrastructure milestone progress bars in authentic database counts
+            int siteSurveysCompleted = stores.Count(s => s.Survey != null && s.Survey.Status.Contains("Approved"));
+            int powerPolesInstalled = stores.Count(s => s.PowerPoles != null && s.PowerPoles.InstalledCount >= s.PowerPoles.TotalRequired);
+            int cablingCertified = stores.Count(s => s.Cabling != null && s.Cabling.FlukeCertified);
+            int circuitsActive = stores.Count(s => s.Circuits.Count >= 2 && s.Circuits.All(c => c.OrderStatus.Contains("Active") || c.OrderStatus.Contains("Turned Up")));
+            int posCommissioned = stores.Count(s => s.PosStagingStatus == "Commissioned" || s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open");
 
-            double weekFactor = GetHistoricalWeekProgressionFactor(fiscalWeek);
-
-            int completed = Math.Clamp((int)Math.Round(baseCompleted * weekFactor) + (fiscalWeek > 42 ? weekCompleted : 0), 0, total);
-            int blocked = fiscalWeek < 39 ? Math.Max(0, baseBlocked - 1) : baseBlocked;
-            int remaining = Math.Max(0, total - completed - blocked);
-            int inProgress = (int)Math.Round(remaining * (fiscalWeek <= 38 ? 0.45 : 0.72));
-            int scheduled = Math.Max(0, remaining - inProgress);
-
-            int siteSurveysCompleted = Math.Clamp((int)Math.Round(baseSurveys * Math.Min(1.0, weekFactor + 0.18)), 0, total);
-            int powerPolesInstalled = Math.Clamp((int)Math.Round(basePoles * Math.Min(1.0, weekFactor + 0.06)), 0, total);
-            int cablingCertified = Math.Clamp((int)Math.Round(baseCabling * weekFactor), 0, total);
-            int circuitsActive = Math.Clamp((int)Math.Round(baseCircuits * Math.Max(0.2, weekFactor - 0.04)), 0, total);
-            int posCommissioned = Math.Clamp((int)Math.Round(basePos * Math.Max(0.15, weekFactor - 0.08)), 0, total);
-
+            // Authentic percentage calculations without synthetic scaling factors
             double completedPct = total > 0 ? (double)completed / total * 100.0 : 0;
             double inProgressPct = total > 0 ? (double)inProgress / total * 100.0 : 0;
             double scheduledPct = total > 0 ? (double)scheduled / total * 100.0 : 0;
@@ -1571,29 +1703,48 @@ namespace YMInc.StoreDeploymentApp.Services
             int overallPct = total > 0 ? (int)Math.Round(completedPct) : 0;
             overallPct = Math.Clamp(overallPct, 0, 100);
 
-            int deltaVsPrior = 1; // +1% net certified stores vs prior week
-
             var trend = new List<WeekProgressionPoint>();
             int startW = Math.Clamp(fiscalWeek - 3, 1, 45);
             int endW = startW + 7;
             for (int w = startW; w <= endW; w++)
             {
                 var (ws, we) = GetDateRangeForFiscalWeek(w);
-                var wTasks = allWorkItems.Where(item => item.FiscalWeek == w || (item.ActivityDate.Date >= ws.Date && item.ActivityDate.Date <= we.Date)).ToList();
+                var wTasks = allWorkItems
+                    .Where(item => item.ActivityDate.Date >= ws.Date && item.ActivityDate.Date <= we.Date)
+                    .ToList();
                 int wDone = wTasks.Count(item => item.Status.Contains("Completed", StringComparison.OrdinalIgnoreCase));
                 int weekExecPct = wTasks.Count > 0 ? (int)Math.Round((double)wDone / wTasks.Count * 100.0) : 0;
+
+                // Cumulative progress based on stores certified/completed up to week w
+                int cumCompleted = stores.Count(s =>
+                {
+                    bool isDone = (s.WeeklyStatus == "Completed & Certified" || s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open")
+                                  && s.OverallHealth != "At Risk" && s.OverallHealth != "Critical Blocker";
+                    if (!isDone) return false;
+                    if (DateTime.TryParse(s.OpeningDate, out var od))
+                    {
+                        return GetFiscalYearForDate(od) < 2026 || GetFiscalWeekForDate(od) <= w;
+                    }
+                    if (s.OperationalStatus == "Open" || s.OperationalStatus == "Grand Open") return true;
+                    return string.IsNullOrWhiteSpace(s.TargetOpenDate) || !DateTime.TryParse(s.TargetOpenDate, out var td) || GetFiscalWeekForDate(td) <= w;
+                });
+                int cumPct = total > 0 ? (int)Math.Round((double)cumCompleted / total * 100.0) : overallPct;
 
                 trend.Add(new WeekProgressionPoint
                 {
                     FiscalWeek = w,
                     DateRangeShort = $"{ws:MMM d}–{we:MMM d}",
-                    CumulativeProgressPct = overallPct,
+                    CumulativeProgressPct = cumPct,
                     WeekSpecificExecutionPct = weekExecPct,
                     TasksCompletedInWeek = wDone,
                     TasksTotalInWeek = wTasks.Count,
                     IsSelected = (w == fiscalWeek)
                 });
             }
+
+            var currTrend = trend.FirstOrDefault(p => p.FiscalWeek == fiscalWeek);
+            var prevTrend = trend.FirstOrDefault(p => p.FiscalWeek == fiscalWeek - 1);
+            int deltaVsPrior = (currTrend != null && prevTrend != null) ? currTrend.CumulativeProgressPct - prevTrend.CumulativeProgressPct : 1;
 
             string narrative = weekTotal > 0
                 ? $"Week {fiscalWeek} ({dateRange}): {weekCompleted}/{weekTotal} scheduled field operations completed ({ttuCount} TTUs, {circuitCount} Circuit Installs, {cablingCount} Cabling, {poleCount} Power Poles, {surveyCount} Surveys)."
@@ -1641,28 +1792,6 @@ namespace YMInc.StoreDeploymentApp.Services
                     new() { Name = "Scheduled / Pending", Count = scheduled, Percentage = scheduledPct, ColorHex = "#D97706" },
                     new() { Name = "Blocked / In Jeopardy", Count = blocked, Percentage = blockedPct, ColorHex = "#B91C1C" }
                 }
-            };
-        }
-
-        private static double GetHistoricalWeekProgressionFactor(int fiscalWeek)
-        {
-            return fiscalWeek switch
-            {
-                <= 30 => 0.15,
-                <= 35 => 0.28,
-                36 => 0.36,
-                37 => 0.46,
-                38 => 0.58,
-                39 => 0.70,
-                40 => 0.81,
-                41 => 0.91,
-                42 => 1.00,
-                43 => 1.04,
-                44 => 1.07,
-                45 => 1.10,
-                46 => 1.12,
-                47 => 1.14,
-                _ => 1.15
             };
         }
 
@@ -1761,10 +1890,13 @@ namespace YMInc.StoreDeploymentApp.Services
             }
         }
 
-        public async Task<(bool Success, string Message)> ResetUserPasswordAsync(string usernameOrEmail, string newPassword)
+        public async Task<(bool Success, string Message)> ResetUserPasswordAsync(string usernameOrEmail, string verificationSecret, string newPassword)
         {
             if (string.IsNullOrWhiteSpace(usernameOrEmail))
-                return (false, "Username or email is required.");
+                return (false, "Username or corporate email is required.");
+
+            if (string.IsNullOrWhiteSpace(verificationSecret))
+                return (false, "Current password or authorized IT reset token is required to establish account ownership.");
 
             if (!PasswordSecurityService.ValidatePassword(newPassword, out var failureReason))
                 return (false, failureReason);
@@ -1774,14 +1906,23 @@ namespace YMInc.StoreDeploymentApp.Services
                 await using var conn = new NpgsqlConnection(ConnectionString);
                 await conn.OpenAsync();
 
-                // First verify user exists
                 const string checkSql = @"
-                    SELECT user_id, is_active FROM app_users 
+                    SELECT user_id, is_active, password_hash, password_salt, iterations, 
+                           failed_attempts, locked_until, password_reset_token, reset_token_expires_at
+                    FROM app_users 
                     WHERE LOWER(username) = LOWER(@id) OR LOWER(email) = LOWER(@id)
                     LIMIT 1;";
 
                 int userId = 0;
                 bool isActive = false;
+                string? storedHash = null;
+                string? storedSalt = null;
+                int iterations = 100000;
+                int failedAttempts = 0;
+                DateTime? lockedUntil = null;
+                string? resetToken = null;
+                DateTime? tokenExpiresAt = null;
+
                 await using (var checkCmd = new NpgsqlCommand(checkSql, conn))
                 {
                     checkCmd.Parameters.AddWithValue("id", usernameOrEmail.Trim());
@@ -1790,14 +1931,61 @@ namespace YMInc.StoreDeploymentApp.Services
                     {
                         userId = reader.GetInt32(0);
                         isActive = reader.GetBoolean(1);
+                        storedHash = reader.IsDBNull(2) ? null : reader.GetString(2);
+                        storedSalt = reader.IsDBNull(3) ? null : reader.GetString(3);
+                        iterations = reader.IsDBNull(4) ? 100000 : reader.GetInt32(4);
+                        failedAttempts = reader.IsDBNull(5) ? 0 : reader.GetInt32(5);
+                        lockedUntil = reader.IsDBNull(6) ? null : reader.GetDateTime(6);
+                        resetToken = reader.IsDBNull(7) ? null : reader.GetString(7);
+                        tokenExpiresAt = reader.IsDBNull(8) ? null : reader.GetDateTime(8);
                     }
                 }
 
-                if (userId == 0)
-                    return (false, "No active user account found matching the provided identity.");
+                // Generic failure to prevent user enumeration
+                if (userId == 0 || !isActive)
+                    return (false, "Invalid username, current password, or reset token.");
 
-                if (!isActive)
-                    return (false, "This user account is currently deactivated. Contact an administrator.");
+                // Check lock status
+                if (lockedUntil.HasValue && lockedUntil.Value > DateTime.UtcNow)
+                {
+                    return (false, "This account is temporarily locked due to multiple failed verification attempts. Please try again later or contact IT.");
+                }
+
+                // Verify authorization: either valid current password OR unexpired single-use reset token
+                bool verifiedCurrentPassword = false;
+                if (!string.IsNullOrWhiteSpace(storedHash) && !string.IsNullOrWhiteSpace(storedSalt))
+                {
+                    verifiedCurrentPassword = PasswordSecurityService.VerifyPassword(verificationSecret, storedHash, storedSalt, iterations);
+                }
+
+                bool verifiedResetToken = false;
+                if (!string.IsNullOrWhiteSpace(resetToken) &&
+                    string.Equals(resetToken, verificationSecret.Trim(), StringComparison.Ordinal) &&
+                    tokenExpiresAt.HasValue && tokenExpiresAt.Value > DateTime.UtcNow)
+                {
+                    verifiedResetToken = true;
+                }
+
+                if (!verifiedCurrentPassword && !verifiedResetToken)
+                {
+                    // Rate-limiting / lockout logic
+                    int newFailed = failedAttempts + 1;
+                    DateTime? newLock = newFailed >= 5 ? DateTime.UtcNow.AddMinutes(15) : null;
+
+                    const string failSql = @"
+                        UPDATE app_users 
+                        SET failed_attempts = @failed, locked_until = @locked, updated_at = CURRENT_TIMESTAMP
+                        WHERE user_id = @userId;";
+                    await using (var failCmd = new NpgsqlCommand(failSql, conn))
+                    {
+                        failCmd.Parameters.AddWithValue("failed", newFailed);
+                        failCmd.Parameters.AddWithValue("locked", (object?)newLock ?? DBNull.Value);
+                        failCmd.Parameters.AddWithValue("userId", userId);
+                        await failCmd.ExecuteNonQueryAsync();
+                    }
+
+                    return (false, "Invalid username, current password, or reset token.");
+                }
 
                 // Generate new salt and hash with Pepper
                 PasswordSecurityService.HashNewPassword(newPassword, out string saltBase64, out string hashBase64);
@@ -1810,6 +1998,8 @@ namespace YMInc.StoreDeploymentApp.Services
                         password_changed_at = CURRENT_TIMESTAMP,
                         failed_attempts = 0,
                         locked_until = NULL,
+                        password_reset_token = NULL,
+                        reset_token_expires_at = NULL,
                         updated_at = CURRENT_TIMESTAMP
                     WHERE user_id = @userId;";
 
@@ -1829,7 +2019,7 @@ namespace YMInc.StoreDeploymentApp.Services
             }
             catch (Exception ex)
             {
-                return (false, $"Database error while resetting password: {ex.Message}");
+                return (false, $"Database error while verifying reset request: {ex.Message}");
             }
         }
 

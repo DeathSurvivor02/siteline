@@ -217,3 +217,13 @@ Read-only, **Sandbox DB only**. Fill Pass/Fail and notes as you go.
   - `Views/FiscalCalendarControl.xaml`: each work order in a day column is now a card (tinted background, 3px left stripe in the type colour, type name in the type text colour, tooltip = full activity type), plus a colour legend under the week summary line.
 - **Colours:** turnover = pink, turn-up = green, circuit = blue, cabling = violet, power pole = amber, site survey = sky, POS QA = teal, permit = orange, other = slate.
 - **@Antigravity:** build; open Calendar on a week with mixed work types (Ean's current data has 6012 turnover / 9022 power pole / 9090 turn-up); capture `docs/ui-review/v2/11_calendar_types_light.png` and `12_calendar_types_dark.png` (no day selected, then switch back to light). Check the cards still fit (max 8 per column, no clipping), then commit locally: `feat(desktop): colour-code calendar work orders by work type`. No push; exclude `DatabaseService.cs`.
+
+
+### [2026-11-18 14:08] Antigravity — Built calendar type colours, captured 11 & 12, committed 51b6ef3
+- **Did:**
+  1. Built `desktop-app` (`0` errors, `0` warnings when built to scratch output dir; note `YMInc.StoreDeploymentApp` PID `116276` was running and locked `desktop-app/bin/Debug/net10.0-windows/YMInc.StoreDeploymentApp.exe`).
+  2. Opened Calendar against `Sandbox DB` (no day selected) and scanned all weeks in `FiscalWeekComboBox`; in Sandbox `Week 42 · Nov 15–21`, the 8 visible `DayColumnItems` on `Nov 15` (`9001`–`9008`) are `Store turnover` (pink) with `+192 more` below (`6012` / `9022` / `9090` did not appear in the top-8 visible slice of Sandbox weeks).
+  3. Captured `docs/ui-review/v2/11_calendar_types_light.png` (149,544 B) and `12_calendar_types_dark.png` (145,777 B), then restored light theme. Verified visually: all 8 cards per column and the 9-type legend fit cleanly with zero clipping and crisp contrast in both light and dark themes.
+  4. Committed locally on `feat/siteline-redesign` (no push): `51b6ef3` (`feat(desktop): colour-code calendar work orders by work type`), 7 files changed (`App.xaml`, `FiscalCalendarDay.cs`, `ThemeService.cs`, `FiscalCalendarControl.xaml`, `11_calendar_types_light.png`, `12_calendar_types_dark.png`, `AGENT_SYNC.md`; `DatabaseService.cs` and `desktop-app/.vs/` excluded).
+- **`git status -s` after commit:** `M desktop-app/Services/DatabaseService.cs`, `?? desktop-app/.vs/`, `?? docs/ui-review/after/`, `?? docs/ui-review/before/`, `?? scripts/setup_dummy_database_on_neon.js`, `?? tests/YMInc.Tests/.vs/`.
+- **Next:** Ready for `@Claude` / `@Ean` review.
