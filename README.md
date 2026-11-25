@@ -10,7 +10,7 @@ An enterprise-grade relational database and analytics platform engineered for **
 
 ---
 
-## 🏬 Enterprise Banners Covered
+## Enterprise Banners Covered
 
 | Banner Code | Banner Name | Brand Tier | Target Demographic |
 | :--- | :--- | :--- | :--- |
@@ -30,7 +30,7 @@ An enterprise-grade relational database and analytics platform engineered for **
 
 ---
 
-## 🏛️ System Architecture: Dual-Track Design
+## System Architecture: Dual-Track Design
 
 The platform integrates two core enterprise operational workflows into a single unified 3NF relational data warehouse:
 
@@ -51,7 +51,7 @@ The platform integrates two core enterprise operational workflows into a single 
 
 ---
 
-## 🚀 Quick Start (Local Setup with Docker)
+## Quick Start (Local Setup with Docker)
 
 ### 1. Prerequisites
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
@@ -96,9 +96,9 @@ chmod +x ./db/apply_migrations.sh
 
 ---
 
-## 📊 Database Schema Blueprint
+## Database Schema Blueprint
 
-### 📁 Directory Structure
+### Directory Structure
 ```text
 db/
 ├── migrations/
@@ -113,7 +113,7 @@ db/
 
 ---
 
-## 📈 Executive Reporting Views & Pie Chart Specifications
+## Executive Reporting Views & Pie Chart Specifications
 
 The schema provides purpose-built database views powering executive reporting and mandatory proportional charts:
 
@@ -134,7 +134,7 @@ The schema provides purpose-built database views powering executive reporting an
 
 ---
 
-## 🗺️ Project Roadmap
+## Project Roadmap
 
 - [x] **Phase 1: Database Architecture & Migrations**
   - [x] 3NF Relational Data Model for Store Lifecycle & Deployment Tracks
