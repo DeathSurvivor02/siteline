@@ -1,39 +1,21 @@
-# SiteLine Store Tracking & Performance Platform
+# SiteLine
 
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-336791?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
+[![.NET](https://img.shields.io/badge/C%23-.NET%20WPF-512BD4?style=flat&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 
-An enterprise-grade relational database and analytics platform engineered for **SiteLine** (Toronto, ON) to track, manage, and optimize retail operations across **800+ physical storefronts** and 10 operating banners in Canada and the United States.
+A personal project for planning and tracking multi-store retail rollouts: store directory, site surveys, cabling, circuits, work orders and weekly performance, all on a 4-5-4 retail fiscal calendar.
 
----
-
-## 🏬 Enterprise Banners Covered
-
-| Banner Code | Banner Name | Brand Tier | Target Demographic |
-| :--- | :--- | :--- | :--- |
-| **`UP`** | **Northpoint** | Fast Fashion | Teens & Young Adults (Ages 16–24) |
-| **`BN`** | **Indigo Grove** | Denim & Casual | Universal Youth & Casual Denim (Ages 14–30) |
-| **`SS`** | **Maven & Vale** | Contemporary Women | Modern Working Women (Ages 25–50) |
-| **`LC`** | **Le Château** | Contemporary Women | Elevated Occasionwear & Dresses |
-| **`SRN`** | **Sirens** | Fast Fashion | Trend-Focused Young Women (Ages 16–28) |
-| **`F21`** | **Brightknot (Canada)** | Fast Fashion | Global Fast Fashion & Everyday Style |
-| **`UK`** | **Little Thread** | Youth | Children & Pre-Teens (Ages 4–16) |
-| **`W49`** | **Kickgrind** | Action Sports | Skateboarders & Streetwear Enthusiasts |
-| **`STN`** | **Stitches** | Value Apparel | Budget-Friendly Youth Essentials |
-| **`UB`** | **Citywalk** | Fast Fashion | Affordable Urban Street Trends |
-| **`CR`** | **Rosalind** | Junior Fashion | Young Trend-Forward Women (Ages 15–28) |
-| **`R21`** | **Avenue Nine** | Fast Fashion | Teens & Young Adults Graphic Apparel & Denim (Ages 14–25) |
-| **`M`** | **Meadow** | Value Apparel | Contemporary Value Womenswear & Everyday Essentials (Ages 18–40) |
+I built SiteLine on my own time, inspired by the kind of workflow problems I see firsthand in retail POS implementation work. It is developed and tested entirely with sample data and is not affiliated with or used by any employer.
 
 ---
 
 ## 🏛️ System Architecture: Dual-Track Design
 
-The platform integrates two core enterprise operational workflows into a single unified 3NF relational data warehouse:
+The platform integrates two core retail operational workflows into a single unified 3NF relational data warehouse:
 
 ```
-                                  [ SITELINE ENTERPRISE REPOSITORY ]
+                                         [ SITELINE PLATFORM ]       
                                                   │
                  ┌────────────────────────────────┴────────────────────────────────┐
                  ▼                                                                 ▼
@@ -95,7 +77,7 @@ db/
 │   ├── 004_indexes.sql              # Performance B-Tree & partial indexes
 │   └── 005_views.sql                # Operational scorecards & executive pie chart SQL views
 └── seeds/
-    └── 01_master_seeds.sql          # 10 Banners, 6 Regions, 12 Districts, Malls, & Sample Fleet (Week 41)
+    └── 01_master_seeds.sql          # Sample banners, regions, districts, malls & store fleet
 ```
 
 ---
@@ -106,8 +88,8 @@ The schema provides purpose-built database views powering executive reporting an
 
 | Chart ID | View Name | Display Format | Analytical Purpose |
 | :--- | :--- | :--- | :--- |
-| **CH-01** | `v_pie_banner_sales` | Donut Chart (45% inner radius) | Proportional net sales contribution across all 10 retail banners |
-| **CH-02** | `v_pie_regional_sales` | Pie Chart with Exploded Slices | Revenue distribution across the 6 major geographic regions |
+| **CH-01** | `v_pie_banner_sales` | Donut Chart (45% inner radius) | Proportional net sales contribution across all retail banners |
+| **CH-02** | `v_pie_regional_sales` | Pie Chart with Exploded Slices | Revenue distribution across geographic regions |
 | **CH-03** | `v_pie_real_estate_format` | Dual Metric Donut Chart | Revenue & store count split (Enclosed Mall, Big Box, Outlets, Street Front) |
 | **CH-04** | `v_pie_category_mix` | Pie Chart with Margin Tooltips | Merchandise division volume mix (Womenswear, Denim, Menswear, Kids, etc.) |
 | **CH-05** | `v_pie_labour_allocation` | Donut Chart with Wage Callouts | Store payroll expense allocation and wage % by banner |
