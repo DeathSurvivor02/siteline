@@ -45,7 +45,7 @@
 ## 1. Executive Summary & Audit Scorecard
 
 ### 1.1 Context & Scope
-The SiteLine Store Deployment & Telecom Management platform manages capital deployments, low-voltage Cat6 cabling infrastructure, dual-channel power pole installations, dual-WAN telecom turn-ups, landlord mall rules, and NRF 4-5-4 retail calendar milestones across **376 retail stores** spanning **13 retail apparel banners** (including Northpoint, Indigo Grove, Sirens, Maven & Vale, Brightknot Canada, Rosalind, Avenue Nine, and Meadow) throughout Canada and the United States.
+The SiteLine Store Deployment & Telecom Management platform manages capital deployments, low-voltage Cat6 cabling infrastructure, dual-channel power pole installations, dual-WAN telecom turn-ups, landlord mall rules, and NRF 4-5-4 retail calendar milestones across **376 retail stores** spanning **13 retail apparel banners** (including Northpoint, Indigo Grove, Coral Street, Maven & Vale, Brightknot Canada, Rosalind, Avenue Nine, and Meadow) throughout Canada and the United States.
 
 This audit report represents an exhaustive forensic review of the source code, database migrations, configuration profiles, and operational workflows comprising:
 1. **Desktop Client:** `.NET 10.0 (net10.0-windows)` Windows Presentation Foundation (WPF) application with raw ADO.NET (Npgsql 10.0.3).
@@ -241,8 +241,8 @@ The platform models store deployment lifecycles across **15 operational statuses
 ```
 
 #### Fleet Composition:
-- **Canadian Banners (230 Stores):** Northpoint (UP), Indigo Grove (BN), Sirens (SS), Maven & Vale (LC), Stitches (SRN), Brightknot Canada (F21), Little Thread (UK), Kickgrind (W49), Stone Ridge (STN), Citywalk (UB).
-- **US Banners (146 Stores):** Rosalind (CR), Avenue Nine (R21), Meadow (M).
+- **Canadian Banners (230 Stores):** Northpoint (NPT), Indigo Grove (IG), Coral Street (MV), Maven & Vale (HL), Basics Co (CST), Brightknot Canada (BK), Little Thread (LT), Kickgrind (KG), Stone Ridge (BSC), Citywalk (CW).
+- **US Banners (146 Stores):** Rosalind (RL), Avenue Nine (AN), Meadow (MW).
 
 #### Real Estate & Deployment Metrics:
 - **Store Profiles:** Captures unit numbers, store formats (Enclosed Mall, Power Centre, Street Front, Strip Plaza, Outlet Mall), square footage, and POS terminal staging statuses (`Pending`, `Hardware Staged`, `Configured`, `Shipped`, `On Site`, `Commissioned`).

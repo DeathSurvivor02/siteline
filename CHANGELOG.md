@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.0.2] - 2026-10-19
 ### Added
 - Standardized store IDs to SiteLine 6-series (US stores in 6000s).
-- US banner integration: Rosalind (CR), Avenue Nine (R21), and Meadow (M).
+- US banner integration: Rosalind (RL), Avenue Nine (AN), and Meadow (MW).
 - Automated Excel roster importer and database sync tools.
 
 ## [0.0.1] - 2026-10-18

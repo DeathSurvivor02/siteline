@@ -99,7 +99,7 @@ namespace SiteLine.StoreDeploymentApp.Views
 
             // Banner details
             var bannerItem = BannerCombo.SelectedItem as ComboBoxItem;
-            string bannerCode = bannerItem?.Tag?.ToString() ?? "CR";
+            string bannerCode = bannerItem?.Tag?.ToString() ?? "RL";
             string bannerName = bannerItem?.Content?.ToString()?.Split('(')[0].Trim() ?? "Rosalind";
 
             // Project Type

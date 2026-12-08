@@ -105,7 +105,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 2,
     storeNumber: '6142',
-    bannerCode: 'BN',
+    bannerCode: 'IG',
     bannerName: 'Indigo Grove',
     storeName: 'Indigo Grove Yorkdale Flagship',
     projectType: 'Major Remodel',
@@ -202,7 +202,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 11,
     storeNumber: '6004',
-    bannerCode: 'CR',
+    bannerCode: 'RL',
     bannerName: 'Rosalind',
     storeName: 'Rosalind Sawgrass Mills',
     projectType: 'Major Remodel',
@@ -298,7 +298,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 14,
     storeNumber: '6012',
-    bannerCode: 'R21',
+    bannerCode: 'AN',
     bannerName: 'Avenue Nine',
     storeName: 'Avenue Nine Woodbridge Center',
     projectType: 'New Store Opening',
@@ -395,7 +395,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 8,
     storeNumber: '6105',
-    bannerCode: 'UP',
+    bannerCode: 'NPT',
     bannerName: 'Northpoint',
     storeName: 'Northpoint Metrotown',
     projectType: 'New Store Opening',
@@ -487,7 +487,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 1,
     storeNumber: '6101',
-    bannerCode: 'UP',
+    bannerCode: 'NPT',
     bannerName: 'Northpoint',
     storeName: 'Northpoint Yorkdale',
     projectType: 'Active Fleet',
@@ -529,7 +529,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 9,
     storeNumber: '6001',
-    bannerCode: 'CR',
+    bannerCode: 'RL',
     bannerName: 'Rosalind',
     storeName: 'Rosalind Garden State Plaza',
     projectType: 'Active Fleet',
@@ -571,7 +571,7 @@ export const mockStores: StoreDeployment[] = [
   {
     storeId: 16,
     storeNumber: '6020',
-    bannerCode: 'M',
+    bannerCode: 'MW',
     bannerName: 'Meadow',
     storeName: 'Meadow Queens Center',
     projectType: 'Minor Refresh',

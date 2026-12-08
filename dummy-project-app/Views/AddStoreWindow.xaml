@@ -62,14 +62,14 @@
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Brand Banner *" FontSize="11.5" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,4"/>
                                 <ComboBox x:Name="BannerCombo" SelectedIndex="0">
-                                    <ComboBoxItem Content="Rosalind (CR)" Tag="CR"/>
-                                    <ComboBoxItem Content="Northpoint (UP)" Tag="UP"/>
-                                    <ComboBoxItem Content="Indigo Grove (BN)" Tag="BN"/>
-                                    <ComboBoxItem Content="Maven & Vale (SS)" Tag="SS"/>
-                                    <ComboBoxItem Content="Sirens (SRN)" Tag="SRN"/>
-                                    <ComboBoxItem Content="Avenue Nine (R21)" Tag="R21"/>
-                                    <ComboBoxItem Content="Meadow (M)" Tag="M"/>
-                                    <ComboBoxItem Content="Kickgrind (W49)" Tag="W49"/>
+                                    <ComboBoxItem Content="Rosalind (RL)" Tag="RL"/>
+                                    <ComboBoxItem Content="Northpoint (NPT)" Tag="NPT"/>
+                                    <ComboBoxItem Content="Indigo Grove (IG)" Tag="IG"/>
+                                    <ComboBoxItem Content="Maven & Vale (MV)" Tag="MV"/>
+                                    <ComboBoxItem Content="Coral Street (CST)" Tag="CST"/>
+                                    <ComboBoxItem Content="Avenue Nine (AN)" Tag="AN"/>
+                                    <ComboBoxItem Content="Meadow (MW)" Tag="MW"/>
+                                    <ComboBoxItem Content="Kickgrind (KG)" Tag="KG"/>
                                 </ComboBox>
                             </StackPanel>
 

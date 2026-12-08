@@ -8,7 +8,7 @@ Automated data pipeline utility designed to ingest official SiteLine store roste
 
 This importer adheres to SiteLine's official ERP store numbering architecture:
 - **US Located Stores (Rosalind, Avenue Nine, Meadow):** All store numbers in the **`6000s`** series (`6001`, `6002`, `6010`, `6025`, etc.).
-- **Canadian Stores (Northpoint, Indigo Grove, Maven & Vale, Le Château, etc.):** 4-digit codes starting with **`6`** (`6101`, `6142`, `6302`, `6405`, etc.).
+- **Canadian Stores (Northpoint, Indigo Grove, Maven & Vale, Hollis Lane, etc.):** 4-digit codes starting with **`6`** (`6101`, `6142`, `6302`, `6405`, etc.).
 
 ---
 

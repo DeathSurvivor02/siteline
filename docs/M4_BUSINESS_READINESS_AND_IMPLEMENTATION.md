@@ -58,8 +58,8 @@
 ### 1.1 Enterprise Context & Strategic Vision
 
 SiteLine is a leading multi-banner retail fashion conglomerate operating **376 retail stores** across **13 commercial apparel banners** throughout Canada and the United States:
-- **Canadian Operating Fleet (230 Stores across 10 Banners):** Northpoint (UP), Indigo Grove (BN), Sirens (SS), Maven & Vale (LC), Stitches (SRN), Brightknot Canada (F21), Little Thread (UK), Kickgrind (W49), Stone Ridge (STN), and Citywalk (UB).
-- **United States Operating Fleet (146 Stores across 3 Banners):** Rosalind (CR), Avenue Nine (R21), and Meadow (M).
+- **Canadian Operating Fleet (230 Stores across 10 Banners):** Northpoint (NPT), Indigo Grove (IG), Coral Street (MV), Maven & Vale (HL), Basics Co (CST), Brightknot Canada (BK), Little Thread (LT), Kickgrind (KG), Stone Ridge (BSC), and Citywalk (CW).
+- **United States Operating Fleet (146 Stores across 3 Banners):** Rosalind (RL), Avenue Nine (AN), and Meadow (MW).
 
 The organization manages continuous, multi-million-dollar retail capital deployment cycles involving new store grand openings, brand banner conversions, store relocations, down-sizing/right-sizing renovations, and end-of-lease decommissions. Each capital project requires complex synchronization across:
 1. **Low-Voltage Structured Cabling:** Rigid enforcement of Cat6 Plenum (CMP) cabling specifications, 24- to 48-drop termination schedules to open MDF racks, and 100% verification via Fluke DSX CableAnalyzer certification.
@@ -720,7 +720,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │  • Secondary Telecom: AT&T Enterprise 5G │  • Secondary Telecom: Verizon Wireless 5G   │
 │ ─────────────────────────────────────────┼──────────────────────────────────────────── │
 │  5. SQUARE ONE SHOPPING (Store #1005)    │  6. RUE SAINTE-CATHERINE (Store #1006)      │
-│  • Brand: Kickgrind Flagship               │  • Brand: Sirens Flagship                   │
+│  • Brand: Kickgrind Flagship               │  • Brand: Coral Street Flagship                   │
 │  • Territory: Mississauga / GTA (CA East)│  • Territory: Montreal (Quebec / East)      │
 │  • Landlord: Oxford Properties ($10M COI)│  • Landlord: Streetfront Urban Heritage     │
 │  • Physical: Dual Power Pole Cash Wrap   │  • Physical: Historic Masonry / Core Drill  │
@@ -736,7 +736,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │  • Secondary Telecom: Rogers 5G Wireless │  • Secondary Telecom: Rogers 5G Wireless    │
 │ ─────────────────────────────────────────┼──────────────────────────────────────────── │
 │  9. HALIFAX SHOPPING CENTRE (Store #1009)│ 10. CF CHINOOK CENTRE (Store #1010)         │
-│  • Brand: Stitches Regional Superstore   │  • Brand: Little Thread Flagship               │
+│  • Brand: Basics Co Regional Superstore   │  • Brand: Little Thread Flagship               │
 │  • Territory: Nova Scotia (Atlantic East)│  • Territory: Calgary / Alberta (CA West)   │
 │  • Landlord: Cushman & Wakefield ($5M)   │  • Landlord: Cadillac Fairview ($10M COI)   │
 │  • Physical: Concourse Low-Voltage Riser │  • Physical: Acoustic Tile / Cash Wrap Drop │

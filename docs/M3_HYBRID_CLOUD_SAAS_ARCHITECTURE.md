@@ -200,8 +200,8 @@ Neon’s storage engine enables instant, copy-on-write branching without duplica
 ### 1.3 Multi-Tenant Tenant Isolation Model
 
 SiteLine operates a federated corporate structure consisting of 13 commercial apparel banners, grouped across two sovereign corporate operating subsidiaries:
-1. **SiteLine Canada (Retail Banner Portfolio):** Northpoint (UP), Indigo Grove (BN), Maven & Vale (SS), Stitches (STN), Kickgrind (W49), Sirens (SRN), Little Thread (UK), Brightknot Canada (F21), Citywalk (UB).
-2. **SiteLine USA (Retail Banner Portfolio):** Rosalind (CR), Avenue Nine (R21), Meadow (M).
+1. **SiteLine Canada (Retail Banner Portfolio):** Northpoint (NPT), Indigo Grove (IG), Maven & Vale (MV), Basics Co (BSC), Kickgrind (KG), Coral Street (CST), Little Thread (LT), Brightknot Canada (BK), Citywalk (CW).
+2. **SiteLine USA (Retail Banner Portfolio):** Rosalind (RL), Avenue Nine (AN), Meadow (MW).
 
 #### Isolation Architecture Analysis: RLS vs. Schema Isolation vs. Database-per-Tenant
 
@@ -720,8 +720,8 @@ The executive portal delivers instantaneous visibility across all 376 retail sto
 
 #### 2. Brand-by-Brand Progress Breakdown
 Executive visibility segmented across all 13 apparel banners:
-- Rosalind (CR) & Avenue Nine (R21) US Fleet Re-Platforming.
-- Northpoint (UP) & Indigo Grove (BN) Canadian Flagship Transformations.
+- Rosalind (RL) & Avenue Nine (AN) US Fleet Re-Platforming.
+- Northpoint (NPT) & Indigo Grove (IG) Canadian Flagship Transformations.
 - Comparative progress bars tracking stage completion: `Survey -> Construction -> Low-Voltage -> TTU -> Merchandising -> Grand Open`.
 
 #### 3. Schedule Variance & NRF 4-5-4 Fiscal Critical Path
@@ -1152,7 +1152,7 @@ Exchanges an Entra ID OIDC Authorization Code and PKCE code verifier for an ente
 - **Response `401 Unauthorized` (RFC 7807):**
   ```json
   {
-    "type": "https://api.siteline.com/errors/invalid-grant",
+    "type": "https://api.siteline.example/errors/invalid-grant",
     "title": "Invalid Authorization Grant",
     "status": 401,
     "detail": "The provided authorization code is expired or invalid.",
@@ -1181,7 +1181,7 @@ Retrieves a paginated, filterable collection of store deployments with cursor pa
       {
         "store_id": 6105,
         "store_number": "6105",
-        "banner_code": "CR",
+        "banner_code": "RL",
         "banner_name": "Rosalind",
         "store_name": "Metrotown Metropolis",
         "project_type": "New Store Opening",
@@ -1429,7 +1429,7 @@ Pushes a batch of offline client mutations from the desktop application outbox.
   Returned when vector clocks are causally concurrent within the 300s window without an applicable domain authority rule, or when a retry occurs on an already applied mutation:
   ```json
   {
-    "type": "https://api.siteline.com/errors/conflict-sub-threshold-concurrent",
+    "type": "https://api.siteline.example/errors/conflict-sub-threshold-concurrent",
     "title": "Sub-Threshold Concurrent Mutation Conflict",
     "status": 409,
     "detail": "Concurrent edit within 300s window without domain priority rule; canonical cloud state preserved and delta logged for operator review.",
@@ -1454,7 +1454,7 @@ Pushes a batch of offline client mutations from the desktop application outbox.
   Returned when authoritative cloud rules (Rules 1–4) supersede the client mutation:
   ```json
   {
-    "type": "https://api.siteline.com/errors/domain-rule-rejected",
+    "type": "https://api.siteline.example/errors/domain-rule-rejected",
     "title": "Domain Priority Rejection",
     "status": 422,
     "detail": "Carrier Authority Rule 1: Cloud carrier FOC status supersedes offline technician draft.",
