@@ -8,20 +8,20 @@
 -- 1. Banners (Canadian Portfolio + Major US Chains: Rosalind, Avenue Nine, Meadow)
 -- ----------------------------------------------------------------------------
 INSERT INTO banners (banner_code, banner_name, brand_tier, target_demographic) VALUES
-('UP',  'Northpoint',    'Fast Fashion',        'Teens & Young Adults (Ages 16-24)'),
-('BN',  'Indigo Grove',       'Denim & Casual',      'Universal Youth & Casual Denim (Ages 14-30)'),
-('SS',  'Maven & Vale',      'Contemporary Women',  'Modern Working Women (Ages 25-50)'),
-('LC',  'Le Château',      'Contemporary Women',  'Elevated Occasionwear & Contemporary Dresses'),
-('SRN', 'Sirens',          'Fast Fashion',        'Trend-Focused Young Women (Ages 16-28)'),
-('F21', 'Brightknot',      'Fast Fashion',        'Global Fast Fashion & Everyday Style'),
-('UK',  'Little Thread',      'Youth',               'Children & Pre-Teens (Ages 4-16)'),
-('W49', 'Kickgrind',         'Action Sports',       'Skateboarders & Streetwear Enthusiasts'),
-('STN', 'Stitches',        'Value Apparel',       'Budget-Friendly Youth Essentials'),
-('UB',  'Citywalk',  'Fast Fashion',        'Affordable Urban Street Trends'),
+('NPT',  'Northpoint',    'Fast Fashion',        'Teens & Young Adults (Ages 16-24)'),
+('IG',  'Indigo Grove',       'Denim & Casual',      'Universal Youth & Casual Denim (Ages 14-30)'),
+('MV',  'Maven & Vale',      'Contemporary Women',  'Modern Working Women (Ages 25-50)'),
+('HL',  'Hollis Lane',      'Contemporary Women',  'Elevated Occasionwear & Contemporary Dresses'),
+('CST', 'Coral Street',          'Fast Fashion',        'Trend-Focused Young Women (Ages 16-28)'),
+('BK', 'Brightknot',      'Fast Fashion',        'Global Fast Fashion & Everyday Style'),
+('LT',  'Little Thread',      'Youth',               'Children & Pre-Teens (Ages 4-16)'),
+('KG', 'Kickgrind',         'Action Sports',       'Skateboarders & Streetwear Enthusiasts'),
+('BSC', 'Basics Co',        'Value Apparel',       'Budget-Friendly Youth Essentials'),
+('CW',  'Citywalk',  'Fast Fashion',        'Affordable Urban Street Trends'),
 -- Major US Operating Banners:
-('CR',  'Rosalind', 'Junior Fashion',      'Young Trend-Forward Women (Ages 15-28)'),
-('R21', 'Avenue Nine',           'Fast Fashion',        'Teens & Young Adults Graphic Apparel & Denim (Ages 14-25)'),
-('M',   'Meadow',          'Value Apparel',       'Contemporary Value Womenswear & Everyday Essentials (Ages 18-40)')
+('RL',  'Rosalind', 'Junior Fashion',      'Young Trend-Forward Women (Ages 15-28)'),
+('AN', 'Avenue Nine',           'Fast Fashion',        'Teens & Young Adults Graphic Apparel & Denim (Ages 14-25)'),
+('MW',   'Meadow',          'Value Apparel',       'Contemporary Value Womenswear & Everyday Essentials (Ages 18-40)')
 ON CONFLICT (banner_code) DO UPDATE SET 
     banner_name = EXCLUDED.banner_name,
     brand_tier = EXCLUDED.brand_tier,
@@ -177,28 +177,28 @@ INSERT INTO stores (store_number, banner_id, district_id, mall_id, store_name, p
 ('6101', 1, 1, 1, 'Northpoint Yorkdale',        'Active Fleet',        'Grand Open',            'On Track', 'Active', '3401 Dufferin St CRU-102', 'Toronto',     'ON', 'M6A 2T9', 'CA', 18500, 15000, '2015-08-15', NULL),
 ('6142', 2, 1, 1, 'Indigo Grove Yorkdale Flagship',   'Major Remodel',       'Low-Voltage & Power Poles','At Risk','Active', '3401 Dufferin St CRU-218B','Toronto',     'ON', 'M6A 2T9', 'CA', 8500,  7200,  '2002-11-20', '2026-11-27'),
 ('6302', 3, 2, 3, 'Maven & Vale Square One',        'Active Fleet',        'Grand Open',            'On Track', 'Active', '100 City Centre Dr #2-104','Mississauga', 'ON', 'L5B 2C9', 'CA', 5200,  4400,  '2010-04-12', NULL),
-('6405', 4, 1, 2, 'Le Château CF Eaton Centre',   'Active Fleet',        'Grand Open',            'On Track', 'Active', '220 Yonge St Unit 140',   'Toronto',     'ON', 'M5B 2H1', 'CA', 7800,  6500,  '2021-09-01', NULL),
+('6405', 4, 1, 2, 'Hollis Lane CF Eaton Centre',   'Active Fleet',        'Grand Open',            'On Track', 'Active', '220 Yonge St Unit 140',   'Toronto',     'ON', 'M5B 2H1', 'CA', 7800,  6500,  '2021-09-01', NULL),
 ('6501', 6, 1, 2, 'Brightknot Eaton Centre',      'Active Fleet',        'Grand Open',            'On Track', 'Active', '220 Yonge St Unit 300',   'Toronto',     'ON', 'M5B 2H1', 'CA', 24000, 20500, '2022-03-15', NULL),
 ('6601', 8, 1, 6, 'Kickgrind Vaughan Mills',        'Active Fleet',        'Grand Open',            'On Track', 'Active', '1 Bass Pro Mills Dr',     'Vaughan',     'ON', 'L4K 5W4', 'CA', 6000,  5000,  '2018-05-10', NULL),
 ('6102', 1, 2, 7, 'Northpoint Heartland Big Box','Active Fleet',        'Grand Open',            'On Track', 'Active', '6045 Mavis Rd Unit 12',   'Mississauga', 'ON', 'L5R 4G6', 'CA', 22000, 19000, '2016-10-01', NULL),
 ('6201', 2, 8, 4, 'Indigo Grove West Edmonton Mall', 'Active Fleet',        'Grand Open',            'On Track', 'Active', '8882 170 St NW #1204',    'Edmonton',    'AB', 'T5T 4J2', 'CA', 9000,  7600,  '2012-07-22', NULL),
-('6701', 5, 3, 1, 'Sirens Scarborough Town Centre','Active Fleet',       'Grand Open',            'On Track', 'Active', '300 Borough Dr CRU-41',   'Scarborough', 'ON', 'M1P 4P5', 'CA', 4800,  4000,  '2014-06-18', NULL),
+('6701', 5, 3, 1, 'Coral Street Scarborough Town Centre','Active Fleet',       'Grand Open',            'On Track', 'Active', '300 Borough Dr CRU-41',   'Scarborough', 'ON', 'M1P 4P5', 'CA', 4800,  4000,  '2014-06-18', NULL),
 ('6801', 7, 1, 1, 'Little Thread Yorkdale',          'Active Fleet',        'Grand Open',            'On Track', 'Active', '3401 Dufferin St CRU-105', 'Toronto',     'ON', 'M6A 2T9', 'CA', 6500,  5500,  '2019-11-05', NULL),
 ('6105', 1, 10,5, 'Northpoint Metrotown',       'New Store Opening',   'Site Survey',           'On Track', 'Active', '4700 Kingsway Unit M12',  'Burnaby',     'BC', 'V5H 4M5', 'CA', 19500, 16500, '2026-12-15', '2026-12-15'),
 
 -- US Stores (Strictly 6000s Series):
--- Rosalind (CR):
+-- Rosalind (RL):
 ('6001', 11, 12, 8, 'Rosalind Garden State Plaza', 'Active Fleet', 'Grand Open',          'On Track', 'Active', 'One Garden State Plaza Spc 2104','Paramus','NJ','07652','US', 7500, 6200, '2020-03-01', NULL),
 ('6002', 11, 12, 9, 'Rosalind Roosevelt Field',    'Active Fleet', 'Grand Open',          'On Track', 'Active', '630 Old Country Rd Spc 1140',   'Garden City','NY','11530','US', 8200, 6900, '2021-08-14', NULL),
 ('6003', 11, 13, 10,'Rosalind King of Prussia',    'Active Fleet', 'Grand Open',          'On Track', 'Active', '160 N Gulph Rd Spc 2410',       'King of Prussia','PA','19406','US', 9100, 7800, '2019-10-22', NULL),
 ('6004', 11, 15, 12,'Rosalind Sawgrass Mills',     'Major Remodel','Low-Voltage & Power Poles','At Risk','Active', '12801 W Sunrise Blvd Spc 408', 'Sunrise', 'FL', '33323', 'US', 8800, 7400, '2018-04-19', '2026-11-30'),
 
--- Avenue Nine (R21):
+-- Avenue Nine (AN):
 ('6010', 12, 16, 13,'Avenue Nine Galleria Houston',            'Active Fleet', 'Grand Open',          'On Track', 'Active', '5085 Westheimer Rd Spc 3600',  'Houston',  'TX', '77056', 'US', 7200, 6000, '2024-09-10', NULL),
 ('6011', 12, 14, 11,'Avenue Nine Woodfield Mall',              'Active Fleet', 'Grand Open',          'On Track', 'Active', '5 Woodfield Mall Spc H102',     'Schaumburg','IL', '60173', 'US', 7600, 6400, '2024-10-01', NULL),
 ('6012', 12, 12, 15,'Avenue Nine Woodbridge Center',           'New Store Opening','IT Staging & Telecom','On Track','Active','250 Woodbridge Ctr Spc 120',   'Woodbridge','NJ','07095', 'US', 6800, 5600, '2026-11-15', '2026-11-15'),
 
--- Meadow (M):
+-- Meadow (MW):
 ('6020', 13, 12, 14,'Meadow Queens Center',              'Active Fleet', 'Grand Open',          'On Track', 'Active', '90-15 Queens Blvd Spc 115',     'Elmhurst',  'NY', '11373', 'US', 6500, 5400, '2017-06-05', NULL),
 ('6021', 13, 12, 15,'Meadow Woodbridge Center',           'Active Fleet', 'Grand Open',          'On Track', 'Active', '250 Woodbridge Ctr Spc 240',   'Woodbridge','NJ','07095', 'US', 6200, 5100, '2016-11-18', NULL)
 ON CONFLICT (store_number) DO UPDATE SET 
@@ -313,80 +313,80 @@ SELECT
     41,
     -- Target & Prior Year
     CASE 
-        WHEN b.banner_code = 'UP'  THEN 145000.00
-        WHEN b.banner_code = 'BN'  THEN 82000.00
-        WHEN b.banner_code = 'SS'  THEN 64000.00
-        WHEN b.banner_code = 'LC'  THEN 75000.00
-        WHEN b.banner_code = 'F21' THEN 180000.00
-        WHEN b.banner_code = 'CR'  THEN 95000.00
-        WHEN b.banner_code = 'R21' THEN 88000.00
-        WHEN b.banner_code = 'M'   THEN 58000.00
+        WHEN b.banner_code = 'NPT'  THEN 145000.00
+        WHEN b.banner_code = 'IG'  THEN 82000.00
+        WHEN b.banner_code = 'MV'  THEN 64000.00
+        WHEN b.banner_code = 'HL'  THEN 75000.00
+        WHEN b.banner_code = 'BK' THEN 180000.00
+        WHEN b.banner_code = 'RL'  THEN 95000.00
+        WHEN b.banner_code = 'AN' THEN 88000.00
+        WHEN b.banner_code = 'MW'   THEN 58000.00
         ELSE 45000.00
     END,
     CASE 
-        WHEN b.banner_code = 'UP'  THEN 138000.00
-        WHEN b.banner_code = 'BN'  THEN 79000.00
-        WHEN b.banner_code = 'SS'  THEN 61000.00
-        WHEN b.banner_code = 'LC'  THEN 72000.00
-        WHEN b.banner_code = 'F21' THEN 172000.00
-        WHEN b.banner_code = 'CR'  THEN 91000.00
-        WHEN b.banner_code = 'R21' THEN 84000.00
-        WHEN b.banner_code = 'M'   THEN 55000.00
+        WHEN b.banner_code = 'NPT'  THEN 138000.00
+        WHEN b.banner_code = 'IG'  THEN 79000.00
+        WHEN b.banner_code = 'MV'  THEN 61000.00
+        WHEN b.banner_code = 'HL'  THEN 72000.00
+        WHEN b.banner_code = 'BK' THEN 172000.00
+        WHEN b.banner_code = 'RL'  THEN 91000.00
+        WHEN b.banner_code = 'AN' THEN 84000.00
+        WHEN b.banner_code = 'MW'   THEN 55000.00
         ELSE 43000.00
     END,
     -- Gross Sales
     CASE 
-        WHEN b.banner_code = 'UP'  THEN 154000.00
-        WHEN b.banner_code = 'BN'  THEN 86500.00
-        WHEN b.banner_code = 'SS'  THEN 63200.00
-        WHEN b.banner_code = 'LC'  THEN 78900.00
-        WHEN b.banner_code = 'F21' THEN 192000.00
-        WHEN b.banner_code = 'CR'  THEN 102000.00
-        WHEN b.banner_code = 'R21' THEN 92500.00
-        WHEN b.banner_code = 'M'   THEN 60800.00
+        WHEN b.banner_code = 'NPT'  THEN 154000.00
+        WHEN b.banner_code = 'IG'  THEN 86500.00
+        WHEN b.banner_code = 'MV'  THEN 63200.00
+        WHEN b.banner_code = 'HL'  THEN 78900.00
+        WHEN b.banner_code = 'BK' THEN 192000.00
+        WHEN b.banner_code = 'RL'  THEN 102000.00
+        WHEN b.banner_code = 'AN' THEN 92500.00
+        WHEN b.banner_code = 'MW'   THEN 60800.00
         ELSE 48000.00
     END,
     -- Refunds
     CASE 
-        WHEN b.banner_code = 'UP'  THEN 5000.00
-        WHEN b.banner_code = 'BN'  THEN 2500.00
-        WHEN b.banner_code = 'SS'  THEN 2200.00
-        WHEN b.banner_code = 'LC'  THEN 3100.00
-        WHEN b.banner_code = 'F21' THEN 7000.00
-        WHEN b.banner_code = 'CR'  THEN 3500.00
-        WHEN b.banner_code = 'R21' THEN 3000.00
-        WHEN b.banner_code = 'M'   THEN 1800.00
+        WHEN b.banner_code = 'NPT'  THEN 5000.00
+        WHEN b.banner_code = 'IG'  THEN 2500.00
+        WHEN b.banner_code = 'MV'  THEN 2200.00
+        WHEN b.banner_code = 'HL'  THEN 3100.00
+        WHEN b.banner_code = 'BK' THEN 7000.00
+        WHEN b.banner_code = 'RL'  THEN 3500.00
+        WHEN b.banner_code = 'AN' THEN 3000.00
+        WHEN b.banner_code = 'MW'   THEN 1800.00
         ELSE 1500.00
     END,
     -- Net Sales
     CASE 
-        WHEN b.banner_code = 'UP'  THEN 149000.00
-        WHEN b.banner_code = 'BN'  THEN 84000.00
-        WHEN b.banner_code = 'SS'  THEN 61000.00
-        WHEN b.banner_code = 'LC'  THEN 75800.00
-        WHEN b.banner_code = 'F21' THEN 185000.00
-        WHEN b.banner_code = 'CR'  THEN 98500.00
-        WHEN b.banner_code = 'R21' THEN 89500.00
-        WHEN b.banner_code = 'M'   THEN 59000.00
+        WHEN b.banner_code = 'NPT'  THEN 149000.00
+        WHEN b.banner_code = 'IG'  THEN 84000.00
+        WHEN b.banner_code = 'MV'  THEN 61000.00
+        WHEN b.banner_code = 'HL'  THEN 75800.00
+        WHEN b.banner_code = 'BK' THEN 185000.00
+        WHEN b.banner_code = 'RL'  THEN 98500.00
+        WHEN b.banner_code = 'AN' THEN 89500.00
+        WHEN b.banner_code = 'MW'   THEN 59000.00
         ELSE 46500.00
     END,
     -- COGS (approx 40% of net sales)
     CASE 
-        WHEN b.banner_code = 'UP'  THEN 59600.00
-        WHEN b.banner_code = 'BN'  THEN 33600.00
-        WHEN b.banner_code = 'SS'  THEN 24400.00
-        WHEN b.banner_code = 'LC'  THEN 28800.00
-        WHEN b.banner_code = 'F21' THEN 74000.00
-        WHEN b.banner_code = 'CR'  THEN 39400.00
-        WHEN b.banner_code = 'R21' THEN 35800.00
-        WHEN b.banner_code = 'M'   THEN 23600.00
+        WHEN b.banner_code = 'NPT'  THEN 59600.00
+        WHEN b.banner_code = 'IG'  THEN 33600.00
+        WHEN b.banner_code = 'MV'  THEN 24400.00
+        WHEN b.banner_code = 'HL'  THEN 28800.00
+        WHEN b.banner_code = 'BK' THEN 74000.00
+        WHEN b.banner_code = 'RL'  THEN 39400.00
+        WHEN b.banner_code = 'AN' THEN 35800.00
+        WHEN b.banner_code = 'MW'   THEN 23600.00
         ELSE 18600.00
     END,
     -- Traffic, Transactions, Units
     12400, 2150, 5600,
     17.34, 69.30, 2.60, 26.61, 9.93,
     -- Budget Var & YoY Growth
-    ROUND((((CASE WHEN b.banner_code='UP' THEN 149000 WHEN b.banner_code='CR' THEN 98500 WHEN b.banner_code='R21' THEN 89500 ELSE 84000 END) - (CASE WHEN b.banner_code='UP' THEN 145000 WHEN b.banner_code='CR' THEN 95000 WHEN b.banner_code='R21' THEN 88000 ELSE 82000 END)) / (CASE WHEN b.banner_code='UP' THEN 145000.0 WHEN b.banner_code='CR' THEN 95000.0 WHEN b.banner_code='R21' THEN 88000.0 ELSE 82000.0 END)) * 100, 2),
+    ROUND((((CASE WHEN b.banner_code='NPT' THEN 149000 WHEN b.banner_code='RL' THEN 98500 WHEN b.banner_code='AN' THEN 89500 ELSE 84000 END) - (CASE WHEN b.banner_code='NPT' THEN 145000 WHEN b.banner_code='RL' THEN 95000 WHEN b.banner_code='AN' THEN 88000 ELSE 82000 END)) / (CASE WHEN b.banner_code='NPT' THEN 145000.0 WHEN b.banner_code='RL' THEN 95000.0 WHEN b.banner_code='AN' THEN 88000.0 ELSE 82000.0 END)) * 100, 2),
     4.50,
     TRUE
 FROM stores s

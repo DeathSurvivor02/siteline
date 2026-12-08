@@ -1,6 +1,6 @@
 export type CountryCode = 'CA' | 'US';
 
-export type BrandCode = 'UP' | 'BN' | 'SS' | 'LC' | 'SRN' | 'F21' | 'UK' | 'W49' | 'STN' | 'UB' | 'CR' | 'R21' | 'M';
+export type BrandCode = 'NPT' | 'IG' | 'MV' | 'HL' | 'CST' | 'BK' | 'LT' | 'KG' | 'BSC' | 'CW' | 'RL' | 'AN' | 'MW';
 
 export type ProjectType = 
   | 'Active Fleet'

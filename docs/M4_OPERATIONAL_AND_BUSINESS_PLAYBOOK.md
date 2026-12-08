@@ -68,7 +68,7 @@
 SiteLine is one of North America's premier privately held retail fashion conglomerates, operating **376 brick-and-mortar retail stores across 13 commercial banners** throughout Canada and the United States. Its brand portfolio encompasses large-format family apparel flagships, youth streetwear, mall-based denim specialty shops, contemporary women's fashion, and value-tier retail chains:
 
 - **Tier 1 Flagship & High-Volume Banners (158 Stores):** Northpoint (78 stores, 12,000–25,000 sq ft), Indigo Grove (55 stores, 4,500–7,000 sq ft), Kickgrind (25 stores, 3,500–5,500 sq ft).
-- **Tier 2 Specialty Banners (112 Stores):** Maven & Vale (42 stores), Sirens (38 stores), Le Château (12 stores), Brightknot (8 stores), Little Thread (8 stores), Stitches / Citywalk / Other (4 stores).
+- **Tier 2 Specialty Banners (112 Stores):** Maven & Vale (42 stores), Coral Street (38 stores), Hollis Lane (12 stores), Brightknot (8 stores), Little Thread (8 stores), Basics Co / Citywalk / Other (4 stores).
 - **Tier 3 Value & US Fleet Chains (106 Stores):** Rosalind (52 stores), Avenue Nine (44 stores), Meadow (10 stores).
 
 Physical retail locations are situated within Tier-1 regional shopping centers, enclosed super-regional malls, open-air power centers, and commercial urban streetfront properties. The properties are governed by North America’s largest institutional real estate investment trusts (REITs) and asset management corporations, including **Cadillac Fairview Corporation, Oxford Properties Group, Ivanhoé Cambridge, RioCan REIT, Brookfield Properties, and Simon Property Group**.
@@ -925,7 +925,7 @@ Contractor standby billing is strictly controlled to eliminate unbudgeted operat
    - *Client / GC Fault (Standby APPROVED - Charged to GC Draw):* GC locks store premises; no power in electrical subpanel; ceiling framing incomplete.
    - *Landlord Fault (Standby APPROVED - Tenant Delay Claim Filed):* Mall telco room locked with security unavailable; dock master refuses scheduled freight elevator access.
 3. **The 15-Minute Rule & Evidence Protocol:**
-   - Tech must notify SiteLine Operations via telephone hotline (`1-800-555-siteline`) and upload a GPS-tagged, time-stamped photo of the physical obstruction within **15 minutes** of scheduled arrival.
+   - Tech must notify SiteLine Operations via telephone hotline (`1-800-555-SITE`) and upload a GPS-tagged, time-stamped photo of the physical obstruction within **15 minutes** of scheduled arrival.
    - **Forfeiture Clause:** Failure to notify within 15 minutes completely invalidates all standby claims. Standby billing will not be backdated.
 4. **Mandatory 2-Hour Standby Cap & Abort Order:**
    - Standby billing is strictly capped at a maximum of **two (2.0) billable hours** ($300 to $700 max).
@@ -1039,7 +1039,7 @@ SiteLine evaluates vendor performance quarterly across five objective, data-driv
 | Dimension         | Metric Name                  | Target SLA | Weight | Mathematical Measurement Formula              |
 +-------------------+------------------------------+------------+--------+-----------------------------------------------+
 | D1: Punctuality   | On-Time Arrival Rate (P)     | >= 98.0%   | 20%    | P = (On-Time Dispatches / Total Dispatches)*100|
-| D2: Adherence     | Milestone Schedule Rate (M)  | >= 95.0%   | 25%    | M = (On-Time Milestones / Total Milestones)*100|
+| D2: Adherence     | Milestone Schedule Rate (MW)  | >= 95.0%   | 25%    | M = (On-Time Milestones / Total Milestones)*100|
 | D3: Quality & FTR | First-Time-Right Rate (FTR)  | >= 97.0%   | 25%    | FTR = (1 - (Rework Orders / Total Orders))*100|
 | D4: Mall Safety   | Landlord & Safety Score (S)  | 100.0%     | 15%    | S = 100 - SUM(Fines*20 + Violations*25)       |
 | D5: Billing Acc.  | First-Pass Invoice Rate (B)  | >= 98.0%   | 15%    | B = (Correct Invoices / Total Invoices)*100   |
@@ -1476,22 +1476,22 @@ SiteLine's store network consists of **376 retail stores across 13 commercial ap
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
 | Tier   | Banner Names        | Store Count| Typical SqFt| Register Density| Power Pole Needs  | Operational Footprint|
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
-| T1     | Northpoint (UP)   | 78         | 12,000–25k  | 4–8 Registers | 3–4 Wiremold Poles| Large-format flagship|
-|        | Indigo Grove (BN)      | 55         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | Mall-based youth denim|
-|        | Kickgrind (W49)       | 25         | 3,500–5,500 | 2–3 Registers | 2 Wiremold Poles  | Action sports & skate|
+| T1     | Northpoint (NPT)   | 78         | 12,000–25k  | 4–8 Registers | 3–4 Wiremold Poles| Large-format flagship|
+|        | Indigo Grove (IG)      | 55         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | Mall-based youth denim|
+|        | Kickgrind (KG)       | 25         | 3,500–5,500 | 2–3 Registers | 2 Wiremold Poles  | Action sports & skate|
 |        | *Subtotal Tier 1*   | **158**    | *High Vol.* | *High Drop Ct*| *High Complexity* | *Canada Nationwide*  |
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
-| T2     | Maven & Vale (SS)     | 42         | 3,000–5,000 | 2–3 Registers | 2 Wiremold Poles  | Women's contemporary |
-|        | Sirens (SRN)        | 38         | 3,500–6,000 | 2–3 Registers | 2 Wiremold Poles  | Trend-forward fashion|
-|        | Le Château (LC)     | 12         | 4,000–6,500 | 2–3 Registers | 2 Wiremold Poles  | Elevated dresses/wear|
-|        | Brightknot (F21)    | 8          | 10,000–20k  | 4–6 Registers | 3–4 Wiremold Poles| High-profile flagships|
-|        | Little Thread (UK)     | 8          | 3,000–5,000 | 2 Registers   | 1–2 Wiremold Poles| Standalone & combo   |
-|        | Stitches/UB/Other   | 4          | 3,500–5,000 | 2 Registers   | 1–2 Wiremold Poles| Specialty / outlet   |
+| T2     | Maven & Vale (MV)     | 42         | 3,000–5,000 | 2–3 Registers | 2 Wiremold Poles  | Women's contemporary |
+|        | Coral Street (CST)        | 38         | 3,500–6,000 | 2–3 Registers | 2 Wiremold Poles  | Trend-forward fashion|
+|        | Hollis Lane (HL)     | 12         | 4,000–6,500 | 2–3 Registers | 2 Wiremold Poles  | Elevated dresses/wear|
+|        | Brightknot (BK)    | 8          | 10,000–20k  | 4–6 Registers | 3–4 Wiremold Poles| High-profile flagships|
+|        | Little Thread (LT)     | 8          | 3,000–5,000 | 2 Registers   | 1–2 Wiremold Poles| Standalone & combo   |
+|        | Basics Co/UB/Other   | 4          | 3,500–5,000 | 2 Registers   | 1–2 Wiremold Poles| Specialty / outlet   |
 |        | *Subtotal Tier 2*   | **112**    | *Medium*    | *Standard*    | *Moderate Comp.*  | *Canada & Regional*  |
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
 | T3     | Rosalind     | 52         | 5,000–8,000 | 3–5 Registers | 2–3 Wiremold Poles| US Malls / Outlets   |
-|        | Avenue Nine (R21)         | 44         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | US Malls & Strips    |
-|        | Meadow (M)          | 10         | 4,000–6,000 | 2–3 Registers | 2 Wiremold Poles  | US Northeast corridor|
+|        | Avenue Nine (AN)         | 44         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | US Malls & Strips    |
+|        | Meadow (MW)          | 10         | 4,000–6,000 | 2–3 Registers | 2 Wiremold Poles  | US Northeast corridor|
 |        | *Subtotal Tier 3*   | **106**    | *US Fleet*  | *US Telecom*  | *US Compliance*   | *United States Fleet*|
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
 | TOTAL  | 13 APPAREL BANNERS  | **376**    |             |               |                   | NORTH AMERICA        |
@@ -1578,7 +1578,7 @@ Feb - Mar - Apr           May - Jun - Jul           Aug - Sep - Oct             
    - *Success Gates:* 100% automated ingestion of Fluke `.FLW` datasets; zero packet drop during simulated WAN 1 fiber cutover to Cradlepoint cellular; 14 days of error-free operational trading.
 3. **Wave 2: High-Density Regional Core Rollout (NRF Q1 W9 to Q2 W24 / April – June 2026):** **120 Stores** focused on Tier 1 Northpoint and Indigo Grove stores across the Greater Toronto Area, Ontario, and Montreal. Clustered corridor rollouts led by PS1 and PS4. **Mandatory Milestone:** 100% of Wave 2 stores commissioned by **Week 24 (mid-July)**, providing a 3-week buffer before the Back-to-School blackout.
 4. **[FREEZE 1: Back-to-School Freeze (NRF Q3 Weeks 28–31 / August 2026)]:** Soft freeze: Zero store touches or network cutovers in active retail stores. Focus shifts to off-site staging and pre-programming Meraki/Cradlepoint appliances for Wave 3.
-5. **Wave 3: Specialty Banners & US Chains (NRF Q3 Weeks 32–40 / August – October 2026):** **150 Stores** focusing on Tier 2 Specialty (Sirens, Maven & Vale, Le Château) and Tier 3 US Chains (Rosalind, Avenue Nine, Meadow). PS2 (US Northeast) and PS3 (US Midwest/South) mobilize across US mall networks. **Hard Cutoff:** All Wave 3 commissioning must complete on or before **Friday of Week 40 (October 16, 2026)**. Incomplete stores placed on hold until Q1.
+5. **Wave 3: Specialty Banners & US Chains (NRF Q3 Weeks 32–40 / August – October 2026):** **150 Stores** focusing on Tier 2 Specialty (Coral Street, Maven & Vale, Hollis Lane) and Tier 3 US Chains (Rosalind, Avenue Nine, Meadow). PS2 (US Northeast) and PS3 (US Midwest/South) mobilize across US mall networks. **Hard Cutoff:** All Wave 3 commissioning must complete on or before **Friday of Week 40 (October 16, 2026)**. Incomplete stores placed on hold until Q1.
 6. **[FREEZE 2: Q4 Holiday Peak Freeze (NRF Q3 W41 to Q4 W48 / Oct – Dec 2026)]:** Absolute fleetwide moratorium. Zero technician dispatches, zero store visits, zero router configuration pushes. Field Specialists provide on-call tier-3 support for P1 emergency store outages only.
 7. **[FREEZE 3: Boxing Week & Fiscal Year-End Inventory Freeze (NRF Q4 W48–W52 / Dec 2026 – Jan 2027)]:** Year-end close. Peak Canadian clearance trading followed by store physical inventory audits. Zero database schema changes, POS updates, or telecom reconfigurations permitted.
 8. **Wave 4: Secondary Fleet Mop-Up & Decommissions (Following Fiscal Year Q1 W1–W12 / Feb – Apr 2027):** **Remaining 102 Stores** (Secondary tier stores, outlet locations, rural Canadian locations, downsized relocations, and lease decommissions). Outcome: 100% of SiteLine's 376 retail stores fully migrated to the target Hybrid Cloud SaaS Architecture and operational governance standard.

@@ -605,14 +605,14 @@
                             <TextBlock Text="Banner:" FontSize="12" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <ComboBox x:Name="BannerFilterCombo" SelectionChanged="BannerFilterCombo_SelectionChanged" Width="150" MinHeight="32">
                                 <ComboBoxItem Content="All Banners" Tag="ALL" IsSelected="True"/>
-                                <ComboBoxItem Content="Rosalind (CR)" Tag="CR"/>
-                                <ComboBoxItem Content="Northpoint (UP)" Tag="UP"/>
-                                <ComboBoxItem Content="Indigo Grove (BN)" Tag="BN"/>
-                                <ComboBoxItem Content="Maven & Vale (SS)" Tag="SS"/>
-                                <ComboBoxItem Content="Sirens (SRN)" Tag="SRN"/>
-                                <ComboBoxItem Content="Avenue Nine (R21)" Tag="R21"/>
-                                <ComboBoxItem Content="Meadow (M)" Tag="M"/>
-                                <ComboBoxItem Content="Kickgrind (W49)" Tag="W49"/>
+                                <ComboBoxItem Content="Rosalind (RL)" Tag="RL"/>
+                                <ComboBoxItem Content="Northpoint (NPT)" Tag="NPT"/>
+                                <ComboBoxItem Content="Indigo Grove (IG)" Tag="IG"/>
+                                <ComboBoxItem Content="Maven & Vale (MV)" Tag="MV"/>
+                                <ComboBoxItem Content="Coral Street (CST)" Tag="CST"/>
+                                <ComboBoxItem Content="Avenue Nine (AN)" Tag="AN"/>
+                                <ComboBoxItem Content="Meadow (MW)" Tag="MW"/>
+                                <ComboBoxItem Content="Kickgrind (KG)" Tag="KG"/>
                             </ComboBox>
                         </StackPanel>
 

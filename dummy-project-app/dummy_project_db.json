@@ -5413,7 +5413,7 @@
     {
       "StoreId": 901,
       "StoreNumber": "9001",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "King of Prussia Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -5576,7 +5576,7 @@
     {
       "StoreId": 902,
       "StoreNumber": "9002",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "King of Prussia Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -5739,7 +5739,7 @@
     {
       "StoreId": 903,
       "StoreNumber": "9003",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Mall of America Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -5902,7 +5902,7 @@
     {
       "StoreId": 904,
       "StoreNumber": "9004",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Mall of America Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -6065,7 +6065,7 @@
     {
       "StoreId": 905,
       "StoreNumber": "9005",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Mall of America Northpoint (Sandbox)",
       "ProjectType": "Major Remodel",
@@ -6228,7 +6228,7 @@
     {
       "StoreId": 906,
       "StoreNumber": "9006",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Sawgrass Mills Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -6391,7 +6391,7 @@
     {
       "StoreId": 907,
       "StoreNumber": "9007",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Sawgrass Mills Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -6554,7 +6554,7 @@
     {
       "StoreId": 908,
       "StoreNumber": "9008",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Houston Galleria Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -6717,7 +6717,7 @@
     {
       "StoreId": 909,
       "StoreNumber": "9009",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Houston Galleria Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -6880,7 +6880,7 @@
     {
       "StoreId": 910,
       "StoreNumber": "9010",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Woodfield Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -7043,7 +7043,7 @@
     {
       "StoreId": 911,
       "StoreNumber": "9011",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Woodfield Mall Avenue Nine (Sandbox)",
       "ProjectType": "Major Remodel",
@@ -7206,7 +7206,7 @@
     {
       "StoreId": 912,
       "StoreNumber": "9012",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Aventura Mall Meadow (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -7369,7 +7369,7 @@
     {
       "StoreId": 913,
       "StoreNumber": "9013",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Aventura Mall Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -7532,7 +7532,7 @@
     {
       "StoreId": 914,
       "StoreNumber": "9014",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "South Coast Plaza Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -7695,7 +7695,7 @@
     {
       "StoreId": 915,
       "StoreNumber": "9015",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "South Coast Plaza Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -7858,7 +7858,7 @@
     {
       "StoreId": 916,
       "StoreNumber": "9016",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Ontario Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -8021,7 +8021,7 @@
     {
       "StoreId": 917,
       "StoreNumber": "9017",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Ontario Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -8184,7 +8184,7 @@
     {
       "StoreId": 918,
       "StoreNumber": "9018",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Ontario Mills Northpoint (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -8347,7 +8347,7 @@
     {
       "StoreId": 919,
       "StoreNumber": "9019",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Roosevelt Field Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -8510,7 +8510,7 @@
     {
       "StoreId": 920,
       "StoreNumber": "9020",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Roosevelt Field Meadow (Sandbox)",
       "ProjectType": "Major Remodel",
@@ -8673,7 +8673,7 @@
     {
       "StoreId": 921,
       "StoreNumber": "9021",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Destiny USA Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -8836,7 +8836,7 @@
     {
       "StoreId": 922,
       "StoreNumber": "9022",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Destiny USA Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -8999,7 +8999,7 @@
     {
       "StoreId": 923,
       "StoreNumber": "9023",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Grapevine Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -9162,7 +9162,7 @@
     {
       "StoreId": 924,
       "StoreNumber": "9024",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Grapevine Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -9325,7 +9325,7 @@
     {
       "StoreId": 925,
       "StoreNumber": "9025",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Millenia Orlando Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -9488,7 +9488,7 @@
     {
       "StoreId": 926,
       "StoreNumber": "9026",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Millenia Orlando Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -9651,7 +9651,7 @@
     {
       "StoreId": 927,
       "StoreNumber": "9027",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Arundel Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -9814,7 +9814,7 @@
     {
       "StoreId": 928,
       "StoreNumber": "9028",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Arundel Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -9977,7 +9977,7 @@
     {
       "StoreId": 929,
       "StoreNumber": "9029",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Polaris Columbus Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -10140,7 +10140,7 @@
     {
       "StoreId": 930,
       "StoreNumber": "9030",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Polaris Columbus Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -10303,7 +10303,7 @@
     {
       "StoreId": 931,
       "StoreNumber": "9031",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Kenwood Cincinnati Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -10466,7 +10466,7 @@
     {
       "StoreId": 932,
       "StoreNumber": "9032",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Kenwood Cincinnati Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -10629,7 +10629,7 @@
     {
       "StoreId": 933,
       "StoreNumber": "9033",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Great Lakes Crossing Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -10792,7 +10792,7 @@
     {
       "StoreId": 934,
       "StoreNumber": "9034",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Great Lakes Crossing Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -10955,7 +10955,7 @@
     {
       "StoreId": 935,
       "StoreNumber": "9035",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Great Lakes Crossing Northpoint (Sandbox)",
       "ProjectType": "Major Remodel",
@@ -11118,7 +11118,7 @@
     {
       "StoreId": 936,
       "StoreNumber": "9036",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Potomac Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -11281,7 +11281,7 @@
     {
       "StoreId": 937,
       "StoreNumber": "9037",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Potomac Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -11444,7 +11444,7 @@
     {
       "StoreId": 938,
       "StoreNumber": "9038",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Gurnee Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -11607,7 +11607,7 @@
     {
       "StoreId": 939,
       "StoreNumber": "9039",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Gurnee Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -11770,7 +11770,7 @@
     {
       "StoreId": 940,
       "StoreNumber": "9040",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Dolphin Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -11933,7 +11933,7 @@
     {
       "StoreId": 941,
       "StoreNumber": "9041",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Dolphin Mall Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -12096,7 +12096,7 @@
     {
       "StoreId": 942,
       "StoreNumber": "9042",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Concord Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -12259,7 +12259,7 @@
     {
       "StoreId": 943,
       "StoreNumber": "9043",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Concord Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -12422,7 +12422,7 @@
     {
       "StoreId": 944,
       "StoreNumber": "9044",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Opry Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -12585,7 +12585,7 @@
     {
       "StoreId": 945,
       "StoreNumber": "9045",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Opry Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -12748,7 +12748,7 @@
     {
       "StoreId": 946,
       "StoreNumber": "9046",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Castleton Square Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -12911,7 +12911,7 @@
     {
       "StoreId": 947,
       "StoreNumber": "9047",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Castleton Square Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -13074,7 +13074,7 @@
     {
       "StoreId": 948,
       "StoreNumber": "9048",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Cherry Creek Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -13237,7 +13237,7 @@
     {
       "StoreId": 949,
       "StoreNumber": "9049",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Cherry Creek Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -13400,7 +13400,7 @@
     {
       "StoreId": 950,
       "StoreNumber": "9050",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Scottsdale Fashion Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -13563,7 +13563,7 @@
     {
       "StoreId": 951,
       "StoreNumber": "9051",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Scottsdale Fashion Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -13726,7 +13726,7 @@
     {
       "StoreId": 952,
       "StoreNumber": "9052",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Burlington Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -13889,7 +13889,7 @@
     {
       "StoreId": 953,
       "StoreNumber": "9053",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Burlington Mall Meadow (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -14052,7 +14052,7 @@
     {
       "StoreId": 954,
       "StoreNumber": "9054",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Garden State Plaza Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -14215,7 +14215,7 @@
     {
       "StoreId": 955,
       "StoreNumber": "9055",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Garden State Plaza Meadow (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -14378,7 +14378,7 @@
     {
       "StoreId": 956,
       "StoreNumber": "9056",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Lenox Square Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -14541,7 +14541,7 @@
     {
       "StoreId": 957,
       "StoreNumber": "9057",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Lenox Square Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -14704,7 +14704,7 @@
     {
       "StoreId": 958,
       "StoreNumber": "9058",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Mall of Georgia Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -14867,7 +14867,7 @@
     {
       "StoreId": 959,
       "StoreNumber": "9059",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Mall of Georgia Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -15030,7 +15030,7 @@
     {
       "StoreId": 960,
       "StoreNumber": "9060",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Stonebriar Centre Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -15193,7 +15193,7 @@
     {
       "StoreId": 961,
       "StoreNumber": "9061",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Stonebriar Centre Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -15356,7 +15356,7 @@
     {
       "StoreId": 962,
       "StoreNumber": "9062",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Twelve Oaks Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -15519,7 +15519,7 @@
     {
       "StoreId": 963,
       "StoreNumber": "9063",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Twelve Oaks Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -15682,7 +15682,7 @@
     {
       "StoreId": 964,
       "StoreNumber": "9064",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Toronto Eaton Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -15845,7 +15845,7 @@
     {
       "StoreId": 965,
       "StoreNumber": "9065",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Toronto Eaton Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -16008,7 +16008,7 @@
     {
       "StoreId": 966,
       "StoreNumber": "9066",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Yorkdale Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -16172,8 +16172,8 @@
       "StoreId": 967,
       "StoreNumber": "9067",
       "BannerCode": "SF",
-      "BannerName": "Sirens",
-      "StoreName": "Yorkdale Sirens (Sandbox)",
+      "BannerName": "Coral Street",
+      "StoreName": "Yorkdale Coral Street (Sandbox)",
       "ProjectType": "Active Fleet",
       "OperationalStatus": "Grand Open",
       "OverallHealth": "Complete",
@@ -16334,7 +16334,7 @@
     {
       "StoreId": 968,
       "StoreNumber": "9068",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "West Edmonton Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -16497,7 +16497,7 @@
     {
       "StoreId": 969,
       "StoreNumber": "9069",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "West Edmonton Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -16661,8 +16661,8 @@
       "StoreId": 970,
       "StoreNumber": "9070",
       "BannerCode": "SF",
-      "BannerName": "Sirens",
-      "StoreName": "West Edmonton Sirens (Sandbox)",
+      "BannerName": "Coral Street",
+      "StoreName": "West Edmonton Coral Street (Sandbox)",
       "ProjectType": "Active Fleet",
       "OperationalStatus": "Grand Open",
       "OverallHealth": "Complete",
@@ -16823,7 +16823,7 @@
     {
       "StoreId": 971,
       "StoreNumber": "9071",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Metrotown Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -16986,7 +16986,7 @@
     {
       "StoreId": 972,
       "StoreNumber": "9072",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Metrotown Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -17149,7 +17149,7 @@
     {
       "StoreId": 973,
       "StoreNumber": "9073",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Square One Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -17312,7 +17312,7 @@
     {
       "StoreId": 974,
       "StoreNumber": "9074",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Square One Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -17475,7 +17475,7 @@
     {
       "StoreId": 975,
       "StoreNumber": "9075",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Galleria Dallas Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -17638,7 +17638,7 @@
     {
       "StoreId": 976,
       "StoreNumber": "9076",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Barton Creek Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -17801,7 +17801,7 @@
     {
       "StoreId": 977,
       "StoreNumber": "9077",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "La Cantera Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -17964,7 +17964,7 @@
     {
       "StoreId": 978,
       "StoreNumber": "9078",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "North Star Mall Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -18127,7 +18127,7 @@
     {
       "StoreId": 979,
       "StoreNumber": "9079",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Woodlands Mall Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -18290,7 +18290,7 @@
     {
       "StoreId": 980,
       "StoreNumber": "9080",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Memorial City Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -18453,7 +18453,7 @@
     {
       "StoreId": 981,
       "StoreNumber": "9081",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Baybrook Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -18616,7 +18616,7 @@
     {
       "StoreId": 982,
       "StoreNumber": "9082",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Cielo Vista Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -18779,7 +18779,7 @@
     {
       "StoreId": 983,
       "StoreNumber": "9083",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Cielo Vista Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -18942,7 +18942,7 @@
     {
       "StoreId": 984,
       "StoreNumber": "9084",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Town East Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -19105,7 +19105,7 @@
     {
       "StoreId": 985,
       "StoreNumber": "9085",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Brea Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -19268,7 +19268,7 @@
     {
       "StoreId": 986,
       "StoreNumber": "9086",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Brea Mall Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -19431,7 +19431,7 @@
     {
       "StoreId": 987,
       "StoreNumber": "9087",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Glendale Galleria Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -19594,7 +19594,7 @@
     {
       "StoreId": 988,
       "StoreNumber": "9088",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Glendale Galleria Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -19757,7 +19757,7 @@
     {
       "StoreId": 989,
       "StoreNumber": "9089",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Del Amo Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -19920,7 +19920,7 @@
     {
       "StoreId": 990,
       "StoreNumber": "9090",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Del Amo Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -20083,7 +20083,7 @@
     {
       "StoreId": 991,
       "StoreNumber": "9091",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Sunvalley Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -20246,7 +20246,7 @@
     {
       "StoreId": 992,
       "StoreNumber": "9092",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Valley Fair Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -20409,7 +20409,7 @@
     {
       "StoreId": 993,
       "StoreNumber": "9093",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Valley Fair Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -20572,7 +20572,7 @@
     {
       "StoreId": 994,
       "StoreNumber": "9094",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Arden Fair Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -20735,7 +20735,7 @@
     {
       "StoreId": 995,
       "StoreNumber": "9095",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Roseville Galleria Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -20898,7 +20898,7 @@
     {
       "StoreId": 996,
       "StoreNumber": "9096",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Fashion Valley Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -21061,7 +21061,7 @@
     {
       "StoreId": 997,
       "StoreNumber": "9097",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Fashion Valley Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -21224,7 +21224,7 @@
     {
       "StoreId": 998,
       "StoreNumber": "9098",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Tampa Int Plaza Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -21387,7 +21387,7 @@
     {
       "StoreId": 999,
       "StoreNumber": "9099",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Tampa Int Plaza Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -21550,7 +21550,7 @@
     {
       "StoreId": 1000,
       "StoreNumber": "9100",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Florida Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -21713,7 +21713,7 @@
     {
       "StoreId": 1001,
       "StoreNumber": "9101",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Florida Mall Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -21876,7 +21876,7 @@
     {
       "StoreId": 1002,
       "StoreNumber": "9102",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "St Johns Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -22039,7 +22039,7 @@
     {
       "StoreId": 1003,
       "StoreNumber": "9103",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Boca Raton Meadow (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -22202,7 +22202,7 @@
     {
       "StoreId": 1004,
       "StoreNumber": "9104",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Brandon Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -22365,7 +22365,7 @@
     {
       "StoreId": 1005,
       "StoreNumber": "9105",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Crossgates Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -22528,7 +22528,7 @@
     {
       "StoreId": 1006,
       "StoreNumber": "9106",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Crossgates Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -22691,7 +22691,7 @@
     {
       "StoreId": 1007,
       "StoreNumber": "9107",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Walden Galleria Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -22854,7 +22854,7 @@
     {
       "StoreId": 1008,
       "StoreNumber": "9108",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Walden Galleria Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -23017,7 +23017,7 @@
     {
       "StoreId": 1009,
       "StoreNumber": "9109",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Palisades Center Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -23180,7 +23180,7 @@
     {
       "StoreId": 1010,
       "StoreNumber": "9110",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Palisades Center Meadow (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -23343,7 +23343,7 @@
     {
       "StoreId": 1011,
       "StoreNumber": "9111",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Queens Center Meadow (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -23506,7 +23506,7 @@
     {
       "StoreId": 1012,
       "StoreNumber": "9112",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Kings Plaza Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -23669,7 +23669,7 @@
     {
       "StoreId": 1013,
       "StoreNumber": "9113",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Jersey Gardens Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -23832,7 +23832,7 @@
     {
       "StoreId": 1014,
       "StoreNumber": "9114",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Jersey Gardens Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -23995,7 +23995,7 @@
     {
       "StoreId": 1015,
       "StoreNumber": "9115",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Jersey Gardens Meadow (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -24158,7 +24158,7 @@
     {
       "StoreId": 1016,
       "StoreNumber": "9116",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Willowbrook NJ Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -24321,7 +24321,7 @@
     {
       "StoreId": 1017,
       "StoreNumber": "9117",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Cherry Hill Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -24484,7 +24484,7 @@
     {
       "StoreId": 1018,
       "StoreNumber": "9118",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Cherry Hill Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -24647,7 +24647,7 @@
     {
       "StoreId": 1019,
       "StoreNumber": "9119",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Philadelphia Mills Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -24810,7 +24810,7 @@
     {
       "StoreId": 1020,
       "StoreNumber": "9120",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Philadelphia Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -24973,7 +24973,7 @@
     {
       "StoreId": 1021,
       "StoreNumber": "9121",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Ross Park Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -25136,7 +25136,7 @@
     {
       "StoreId": 1022,
       "StoreNumber": "9122",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Park City Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -25299,7 +25299,7 @@
     {
       "StoreId": 1023,
       "StoreNumber": "9123",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Easton Town Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -25462,7 +25462,7 @@
     {
       "StoreId": 1024,
       "StoreNumber": "9124",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "SouthPark OH Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -25625,7 +25625,7 @@
     {
       "StoreId": 1025,
       "StoreNumber": "9125",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Dayton Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -25788,7 +25788,7 @@
     {
       "StoreId": 1026,
       "StoreNumber": "9126",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Oakbrook Center Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -25951,7 +25951,7 @@
     {
       "StoreId": 1027,
       "StoreNumber": "9127",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Orland Square Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -26114,7 +26114,7 @@
     {
       "StoreId": 1028,
       "StoreNumber": "9128",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Orland Square Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -26277,7 +26277,7 @@
     {
       "StoreId": 1029,
       "StoreNumber": "9129",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Fox Valley Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -26440,7 +26440,7 @@
     {
       "StoreId": 1030,
       "StoreNumber": "9130",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "SouthPark Rosalind (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -26603,7 +26603,7 @@
     {
       "StoreId": 1031,
       "StoreNumber": "9131",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Crabtree Valley Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -26766,7 +26766,7 @@
     {
       "StoreId": 1032,
       "StoreNumber": "9132",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Crabtree Valley Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -26929,7 +26929,7 @@
     {
       "StoreId": 1033,
       "StoreNumber": "9133",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Hanes Mall Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -27092,7 +27092,7 @@
     {
       "StoreId": 1034,
       "StoreNumber": "9134",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Perimeter Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -27255,7 +27255,7 @@
     {
       "StoreId": 1035,
       "StoreNumber": "9135",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Perimeter Mall Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -27418,7 +27418,7 @@
     {
       "StoreId": 1036,
       "StoreNumber": "9136",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Cumberland Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -27581,7 +27581,7 @@
     {
       "StoreId": 1037,
       "StoreNumber": "9137",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Town Center Cobb Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -27744,7 +27744,7 @@
     {
       "StoreId": 1038,
       "StoreNumber": "9138",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Tysons Corner Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -27907,7 +27907,7 @@
     {
       "StoreId": 1039,
       "StoreNumber": "9139",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Fair Oaks Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -28070,7 +28070,7 @@
     {
       "StoreId": 1040,
       "StoreNumber": "9140",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Lynnhaven Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -28233,7 +28233,7 @@
     {
       "StoreId": 1041,
       "StoreNumber": "9141",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Colorado Mills Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -28396,7 +28396,7 @@
     {
       "StoreId": 1042,
       "StoreNumber": "9142",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Colorado Mills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -28559,7 +28559,7 @@
     {
       "StoreId": 1043,
       "StoreNumber": "9143",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Park Meadows Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -28722,7 +28722,7 @@
     {
       "StoreId": 1044,
       "StoreNumber": "9144",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Chandler Fashion Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -28885,7 +28885,7 @@
     {
       "StoreId": 1045,
       "StoreNumber": "9145",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Chandler Fashion Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -29048,7 +29048,7 @@
     {
       "StoreId": 1046,
       "StoreNumber": "9146",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Arrowhead Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -29211,7 +29211,7 @@
     {
       "StoreId": 1047,
       "StoreNumber": "9147",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Alderwood Russe (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -29374,7 +29374,7 @@
     {
       "StoreId": 1048,
       "StoreNumber": "9148",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Alderwood Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -29537,7 +29537,7 @@
     {
       "StoreId": 1049,
       "StoreNumber": "9149",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Southcenter Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -29700,7 +29700,7 @@
     {
       "StoreId": 1050,
       "StoreNumber": "9150",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Washington Sq OR Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -29863,7 +29863,7 @@
     {
       "StoreId": 1051,
       "StoreNumber": "9151",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Washington Sq OR Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -30026,7 +30026,7 @@
     {
       "StoreId": 1052,
       "StoreNumber": "9152",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Fashion Show LV Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -30189,7 +30189,7 @@
     {
       "StoreId": 1053,
       "StoreNumber": "9153",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "LV South Premium Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -30352,7 +30352,7 @@
     {
       "StoreId": 1054,
       "StoreNumber": "9154",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "St Louis Galleria Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -30515,7 +30515,7 @@
     {
       "StoreId": 1055,
       "StoreNumber": "9155",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "West County Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -30678,7 +30678,7 @@
     {
       "StoreId": 1056,
       "StoreNumber": "9156",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "West Town Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -30841,7 +30841,7 @@
     {
       "StoreId": 1057,
       "StoreNumber": "9157",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Wolfchase Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -31004,7 +31004,7 @@
     {
       "StoreId": 1058,
       "StoreNumber": "9158",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Mayfair Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -31167,7 +31167,7 @@
     {
       "StoreId": 1059,
       "StoreNumber": "9159",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Southridge Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -31330,7 +31330,7 @@
     {
       "StoreId": 1060,
       "StoreNumber": "9160",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Fashion Place Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -31493,7 +31493,7 @@
     {
       "StoreId": 1061,
       "StoreNumber": "9161",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Station Park Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -31656,7 +31656,7 @@
     {
       "StoreId": 1062,
       "StoreNumber": "9162",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Oxmoor Center Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -31819,7 +31819,7 @@
     {
       "StoreId": 1063,
       "StoreNumber": "9163",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Fayette Mall Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -31982,7 +31982,7 @@
     {
       "StoreId": 1064,
       "StoreNumber": "9164",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Penn Square Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -32145,7 +32145,7 @@
     {
       "StoreId": 1065,
       "StoreNumber": "9165",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Woodland Hills Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -32308,7 +32308,7 @@
     {
       "StoreId": 1066,
       "StoreNumber": "9166",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Haywood Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -32471,7 +32471,7 @@
     {
       "StoreId": 1067,
       "StoreNumber": "9167",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Columbiana Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -32634,7 +32634,7 @@
     {
       "StoreId": 1068,
       "StoreNumber": "9168",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "BannerName": "Meadow",
       "StoreName": "Westfarms Meadow (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -32797,7 +32797,7 @@
     {
       "StoreId": 1069,
       "StoreNumber": "9169",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Danbury Fair Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -32960,7 +32960,7 @@
     {
       "StoreId": 1070,
       "StoreNumber": "9170",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Christiana Mall Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -33123,7 +33123,7 @@
     {
       "StoreId": 1071,
       "StoreNumber": "9171",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Christiana Mall Avenue Nine (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -33286,7 +33286,7 @@
     {
       "StoreId": 1072,
       "StoreNumber": "9172",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Plaza Las Americas Russe (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -33449,7 +33449,7 @@
     {
       "StoreId": 1073,
       "StoreNumber": "9173",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "BannerName": "Avenue Nine",
       "StoreName": "Plaza Las Americas Avenue Nine (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -33612,7 +33612,7 @@
     {
       "StoreId": 1074,
       "StoreNumber": "9174",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Lime Ridge Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -33775,7 +33775,7 @@
     {
       "StoreId": 1075,
       "StoreNumber": "9175",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Lime Ridge Northpoint (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -33938,7 +33938,7 @@
     {
       "StoreId": 1076,
       "StoreNumber": "9176",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Fairview Mall Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -34101,7 +34101,7 @@
     {
       "StoreId": 1077,
       "StoreNumber": "9177",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Fairview Mall Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -34264,7 +34264,7 @@
     {
       "StoreId": 1078,
       "StoreNumber": "9178",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Scarborough Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -34427,7 +34427,7 @@
     {
       "StoreId": 1079,
       "StoreNumber": "9179",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Scarborough Northpoint (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -34590,7 +34590,7 @@
     {
       "StoreId": 1080,
       "StoreNumber": "9180",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Conestoga Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -34753,7 +34753,7 @@
     {
       "StoreId": 1081,
       "StoreNumber": "9181",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Rideau Centre Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -34916,7 +34916,7 @@
     {
       "StoreId": 1082,
       "StoreNumber": "9182",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Rideau Centre Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -35079,7 +35079,7 @@
     {
       "StoreId": 1083,
       "StoreNumber": "9183",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Carrefour Laval Northpoint (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -35242,7 +35242,7 @@
     {
       "StoreId": 1084,
       "StoreNumber": "9184",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Carrefour Laval Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -35405,7 +35405,7 @@
     {
       "StoreId": 1085,
       "StoreNumber": "9185",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Promenades St-Bruno Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -35569,8 +35569,8 @@
       "StoreId": 1086,
       "StoreNumber": "9186",
       "BannerCode": "SF",
-      "BannerName": "Sirens",
-      "StoreName": "Galeries d\u0027Anjou Sirens (Sandbox)",
+      "BannerName": "Coral Street",
+      "StoreName": "Galeries d\u0027Anjou Coral Street (Sandbox)",
       "ProjectType": "Active Fleet",
       "OperationalStatus": "Grand Open",
       "OverallHealth": "Complete",
@@ -35731,7 +35731,7 @@
     {
       "StoreId": 1087,
       "StoreNumber": "9187",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Place Ste-Foy Northpoint (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -35894,7 +35894,7 @@
     {
       "StoreId": 1088,
       "StoreNumber": "9188",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Chinook Centre Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -36057,7 +36057,7 @@
     {
       "StoreId": 1089,
       "StoreNumber": "9189",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Chinook Centre Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -36220,7 +36220,7 @@
     {
       "StoreId": 1090,
       "StoreNumber": "9190",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Southgate Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -36383,7 +36383,7 @@
     {
       "StoreId": 1091,
       "StoreNumber": "9191",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Market Mall Northpoint (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -36546,7 +36546,7 @@
     {
       "StoreId": 1092,
       "StoreNumber": "9192",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Pacific Centre Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -36709,7 +36709,7 @@
     {
       "StoreId": 1093,
       "StoreNumber": "9193",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Richmond Centre Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -36872,7 +36872,7 @@
     {
       "StoreId": 1094,
       "StoreNumber": "9194",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Guildford Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -37035,7 +37035,7 @@
     {
       "StoreId": 1095,
       "StoreNumber": "9195",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Polo Park Indigo Grove (Sandbox)",
       "ProjectType": "New Store Opening",
@@ -37198,7 +37198,7 @@
     {
       "StoreId": 1096,
       "StoreNumber": "9196",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Polo Park Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -37361,7 +37361,7 @@
     {
       "StoreId": 1097,
       "StoreNumber": "9197",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "BannerName": "Indigo Grove",
       "StoreName": "Halifax Shopping Indigo Grove (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -37524,7 +37524,7 @@
     {
       "StoreId": 1098,
       "StoreNumber": "9198",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "BannerName": "Northpoint",
       "StoreName": "Mic Mac Mall Northpoint (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -37687,7 +37687,7 @@
     {
       "StoreId": 1099,
       "StoreNumber": "9199",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Retail Annex 9199 (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -37850,7 +37850,7 @@
     {
       "StoreId": 1100,
       "StoreNumber": "9200",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "BannerName": "Rosalind",
       "StoreName": "Retail Annex 9200 (Sandbox)",
       "ProjectType": "Active Fleet",
@@ -38021,7 +38021,7 @@
       "Title": "Comcast Fiber DIA \u0026 AT\u0026T 5G Dual TTU",
       "StoreNumber": "9002",
       "StoreName": "King of Prussia Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "Completed",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38054,7 +38054,7 @@
       "Title": "Cat6 44-Drop Pull \u0026 Fluke Testing",
       "StoreNumber": "9005",
       "StoreName": "Mall of America Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "In Progress",
       "AssignedTo": "Danielle Levy (PS2)",
       "TimeWindow": "08:00 - 12:00",
@@ -38087,7 +38087,7 @@
       "Title": "AT\u0026T Fiber Demarc Extension \u0026 ONT Mount",
       "StoreNumber": "9007",
       "StoreName": "Sawgrass Mills Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Sarah Jenkins (PS4)",
       "TimeWindow": "08:00 - 12:00",
@@ -38120,7 +38120,7 @@
       "Title": "MDF Conduit \u0026 Pathway Verification Survey",
       "StoreNumber": "9011",
       "StoreName": "Woodfield Mall Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "Completed",
       "AssignedTo": "Claire Tremblay (PA)",
       "TimeWindow": "08:00 - 12:00",
@@ -38153,7 +38153,7 @@
       "Title": "POS Registers Commissioning \u0026 Peripheral QA",
       "StoreNumber": "9013",
       "StoreName": "Aventura Mall Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "Completed",
       "AssignedTo": "Sarah Jenkins (PS4)",
       "TimeWindow": "08:00 - 12:00",
@@ -38186,7 +38186,7 @@
       "Title": "3x Wiremold Poles Night Shift Installation",
       "StoreNumber": "9018",
       "StoreName": "Ontario Mills Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",
@@ -38219,7 +38219,7 @@
       "Title": "Meadow POS Hardware Cutover \u0026 Verification",
       "StoreNumber": "9020",
       "StoreName": "Roosevelt Field Meadow (Sandbox)",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "Status": "Scheduled",
       "AssignedTo": "Claire Tremblay (PA)",
       "TimeWindow": "08:00 - 12:00",
@@ -38252,7 +38252,7 @@
       "Title": "Cat6 24-Drop Pull \u0026 Termination",
       "StoreNumber": "9022",
       "StoreName": "Destiny USA Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Claire Tremblay (PA)",
       "TimeWindow": "08:00 - 12:00",
@@ -38285,7 +38285,7 @@
       "Title": "Spectrum Fiber 300M DIA Test \u0026 Turn-Up",
       "StoreNumber": "9030",
       "StoreName": "Polaris Columbus Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "Completed",
       "AssignedTo": "Danielle Levy (PS2)",
       "TimeWindow": "08:00 - 12:00",
@@ -38318,7 +38318,7 @@
       "Title": "Comcast 500M DIA \u0026 Verizon 5G Enterprise TTU",
       "StoreNumber": "9035",
       "StoreName": "Great Lakes Crossing Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "Completed",
       "AssignedTo": "Danielle Levy (PS2)",
       "TimeWindow": "08:00 - 12:00",
@@ -38351,7 +38351,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (AT\u0026T Fiber)",
       "StoreNumber": "9075",
       "StoreName": "Galleria Dallas Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38384,7 +38384,7 @@
       "Title": "Wiremold Drop Pole Night Shift Installation Attempt",
       "StoreNumber": "9079",
       "StoreName": "Woodlands Mall Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38417,7 +38417,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9083",
       "StoreName": "Cielo Vista Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38450,7 +38450,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9087",
       "StoreName": "Glendale Galleria Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38483,7 +38483,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Comcast Business)",
       "StoreNumber": "9091",
       "StoreName": "Sunvalley Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38516,7 +38516,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Comcast Business)",
       "StoreNumber": "9095",
       "StoreName": "Roseville Galleria Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38549,7 +38549,7 @@
       "Title": "Wiremold Drop Pole Night Shift Installation Attempt",
       "StoreNumber": "9099",
       "StoreName": "Tampa Int Plaza Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38582,7 +38582,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (AT\u0026T Fiber)",
       "StoreNumber": "9103",
       "StoreName": "Boca Raton Meadow (Sandbox)",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38615,7 +38615,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9107",
       "StoreName": "Walden Galleria Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38648,7 +38648,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Verizon Fios)",
       "StoreNumber": "9111",
       "StoreName": "Queens Center Meadow (Sandbox)",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38681,7 +38681,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Verizon Fios)",
       "StoreNumber": "9115",
       "StoreName": "Jersey Gardens Meadow (Sandbox)",
-      "BannerCode": "M",
+      "BannerCode": "MW",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38714,7 +38714,7 @@
       "Title": "Wiremold Drop Pole Night Shift Installation Attempt",
       "StoreNumber": "9119",
       "StoreName": "Philadelphia Mills Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38747,7 +38747,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9123",
       "StoreName": "Easton Town Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38780,7 +38780,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Comcast Business)",
       "StoreNumber": "9127",
       "StoreName": "Orland Square Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38813,7 +38813,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9131",
       "StoreName": "Crabtree Valley Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38846,7 +38846,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (AT\u0026T Fiber)",
       "StoreNumber": "9135",
       "StoreName": "Perimeter Mall Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38879,7 +38879,7 @@
       "Title": "Wiremold Drop Pole Night Shift Installation Attempt",
       "StoreNumber": "9139",
       "StoreName": "Fair Oaks Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38912,7 +38912,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (CenturyLink Fiber)",
       "StoreNumber": "9143",
       "StoreName": "Park Meadows Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38945,7 +38945,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Comcast Business)",
       "StoreNumber": "9147",
       "StoreName": "Alderwood Russe (Sandbox)",
-      "BannerCode": "CR",
+      "BannerCode": "RL",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -38978,7 +38978,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Comcast Business)",
       "StoreNumber": "9151",
       "StoreName": "Washington Sq OR Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -39011,7 +39011,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9155",
       "StoreName": "West County Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -39044,7 +39044,7 @@
       "Title": "Wiremold Drop Pole Night Shift Installation Attempt",
       "StoreNumber": "9159",
       "StoreName": "Southridge Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -39077,7 +39077,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9163",
       "StoreName": "Fayette Mall Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -39110,7 +39110,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Spectrum Enterprise)",
       "StoreNumber": "9167",
       "StoreName": "Columbiana Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -39143,7 +39143,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Comcast Business)",
       "StoreNumber": "9171",
       "StoreName": "Christiana Mall Avenue Nine (Sandbox)",
-      "BannerCode": "R21",
+      "BannerCode": "AN",
       "Status": "In Progress",
       "AssignedTo": "Marcus Vance (PM)",
       "TimeWindow": "08:00 - 12:00",
@@ -39176,7 +39176,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Bell Canada)",
       "StoreNumber": "9175",
       "StoreName": "Lime Ridge Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "In Progress",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",
@@ -39209,7 +39209,7 @@
       "Title": "Wiremold Drop Pole Night Shift Installation Attempt",
       "StoreNumber": "9179",
       "StoreName": "Scarborough Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "Blocked / Delayed",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",
@@ -39242,7 +39242,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Videotron Business)",
       "StoreNumber": "9183",
       "StoreName": "Carrefour Laval Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "In Progress",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",
@@ -39275,7 +39275,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Bell Canada)",
       "StoreNumber": "9187",
       "StoreName": "Place Ste-Foy Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "In Progress",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",
@@ -39308,7 +39308,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Telus Business)",
       "StoreNumber": "9191",
       "StoreName": "Market Mall Northpoint (Sandbox)",
-      "BannerCode": "UP",
+      "BannerCode": "NPT",
       "Status": "In Progress",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",
@@ -39341,7 +39341,7 @@
       "Title": "Primary DIA Fiber Circuit Turn-Up (Bell MTS)",
       "StoreNumber": "9195",
       "StoreName": "Polo Park Indigo Grove (Sandbox)",
-      "BannerCode": "BN",
+      "BannerCode": "IG",
       "Status": "In Progress",
       "AssignedTo": "Terry O\u0027Connor (PS1)",
       "TimeWindow": "08:00 - 12:00",

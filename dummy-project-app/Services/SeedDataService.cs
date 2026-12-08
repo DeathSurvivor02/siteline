@@ -113,7 +113,7 @@ namespace SiteLine.StoreDeploymentApp.Services
                 {
                     StoreId = 2,
                     StoreNumber = "6142",
-                    BannerCode = "BN",
+                    BannerCode = "IG",
                     BannerName = "Indigo Grove",
                     StoreName = "Indigo Grove Flagship",
                     ProjectType = "Major Remodel",
@@ -212,7 +212,7 @@ namespace SiteLine.StoreDeploymentApp.Services
                 {
                     StoreId = 11,
                     StoreNumber = "6004",
-                    BannerCode = "CR",
+                    BannerCode = "RL",
                     BannerName = "Rosalind",
                     StoreName = "Rosalind",
                     ProjectType = "Major Remodel",
@@ -310,7 +310,7 @@ namespace SiteLine.StoreDeploymentApp.Services
                 {
                     StoreId = 14,
                     StoreNumber = "6012",
-                    BannerCode = "R21",
+                    BannerCode = "AN",
                     BannerName = "Avenue Nine",
                     StoreName = "Avenue Nine",
                     ProjectType = "New Store Opening",
@@ -409,7 +409,7 @@ namespace SiteLine.StoreDeploymentApp.Services
                 {
                     StoreId = 8,
                     StoreNumber = "6105",
-                    BannerCode = "UP",
+                    BannerCode = "NPT",
                     BannerName = "Northpoint",
                     StoreName = "Northpoint",
                     ProjectType = "New Store Opening",
@@ -493,7 +493,7 @@ namespace SiteLine.StoreDeploymentApp.Services
                 {
                     StoreId = 16,
                     StoreNumber = "6020",
-                    BannerCode = "M",
+                    BannerCode = "MW",
                     BannerName = "Meadow",
                     StoreName = "Meadow",
                     ProjectType = "Minor Refresh",

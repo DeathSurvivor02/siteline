@@ -50,7 +50,7 @@
 SiteLine is one of North America's largest privately held multi-banner retail fashion conglomerates, operating an active commercial fleet of **376 brick-and-mortar retail stores across 13 apparel banners** spanning all ten Canadian provinces and prominent United States retail markets:
 
 - **Tier 1 Flagship & High-Volume Banners (158 Stores):** Northpoint (78 stores, 12,000–25,000 sq ft), Indigo Grove (55 stores, 4,500–7,000 sq ft), Kickgrind (25 stores, 3,500–5,500 sq ft).
-- **Tier 2 Specialty Banners (112 Stores):** Maven & Vale (42 stores), Sirens (38 stores), Le Château (12 stores), Brightknot (8 stores), Little Thread (8 stores), Stitches / Citywalk / Other (4 stores).
+- **Tier 2 Specialty Banners (112 Stores):** Maven & Vale (42 stores), Coral Street (38 stores), Hollis Lane (12 stores), Brightknot (8 stores), Little Thread (8 stores), Basics Co / Citywalk / Other (4 stores).
 - **Tier 3 Value & US Fleet Chains (106 Stores):** Rosalind (52 stores), Avenue Nine (44 stores), Meadow (10 stores).
 
 Physical stores are situated primarily within super-regional enclosed shopping centers, high-density power centers, and premier urban retail concourses owned by institutional Real Estate Investment Trusts (REITs), including **Cadillac Fairview Corporation, Oxford Properties Group, Ivanhoé Cambridge, RioCan REIT, Brookfield Properties, and Simon Property Group**.
