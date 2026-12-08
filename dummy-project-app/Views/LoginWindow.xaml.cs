@@ -1,8 +1,8 @@
 using System;
 using System.Windows;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class LoginWindow : Window
     {

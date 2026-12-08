@@ -47,7 +47,7 @@ export const RosterImporterModal: React.FC<RosterImporterModalProps> = ({
             <UploadCloud className="w-5 h-5 text-blue-400" />
             <div>
               <h3 className="text-base font-bold text-white">
-                Import YM Inc. Store Roster
+                Import SiteLine Store Roster
               </h3>
               <p className="text-xs text-slate-400">
                 Upload official corporate spreadsheet (.xlsx or .csv)
@@ -66,7 +66,7 @@ export const RosterImporterModal: React.FC<RosterImporterModalProps> = ({
           {/* Store ID Convention Callout */}
           <div className="p-3 bg-blue-950/40 border border-blue-900/60 rounded-xl space-y-1">
             <div className="font-semibold text-blue-300">
-              📌 YM Inc. Store ID Numbering Rules:
+              📌 SiteLine Store ID Numbering Rules:
             </div>
             <ul className="text-slate-300 text-[11px] list-disc list-inside space-y-0.5">
               <li><strong>US Stores (CR, R21, M):</strong> Strictly in the <span className="font-mono text-emerald-400">6000s</span> range (e.g. 6001, 6004, 6012).</li>

@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 001
+-- SiteLine Store Tracking Project: Migration 001
 -- File: db/migrations/001_management_hierarchy.sql
 -- Description: Management Hierarchy, Geographic Territories, Banners, & Malls
 -- ============================================================================

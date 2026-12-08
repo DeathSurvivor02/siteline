@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 002
+-- SiteLine Store Tracking Project: Migration 002
 -- File: db/migrations/002_stores_and_lifecycle.sql
 -- Description: Retail Stores Master, Attributes, Infrastructure & Lifecycle
 -- ============================================================================
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS store_contacts (
         'Landlord Operations Manager', 'Mall Security Director', 'General Contractor PM',
         'General Contractor Superintendent', 'Electrical Contractor Lead', 
         'Low-Voltage Cabling Lead', 'Telecom Carrier Field Tech', 'Store Manager',
-        'YM Inc Project Manager', 'YM Inc IT Systems Engineer'
+        'SiteLine Project Manager', 'SiteLine IT Systems Engineer'
     )),
     full_name VARCHAR(120) NOT NULL,
     organization VARCHAR(150) NOT NULL,

@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public class AuthService
     {
@@ -22,12 +22,12 @@ namespace YMInc.StoreDeploymentApp.Services
         {
             var rawUsers = new[]
             {
-                (1, "pm", "Marcus Vance", "mvance@yminc.ca", "pm123", UserRole.PM),
-                (2, "pa", "Claire Tremblay", "ctremblay@yminc.ca", "pa123", UserRole.PA),
-                (3, "ps1", "Terry O'Connor", "toconnor@yminc.ca", "ps123", UserRole.PS1),
-                (4, "ps2", "Danielle Levy", "dlevy@yminc.com", "ps2123", UserRole.PS2),
-                (5, "ps3", "Hector Ruiz", "hruiz@yminc.com", "ps3123", UserRole.PS3),
-                (6, "ps4", "Sarah Jenkins", "sjenkins@yminc.ca", "ps4123", UserRole.PS4)
+                (1, "pm", "Marcus Vance", "mvance@siteline.example", "pm123", UserRole.PM),
+                (2, "pa", "Claire Tremblay", "ctremblay@siteline.example", "pa123", UserRole.PA),
+                (3, "ps1", "Terry O'Connor", "toconnor@siteline.example", "ps123", UserRole.PS1),
+                (4, "ps2", "Danielle Levy", "dlevy@siteline.example", "ps2123", UserRole.PS2),
+                (5, "ps3", "Hector Ruiz", "hruiz@siteline.example", "ps3123", UserRole.PS3),
+                (6, "ps4", "Sarah Jenkins", "sjenkins@siteline.example", "ps4123", UserRole.PS4)
             };
 
             foreach (var (id, username, name, email, pass, role) in rawUsers)

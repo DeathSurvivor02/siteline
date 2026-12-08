@@ -1,9 +1,9 @@
 # Milestone 2 Technical Specification: Desktop Application Enhancements
 
-**Document Reference:** `YM-SPEC-DESKTOP-M2-2026`  
-**Target System:** YM Inc. Store Deployment & Telecom Management Platform (`desktop-app/YMInc.StoreDeploymentApp.csproj`)  
+**Document Reference:** `SiteLine-SPEC-DESKTOP-M2-2026`  
+**Target System:** SiteLine Store Deployment & Telecom Management Platform (`desktop-app/SiteLine.StoreDeploymentApp.csproj`)  
 **Target Runtime:** .NET 10.0 Windows (`net10.0-windows`) / WPF  
-**Author:** YM Inc. Enterprise Solutions & Desktop Architecture Team  
+**Author:** SiteLine Enterprise Solutions & Desktop Architecture Team  
 **Date:** October 20, 2026  
 **Status:** Approved Architectural Blueprint  
 
@@ -11,7 +11,7 @@
 
 ## Executive Summary & Architectural Vision
 
-The YM Inc. Store Deployment & Telecom Management desktop application is the operational nerve center for coordinating retail capital buildouts, low-voltage cabling, power pole fixturing, dual-WAN telecom turn-ups, and landlord compliance across 376 retail stores and 13 retail apparel banners throughout North America.
+The SiteLine Store Deployment & Telecom Management desktop application is the operational nerve center for coordinating retail capital buildouts, low-voltage cabling, power pole fixturing, dual-WAN telecom turn-ups, and landlord compliance across 376 retail stores and 13 retail apparel banners throughout North America.
 
 While the existing desktop client features a modern Microsoft 365 enterprise dark/light visual style, forensic auditing conducted during Milestone 1 identified critical structural vulnerabilities:
 1. **Total Absence of MVVM Architecture:** The application contains zero ViewModels, zero `ICommand` bindings, and relies entirely on procedural code-behind (`.xaml.cs`) with direct control manipulation.
@@ -59,7 +59,7 @@ The modernized desktop client transitions from a 2-tier monolithic code-behind a
 │   │   OFFLINE-FIRST  │   │  NETWORK CLIENT  │      │  ENTERPRISE AUTH │                │
 │   │   SQLITE CACHE   │   │   & POLLY V8     │      │   & DPAPI VAULT  │                │
 │   │                  │   │                  │      │                  │                │
-│   │  ym_local_cache  │   │  Exponential     │      │  MSAL.NET        │                │
+│   │  siteline_local_cache  │   │  Exponential     │      │  MSAL.NET        │                │
 │   │  .db             │   │  Backoff         │      │  Entra ID PKCE   │                │
 │   │  Sync Outbox     │   │  Circuit Breaker │      │  DPAPI Protected │                │
 │   │  Queue           │   │  Retry Pipeline  │      │  Token Storage   │                │
@@ -80,7 +80,7 @@ The modernized desktop client transitions from a 2-tier monolithic code-behind a
 
 To enforce the enterprise security mandate of **zero direct database connections over port 5432 from client workstations**, the desktop application is fully decoupled from direct PostgreSQL / ADO.NET data access. The desktop client interacts with cloud services exclusively via the **Cloud API Gateway over HTTPS (TLS 1.3)** for REST/delta sync operations and **WebSocket (WSS)** for real-time SignalR presence and section-level leases. Local caching and offline persistence are mediated entirely by SQLite.
 
-The `desktop-app/YMInc.StoreDeploymentApp.csproj` project is modernized to declare the following enterprise libraries:
+The `desktop-app/SiteLine.StoreDeploymentApp.csproj` project is modernized to declare the following enterprise libraries:
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -146,13 +146,13 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using YMInc.StoreDeploymentApp.Repositories;
-using YMInc.StoreDeploymentApp.Services;
-using YMInc.StoreDeploymentApp.Services.Interfaces;
-using YMInc.StoreDeploymentApp.ViewModels;
-using YMInc.StoreDeploymentApp.Views;
+using SiteLine.StoreDeploymentApp.Repositories;
+using SiteLine.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Services.Interfaces;
+using SiteLine.StoreDeploymentApp.ViewModels;
+using SiteLine.StoreDeploymentApp.Views;
 
-namespace YMInc.StoreDeploymentApp
+namespace SiteLine.StoreDeploymentApp
 {
     public partial class App : Application
     {
@@ -258,7 +258,7 @@ using System;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace YMInc.StoreDeploymentApp.Models
+namespace SiteLine.StoreDeploymentApp.Models
 {
     public partial class StoreDeployment : ObservableObject
     {
@@ -330,7 +330,7 @@ using System;
 using System.Text.Json.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace YMInc.StoreDeploymentApp.Models
+namespace SiteLine.StoreDeploymentApp.Models
 {
     public partial class TelecomCircuit : ObservableObject
     {
@@ -453,11 +453,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Repositories;
-using YMInc.StoreDeploymentApp.Services.Interfaces;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Repositories;
+using SiteLine.StoreDeploymentApp.Services.Interfaces;
 
-namespace YMInc.StoreDeploymentApp.ViewModels
+namespace SiteLine.StoreDeploymentApp.ViewModels
 {
     public partial class MainViewModel : ObservableObject
     {
@@ -630,11 +630,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Repositories;
-using YMInc.StoreDeploymentApp.Services.Interfaces;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Repositories;
+using SiteLine.StoreDeploymentApp.Services.Interfaces;
 
-namespace YMInc.StoreDeploymentApp.ViewModels
+namespace SiteLine.StoreDeploymentApp.ViewModels
 {
     public partial class StoreDetailViewModel : ObservableObject
     {
@@ -731,10 +731,10 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services.Interfaces;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services.Interfaces;
 
-namespace YMInc.StoreDeploymentApp.ViewModels
+namespace SiteLine.StoreDeploymentApp.ViewModels
 {
     public partial class FiscalCalendarViewModel : ObservableObject
     {
@@ -785,10 +785,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services.Interfaces;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services.Interfaces;
 
-namespace YMInc.StoreDeploymentApp.ViewModels
+namespace SiteLine.StoreDeploymentApp.ViewModels
 {
     public partial class MallRulesViewModel : ObservableObject
     {
@@ -866,11 +866,11 @@ using CommunityToolkit.Mvvm.Input;
 using CsvHelper;
 using CsvHelper.Configuration;
 using System.Globalization;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Repositories;
-using YMInc.StoreDeploymentApp.Services.Interfaces;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Repositories;
+using SiteLine.StoreDeploymentApp.Services.Interfaces;
 
-namespace YMInc.StoreDeploymentApp.ViewModels
+namespace SiteLine.StoreDeploymentApp.ViewModels
 {
     public partial class RosterImportViewModel : ObservableObject
     {
@@ -996,9 +996,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services.Interfaces
+namespace SiteLine.StoreDeploymentApp.Services.Interfaces
 {
     public interface IStoreRepository
     {
@@ -1062,7 +1062,7 @@ To replace the bug-ridden, flat `AddStoreWindow`, we specify a 5-step dynamic on
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
 │   Step 1: Banner & Basic Store Identity                                                │
-│   - Banner Brand Picker (Charlotte Russe, Bluenotes, rue21, Urban Planet, etc.)        │
+│   - Banner Brand Picker (Rosalind, Indigo Grove, Avenue Nine, Northpoint, etc.)        │
 │   - Store Number (e.g., 6124) with Instant Duplicate Validation                        │
 │   - Project Type (New Store Opening, Major Remodel, Refresh, Brand Conversion)         │
 │   - Address, City, State/Province, Country (CA/US), Gross Sq. Footage, POS Count       │
@@ -1123,9 +1123,9 @@ The onboarding engine resolves the critical `DatabaseService.CreateStoreAsync` c
 // desktop-app/Services/StoreOnboardingRuleEngine.cs
 using System;
 using System.Collections.Generic;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public class StoreOnboardingRuleEngine
     {
@@ -1221,10 +1221,10 @@ namespace YMInc.StoreDeploymentApp.Services
 using System;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Repositories;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Repositories;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public record ValidationResult(bool IsValid, string? ErrorMessage);
 
@@ -1293,7 +1293,7 @@ In the current client, `StoreDetailWindow`, `LoginWindow`, `MallRulesWindow`, an
 using System;
 using System.Windows;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public interface IThemeService
     {
@@ -1356,7 +1356,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public enum ToastType { Info, Success, Warning, Error }
 
@@ -1408,12 +1408,12 @@ namespace YMInc.StoreDeploymentApp.Services
 
 ## 5. Offline-First Resilience & Local SQLite Sync Architecture
 
-### 5.1 Local SQLite Cache Schema (`ym_local_cache.db`)
+### 5.1 Local SQLite Cache Schema (`siteline_local_cache.db`)
 
 To ensure field technicians and project managers can inspect stores, update cable certifications, and adjust schedule milestones without an active internet connection, the application embeds a lightweight, high-performance SQLite database:
 
 ```sql
--- Local SQLite Initialization Script: ym_local_cache.db
+-- Local SQLite Initialization Script: siteline_local_cache.db
 CREATE TABLE IF NOT EXISTS local_stores (
     store_id INTEGER PRIMARY KEY,
     store_number TEXT NOT NULL UNIQUE,
@@ -1463,7 +1463,7 @@ CREATE TABLE IF NOT EXISTS local_cabling (
     cat6_plenum_drops INTEGER NOT NULL,
     fluke_test_passed INTEGER DEFAULT 0,
     fluke_certified_at TEXT,
-    fluke_pdf_cached_path TEXT, -- Local path in %LocalAppData%/YMIncStoreDeployment/PendingUploads/
+    fluke_pdf_cached_path TEXT, -- Local path in %LocalAppData%/SiteLineStoreDeployment/PendingUploads/
     contractor_name TEXT,
     notes TEXT,
     row_version INTEGER DEFAULT 1,
@@ -1537,7 +1537,7 @@ CREATE TABLE IF NOT EXISTS sync_outbox (
 
 #### Offline Binary Artifact Staging Directory
 For binary attachments generated while disconnected (Fluke LinkWare `.FLW`/`.PDF` test reports, Wiremold deck-anchor inspection photos, ESA stickers, and demarc fiber photos):
-- Files are staged in `%LocalAppData%\YMIncStoreDeployment\PendingUploads\{entity_type}_{entity_id}_{timestamp}.dat`.
+- Files are staged in `%LocalAppData%\SiteLineStoreDeployment\PendingUploads\{entity_type}_{entity_id}_{timestamp}.dat`.
 - Metadata references are stored in the corresponding local SQLite table (`fluke_pdf_cached_path`).
 - The background `SyncEngine` streams pending files to the Cloud Storage endpoint (`POST /api/v1/cabling/{id}/fluke-upload`) during Phase 1 sync before marking the outbox mutation `COMMITTED`.
 
@@ -1573,7 +1573,7 @@ using System.Threading.Tasks;
 using Dapper;
 using Microsoft.Data.Sqlite;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public record SyncMutation(
         long QueueId,
@@ -1602,7 +1602,7 @@ namespace YMInc.StoreDeploymentApp.Services
 
     public class SqliteSyncQueueRepository : ISyncQueueRepository
     {
-        private readonly string _connectionString = "Data Source=ym_local_cache.db";
+        private readonly string _connectionString = "Data Source=siteline_local_cache.db";
 
         public async Task EnqueueMutationAsync(
             string entityName, string entityId, string mutationType, 
@@ -1813,7 +1813,7 @@ using Polly;
 using Polly.CircuitBreaker;
 using Polly.Retry;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public interface IPollyPolicyFactory
     {
@@ -1868,10 +1868,10 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Threading.Tasks;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Repositories
+namespace SiteLine.StoreDeploymentApp.Repositories
 {
     public interface IStoreRepository
     {
@@ -1962,7 +1962,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public interface ITokenStorageService
     {
@@ -1973,10 +1973,10 @@ namespace YMInc.StoreDeploymentApp.Services
 
     public class DpapiTokenStorageService : ITokenStorageService
     {
-        private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("YM_ENTERPRISE_DPAPI_ENTROPY_2026");
+        private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("SITELINE_ENTERPRISE_DPAPI_ENTROPY_2026");
         private readonly string _storageDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), 
-            "YMIncStoreDeployment", 
+            "SiteLineStoreDeployment", 
             "Vault");
 
         public DpapiTokenStorageService()
@@ -2055,13 +2055,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public class NistPasswordValidator
     {
         private static readonly HashSet<string> BannedPasswords = new(StringComparer.OrdinalIgnoreCase)
         {
-            "password", "12345678", "welcome1", "admin123", "charlotterusse", "bluenotes2026", "telecom2026"
+            "password", "12345678", "welcome1", "admin123", "charlotterusse", "Indigo Grove2026", "telecom2026"
         };
 
         public static (bool IsValid, string? ErrorMessage) Validate(string password, string username)
@@ -2116,9 +2116,9 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Identity.Client;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public interface IAuthService
     {
@@ -2142,9 +2142,9 @@ namespace YMInc.StoreDeploymentApp.Services
     public class EntraAuthService : IAuthService
     {
         private readonly IPublicClientApplication _clientApp;
-        private readonly string[] _scopes = new[] { "User.Read", "api://ym-core-api/access_as_user" };
+        private readonly string[] _scopes = new[] { "User.Read", "api://siteline-core-api/access_as_user" };
         private readonly string _offlineVaultPath;
-        private static readonly byte[] DpapiEntropy = Encoding.UTF8.GetBytes("YM_ENTRA_OFFLINE_SESSION_2026_ENTROPY");
+        private static readonly byte[] DpapiEntropy = Encoding.UTF8.GetBytes("SITELINE_ENTRA_OFFLINE_SESSION_2026_ENTROPY");
 
         // Maximum allowable offline disconnected operational grace period: 72 hours
         private static readonly TimeSpan OfflineSessionGracePeriod = TimeSpan.FromHours(72);
@@ -2155,13 +2155,13 @@ namespace YMInc.StoreDeploymentApp.Services
         public EntraAuthService()
         {
             // CRITICAL FIX: Removed .WithDefaultRedirectUri() which overrides loopback redirect
-            _clientApp = PublicClientApplicationBuilder.Create("d7b3a1c2-4e5f-6a7b-8c9d-0e1f2a3b4c5d") // YM Inc. Entra App Client ID
-                .WithAuthority(AzureCloudInstance.AzurePublic, "yminc.onmicrosoft.com")
+            _clientApp = PublicClientApplicationBuilder.Create("d7b3a1c2-4e5f-6a7b-8c9d-0e1f2a3b4c5d") // SiteLine Entra App Client ID
+                .WithAuthority(AzureCloudInstance.AzurePublic, "siteline.onmicrosoft.com")
                 .WithRedirectUri("http://localhost") // Loopback redirect for desktop PKCE
                 .Build();
 
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            _offlineVaultPath = Path.Combine(appData, "YMIncStoreDeployment", "Vault", "offline_session.dat");
+            _offlineVaultPath = Path.Combine(appData, "SiteLineStoreDeployment", "Vault", "offline_session.dat");
         }
 
         public async Task<AuthenticationResult?> SignInInteractiveAsync()
@@ -2266,7 +2266,7 @@ namespace YMInc.StoreDeploymentApp.Services
                     user.Role,
                     DateTime.UtcNow,
                     DateTime.UtcNow.Add(OfflineSessionGracePeriod),
-                    "yminc.onmicrosoft.com");
+                    "siteline.onmicrosoft.com");
 
                 string json = JsonSerializer.Serialize(ticket);
                 byte[] plainBytes = Encoding.UTF8.GetBytes(json);
@@ -2391,7 +2391,7 @@ To execute this architectural transformation smoothly without disrupting live fi
 │   - Implement genuine CSV Roster Importer with CsvHelper.                              │
 │                                                                                        │
 │   PHASE 3: Offline-First SQLite Sync & Enterprise Security (Sprint 5–6)                │
-│   - Deploy local embedded SQLite cache (ym_local_cache.db) and mutation queue.         │
+│   - Deploy local embedded SQLite cache (siteline_local_cache.db) and mutation queue.         │
 │   - Integrate Polly exponential backoff and circuit breaker policies.                  │
 │   - Remove FallbackPepper and plaintext credentials from compiled binaries.            │
 │   - Implement Windows DPAPI token storage and NIST SP 800-63B password validation.     │
@@ -2410,13 +2410,13 @@ To independently confirm that every defect has been eradicated and all architect
 
 ```powershell
 # 1. Compile Desktop Application with New NuGet References
-dotnet build "desktop-app/YMInc.StoreDeploymentApp.csproj" -c Release
+dotnet build "desktop-app/SiteLine.StoreDeploymentApp.csproj" -c Release
 
 # 2. Run Desktop UI Headless Verification Harness
-dotnet run --project "desktop-app/YMInc.StoreDeploymentApp.csproj" -- --verify-ui
+dotnet run --project "desktop-app/SiteLine.StoreDeploymentApp.csproj" -- --verify-ui
 
 # 3. Verify SQLite Local Cache Initialization
-sqlite3 "desktop-app/bin/Release/net10.0-windows/ym_local_cache.db" ".schema"
+sqlite3 "desktop-app/bin/Release/net10.0-windows/siteline_local_cache.db" ".schema"
 
 # 4. Verify Password Hashing with Zero Fallback Pepper
 dotnet test "desktop-app.Tests/SecurityTests.cs" --filter "FullyQualifiedName~ValidateNoFallbackPepper"

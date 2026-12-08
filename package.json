@@ -1,5 +1,5 @@
 {
-  "name": "yminc---software",
+  "name": "siteline---software",
   "version": "1.0.0",
   "description": "[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-336791?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/) [![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)",
   "main": "index.js",
@@ -13,16 +13,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DeathSurvivor02/ym-inc-store-tracking.git"
+    "url": "git+https://github.com/DeathSurvivor02/siteline.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/DeathSurvivor02/ym-inc-store-tracking/issues"
+    "url": "https://github.com/DeathSurvivor02/siteline/issues"
   },
-  "homepage": "https://github.com/DeathSurvivor02/ym-inc-store-tracking#readme",
+  "homepage": "https://github.com/DeathSurvivor02/siteline#readme",
   "dependencies": {
     "@neon/config": "^1.9.2",
     "@neon/env": "^1.6.3",

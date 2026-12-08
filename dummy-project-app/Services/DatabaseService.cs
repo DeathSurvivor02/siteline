@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     /// <summary>
     /// Standalone Dummy Database Service for the isolated Dummy Project C# application.

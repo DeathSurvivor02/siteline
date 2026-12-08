@@ -6,9 +6,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Controls
+namespace SiteLine.StoreDeploymentApp.Controls
 {
     public class DonutChartControl : Control
     {

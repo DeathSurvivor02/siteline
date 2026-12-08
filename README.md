@@ -46,15 +46,15 @@ cp .env.example .env
 ```bash
 docker compose up -d
 ```
-* **PostgreSQL:** Running on `localhost:5432` (User: `ym_admin`, DB: `ym_store_tracking`)
-* **pgAdmin 4:** Accessible at [http://localhost:5050](http://localhost:5050) (User: `admin@yminc.ca`, Pass: `admin_secret_2026`)
+* **PostgreSQL:** Running on `localhost:5432` (User: `siteline_admin`, DB: `siteline_store_tracking`)
+* **pgAdmin 4:** Accessible at [http://localhost:5050](http://localhost:5050) (User: `admin@siteline.example`, Pass: `admin_secret_2026`)
 * *Note: The database automatically initializes the complete schema and master seeds on first boot via `db/init/`.*
 
 ### 4. Running Migrations Manually (Against Any Postgres Instance)
 
 #### On Windows (PowerShell):
 ```powershell
-.\db\apply_migrations.ps1 -HostName localhost -User ym_admin -Database ym_store_tracking -IncludeSeeds
+.\db\apply_migrations.ps1 -HostName localhost -User siteline_admin -Database siteline_store_tracking -IncludeSeeds
 ```
 
 #### On Linux / macOS (Bash):

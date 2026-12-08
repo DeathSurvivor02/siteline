@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public static class SeedDataService
     {
@@ -113,9 +113,9 @@ namespace YMInc.StoreDeploymentApp.Services
                 {
                     StoreId = 2,
                     StoreNumber = "6142",
-                    BannerCode = "BN",
-                    BannerName = "Bluenotes",
-                    StoreName = "Bluenotes Flagship",
+                    BannerCode = "IG",
+                    BannerName = "Indigo Grove",
+                    StoreName = "Indigo Grove Flagship",
                     ProjectType = "Major Remodel",
                     OperationalStatus = "Low-Voltage & Power Poles",
                     OverallHealth = "At Risk",
@@ -212,9 +212,9 @@ namespace YMInc.StoreDeploymentApp.Services
                 {
                     StoreId = 11,
                     StoreNumber = "6004",
-                    BannerCode = "CR",
-                    BannerName = "Charlotte Russe",
-                    StoreName = "Charlotte Russe",
+                    BannerCode = "RL",
+                    BannerName = "Rosalind",
+                    StoreName = "Rosalind",
                     ProjectType = "Major Remodel",
                     OperationalStatus = "Low-Voltage & Power Poles",
                     OverallHealth = "At Risk",
@@ -310,9 +310,9 @@ namespace YMInc.StoreDeploymentApp.Services
                 {
                     StoreId = 14,
                     StoreNumber = "6012",
-                    BannerCode = "R21",
-                    BannerName = "rue21",
-                    StoreName = "rue21",
+                    BannerCode = "AN",
+                    BannerName = "Avenue Nine",
+                    StoreName = "Avenue Nine",
                     ProjectType = "New Store Opening",
                     OperationalStatus = "IT Staging & Telecom",
                     OverallHealth = "On Track",
@@ -409,9 +409,9 @@ namespace YMInc.StoreDeploymentApp.Services
                 {
                     StoreId = 8,
                     StoreNumber = "6105",
-                    BannerCode = "UP",
-                    BannerName = "Urban Planet",
-                    StoreName = "Urban Planet",
+                    BannerCode = "NPT",
+                    BannerName = "Northpoint",
+                    StoreName = "Northpoint",
                     ProjectType = "New Store Opening",
                     OperationalStatus = "Site Survey",
                     OverallHealth = "On Track",
@@ -493,9 +493,9 @@ namespace YMInc.StoreDeploymentApp.Services
                 {
                     StoreId = 16,
                     StoreNumber = "6020",
-                    BannerCode = "M",
-                    BannerName = "Mandee",
-                    StoreName = "Mandee",
+                    BannerCode = "MW",
+                    BannerName = "Meadow",
+                    StoreName = "Meadow",
                     ProjectType = "Minor Refresh",
                     OperationalStatus = "GC Construction",
                     OverallHealth = "Critical Blocker",

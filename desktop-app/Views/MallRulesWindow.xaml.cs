@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class MallRulesWindow : Window
     {

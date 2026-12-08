@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 006
+-- SiteLine Store Tracking Project: Migration 006
 -- File: db/migrations/006_app_users_auth.sql
 -- Description: Application Users Authentication & Security with Salt and Pepper
 -- ============================================================================

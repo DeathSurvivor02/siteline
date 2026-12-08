@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 008
+-- SiteLine Store Tracking Project: Migration 008
 -- File: db/migrations/008_collaborative_presence.sql
 -- Description: Google Docs-style real-time collaborator presence & live broadcasting
 -- ============================================================================

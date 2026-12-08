@@ -1,8 +1,8 @@
 using System;
 using System.Windows.Media;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Models
+namespace SiteLine.StoreDeploymentApp.Models
 {
     public class AuditLogEntry
     {

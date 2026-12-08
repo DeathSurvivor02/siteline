@@ -1,4 +1,4 @@
-namespace YMInc.StoreDeploymentApp.Models
+namespace SiteLine.StoreDeploymentApp.Models
 {
     public enum UserRole
     {

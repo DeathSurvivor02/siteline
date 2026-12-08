@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 004
+-- SiteLine Store Tracking Project: Migration 004
 -- File: db/migrations/004_indexes.sql
 -- Description: High-Performance Composite & Partial Indexes
 -- ============================================================================

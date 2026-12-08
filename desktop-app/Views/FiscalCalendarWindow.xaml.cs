@@ -5,10 +5,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class FiscalCalendarWindow : Window
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace YMInc.StoreDeploymentApp.Models
+namespace SiteLine.StoreDeploymentApp.Models
 {
     public class MallProperty
     {

@@ -1,6 +1,6 @@
 # CHANGELOG
 
-All notable changes to the YM Inc. Store Tracking & Deployment Software will be documented in this file.
+All notable changes to the SiteLine Store Tracking & Deployment Software will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Comprehensive documentation in `docs/` detailing architecture, security protocols, and operational playbooks.
 
 ### Changed
-- Standardized `desktop-app/YMInc.StoreDeploymentApp.csproj` to version `0.1.0-alpha`.
+- Standardized `desktop-app/SiteLine.StoreDeploymentApp.csproj` to version `0.1.0-alpha`.
 - Enhanced `AuthService.cs` and `DatabaseService.cs` to authenticate against Neon/PostgreSQL `app_users`.
 - Updated migration runners (`migrate.js`, `apply_migrations.ps1`, `apply_migrations.sh`) to automatically include authentication tables and seeds.
 
@@ -42,8 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.2] - 2026-10-19
 ### Added
-- Standardized store IDs to YM Inc. 6-series (US stores in 6000s).
-- US banner integration: Charlotte Russe (CR), rue21 (R21), and Mandee (M).
+- Standardized store IDs to SiteLine 6-series (US stores in 6000s).
+- US banner integration: Rosalind (RL), Avenue Nine (AN), and Meadow (MW).
 - Automated Excel roster importer and database sync tools.
 
 ## [0.0.1] - 2026-10-18

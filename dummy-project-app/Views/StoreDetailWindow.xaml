@@ -1,7 +1,7 @@
-<Window x:Class="YMInc.StoreDeploymentApp.Views.StoreDetailWindow"
+<Window x:Class="SiteLine.StoreDeploymentApp.Views.StoreDetailWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Store Engineering &amp; Deployment Record — YM Inc."
+        Title="Store Engineering &amp; Deployment Record — SiteLine"
         Height="820" Width="1060"
         MinHeight="720" MinWidth="920"
         WindowStartupLocation="CenterOwner"
@@ -20,7 +20,7 @@
         <Border Grid.Row="0" Background="#0F6CBD" Padding="14,0">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="YM Inc. Deployment Manager" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,10,0"/>
+                    <TextBlock Text="SiteLine Deployment Manager" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,10,0"/>
                     <TextBlock Text="|" Foreground="#7FBEF2" Margin="0,0,10,0"/>
                     <TextBlock Text="Store Engineering Specification" FontSize="12.5" Foreground="#EBF3FC"/>
                 </StackPanel>
@@ -49,7 +49,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Width="44" Height="44" Background="#EFF6FC" BorderBrush="#0F6CBD" BorderThickness="1" CornerRadius="2" Margin="0,0,14,0" VerticalAlignment="Center">
-                    <TextBlock x:Name="BannerCodeBadge" Text="CR" Foreground="#0F6CBD" FontFamily="{StaticResource MonoFont}" FontSize="15" FontWeight="Bold"
+                    <TextBlock x:Name="BannerCodeBadge" Text="RL" Foreground="#0F6CBD" FontFamily="{StaticResource MonoFont}" FontSize="15" FontWeight="Bold"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
 

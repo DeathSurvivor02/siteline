@@ -1,5 +1,5 @@
 /**
- * YM Inc. Store Tracking Project: Excel & CSV Store Roster Importer
+ * SiteLine Store Tracking Project: Excel & CSV Store Roster Importer
  * File: importer/import_store_roster.js
  * 
  * Usage:
@@ -134,16 +134,16 @@ function resolveBanner(rawBanner, bannerMap) {
   if (bannerMap.has(upper)) return bannerMap.get(upper);
 
   // Common aliases
-  if (upper.includes('RUE') || upper === 'RUE21' || upper === 'R21') return bannerMap.get('R21') || bannerMap.get('RUE21') || 12;
-  if (upper.includes('CHARLOTTE') || upper === 'CR') return bannerMap.get('CR') || bannerMap.get('CHARLOTTE RUSSE') || 11;
-  if (upper.includes('MANDEE') || upper === 'M') return bannerMap.get('M') || bannerMap.get('MANDEE') || 13;
-  if (upper.includes('PLANET') || upper === 'UP') return bannerMap.get('UP') || bannerMap.get('URBAN PLANET') || 1;
-  if (upper.includes('BLUENOTES') || upper === 'BN') return bannerMap.get('BN') || bannerMap.get('BLUENOTES') || 2;
-  if (upper.includes('SUZY') || upper === 'SS') return bannerMap.get('SS') || bannerMap.get('SUZY SHIER') || 3;
-  if (upper.includes('CHÂTEAU') || upper.includes('CHATEAU') || upper === 'LC') return bannerMap.get('LC') || bannerMap.get('LE CHÂTEAU') || 4;
-  if (upper.includes('FOREVER') || upper === 'F21') return bannerMap.get('F21') || bannerMap.get('FOREVER 21') || 6;
-  if (upper.includes('WEST') || upper === 'W49') return bannerMap.get('W49') || bannerMap.get('WEST 49') || 8;
-  if (upper.includes('SIRENS') || upper === 'SRN') return bannerMap.get('SRN') || bannerMap.get('SIRENS') || 5;
+  if (upper.includes('RUE') || upper === 'AVENUE NINE' || upper === 'AN') return bannerMap.get('AN') || bannerMap.get('AVENUE NINE') || 12;
+  if (upper.includes('CHARLOTTE') || upper === 'RL') return bannerMap.get('RL') || bannerMap.get('ROSALIND') || 11;
+  if (upper.includes('MEADOW') || upper === 'MW') return bannerMap.get('MW') || bannerMap.get('MEADOW') || 13;
+  if (upper.includes('PLANET') || upper === 'NPT') return bannerMap.get('NPT') || bannerMap.get('NORTHPOINT') || 1;
+  if (upper.includes('INDIGO GROVE') || upper === 'IG') return bannerMap.get('IG') || bannerMap.get('INDIGO GROVE') || 2;
+  if (upper.includes('SUZY') || upper === 'MV') return bannerMap.get('MV') || bannerMap.get('MAVEN & VALE') || 3;
+  if (upper.includes('CHÂTEAU') || upper.includes('CHATEAU') || upper === 'HL') return bannerMap.get('HL') || bannerMap.get('HOLLIS LANE') || 4;
+  if (upper.includes('FOREVER') || upper === 'BK') return bannerMap.get('BK') || bannerMap.get('BRIGHTKNOT') || 6;
+  if (upper.includes('WEST') || upper === 'KG') return bannerMap.get('KG') || bannerMap.get('KICKGRIND') || 8;
+  if (upper.includes('CORAL STREET') || upper === 'CST') return bannerMap.get('CST') || bannerMap.get('CORAL STREET') || 5;
 
   return 1;
 }
@@ -157,7 +157,7 @@ async function main() {
   }
 
   console.log(`==================================================================`);
-  console.log(`  YM Inc. Store Tracking - Automated Roster Ingestion Tool       `);
+  console.log(`  SiteLine Store Tracking - Automated Roster Ingestion Tool       `);
   console.log(`==================================================================`);
   console.log(`Reading file: ${filePath}`);
 
@@ -180,7 +180,7 @@ async function main() {
   console.log(`Discovered ${rows.length} store records in spreadsheet.`);
 
   // Connect to PostgreSQL
-  const connStr = process.env.DATABASE_URL || 'postgresql://ym_admin:ym_secure_password_2026@localhost:5432/ym_store_tracking';
+  const connStr = process.env.DATABASE_URL || 'postgresql://siteline_admin:siteline_secure_password_2026@localhost:5432/siteline_store_tracking';
   const isLocal = connStr.includes('localhost') || connStr.includes('127.0.0.1');
   const client = new Client({
     connectionString: connStr,
@@ -189,7 +189,7 @@ async function main() {
 
   try {
     await client.connect();
-    console.log(`Connected to PostgreSQL database: ym_store_tracking`);
+    console.log(`Connected to PostgreSQL database: siteline_store_tracking`);
 
     // Cache existing banners
     const bannersRes = await client.query('SELECT banner_id, banner_code, banner_name FROM banners');
@@ -207,9 +207,9 @@ async function main() {
       const storeNum = findValue(row, ['store_no', 'store_number', 'store_id', 'store', 'store#', 'unit']);
       if (!storeNum) continue;
 
-      const rawBanner = findValue(row, ['banner', 'banner_code', 'brand', 'chain', 'concept']) || 'UP';
+      const rawBanner = findValue(row, ['banner', 'banner_code', 'brand', 'chain', 'concept']) || 'NPT';
       const bannerId = resolveBanner(rawBanner, bannerMap);
-      const bannerName = bannerNameMap.get(bannerId) || 'YM Store';
+      const bannerName = bannerNameMap.get(bannerId) || 'SiteLine Store';
 
       const mall = findValue(row, ['mall', 'mall_name', 'shopping_center', 'property']) || '';
       let storeName = findValue(row, ['store_name', 'name', 'location_name', 'store_location']);

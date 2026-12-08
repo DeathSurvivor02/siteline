@@ -35,7 +35,7 @@ $rawVersion = $Version.TrimStart("v")
 Write-Host "==> Preparing version iteration: $tag (Raw: $rawVersion)" -ForegroundColor Cyan
 
 # 1. Update csproj Version
-$csprojPath = Join-Path $PSScriptRoot "..\desktop-app\YMInc.StoreDeploymentApp.csproj"
+$csprojPath = Join-Path $PSScriptRoot "..\desktop-app\SiteLine.StoreDeploymentApp.csproj"
 if (Test-Path $csprojPath) {
     Write-Host "Updating $csprojPath with version $rawVersion..." -ForegroundColor Yellow
     [xml]$xml = Get-Content $csprojPath

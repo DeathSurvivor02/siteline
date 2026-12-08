@@ -1,7 +1,7 @@
-# YM Inc. Store Deployment & Telecom Management Platform
+# SiteLine Store Deployment & Telecom Management Platform
 ## Milestone 4: Business Readiness, Infrastructure Sizing & Strategic Implementation Roadmap
 
-**Document Reference:** `YM-STRAT-M4-2026-V1`  
+**Document Reference:** `SiteLine-STRAT-M4-2026-V1`  
 **Milestone Target:** M4 — Business Readiness & Implementation Strategy  
 **Audience:** C-Suite Executive Leadership (CEO/COO/CIO), VP of Real Estate & Construction, VP of Retail Operations, IT Engineering, Field Operations  
 **Scope:** 376 Retail Stores across 13 Apparel Banners (Canada & United States)  
@@ -57,9 +57,9 @@
 
 ### 1.1 Enterprise Context & Strategic Vision
 
-YM Inc. is a leading multi-banner retail fashion conglomerate operating **376 retail stores** across **13 commercial apparel banners** throughout Canada and the United States:
-- **Canadian Operating Fleet (230 Stores across 10 Banners):** Urban Planet (UP), Bluenotes (BN), Sirens (SS), Suzy Shier (LC), Stitches (SRN), Forever 21 Canada (F21), Urban Kids (UK), West 49 (W49), Stone Ridge (STN), and Urban Behavior (UB).
-- **United States Operating Fleet (146 Stores across 3 Banners):** Charlotte Russe (CR), rue21 (R21), and Mandee (M).
+SiteLine is a leading multi-banner retail fashion conglomerate operating **376 retail stores** across **13 commercial apparel banners** throughout Canada and the United States:
+- **Canadian Operating Fleet (230 Stores across 10 Banners):** Northpoint (NPT), Indigo Grove (IG), Coral Street (MV), Maven & Vale (HL), Basics Co (CST), Brightknot Canada (BK), Little Thread (LT), Kickgrind (KG), Stone Ridge (BSC), and Citywalk (CW).
+- **United States Operating Fleet (146 Stores across 3 Banners):** Rosalind (RL), Avenue Nine (AN), and Meadow (MW).
 
 The organization manages continuous, multi-million-dollar retail capital deployment cycles involving new store grand openings, brand banner conversions, store relocations, down-sizing/right-sizing renovations, and end-of-lease decommissions. Each capital project requires complex synchronization across:
 1. **Low-Voltage Structured Cabling:** Rigid enforcement of Cat6 Plenum (CMP) cabling specifications, 24- to 48-drop termination schedules to open MDF racks, and 100% verification via Fluke DSX CableAnalyzer certification.
@@ -74,7 +74,7 @@ While Milestones 1, 2, and 3 conducted an exhaustive forensic codebase audit, de
 
 ### 1.2 Business Readiness Assessment Scorecard
 
-A forensic readiness evaluation across YM Inc.’s corporate departments reveals the delta between current operational capabilities and the target SaaS/Desktop operating model:
+A forensic readiness evaluation across SiteLine’s corporate departments reveals the delta between current operational capabilities and the target SaaS/Desktop operating model:
 
 | Operational Domain | Current Readiness | Target State Requirement | Gap / Primary Deficiency | Readiness Grade | Remediation Strategy & Priority |
 | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -90,7 +90,7 @@ A forensic readiness evaluation across YM Inc.’s corporate departments reveals
 
 ### 1.3 Cross-Functional Implementation Governance
 
-To coordinate the transition across 376 stores, YM Inc. establishes an Executive Steering Committee and four specialized working groups:
+To coordinate the transition across 376 stores, SiteLine establishes an Executive Steering Committee and four specialized working groups:
 
 ```
                             ┌──────────────────────────────────────────────┐
@@ -170,7 +170,7 @@ Neon measures compute capacity in **Compute Units (CU)**, where $1 \text{ CU} = 
    - **Workload Isolation:** Dedicated entirely to high-volume reporting queries, analytical views (`v_store_lifecycle_status`, `v_circuit_readiness_tracker`, `v_weekly_store_performance`), and executive dashboard aggregation. Shields the primary write transaction engine from heavy reporting locks.
 3. **24/7 Baseline Compute & Night Construction Alignment (Zero Cold Starts):**
    - **Mall Night Construction Shift Reality:** In enclosed shopping malls across North America, physical low-voltage cabling pulls, ceiling deck tie-wire hammer drilling, and electrical power pole connections are legally barred during shopping hours and **must execute during overnight construction windows (22:30 to 06:00 local time)**.
-   - **Multi-Time-Zone Operational Span:** YM Inc.'s 376 stores span four major North American time zones (Newfoundland/Eastern to Pacific). When it is 23:00 EST, it is only 20:00 PST (active retail trading at Metropolis at Metrotown in Vancouver). Pacific time zone night shifts begin at 22:30 PST (01:30 EST) and terminate at 06:00 PST (09:00 EST).
+   - **Multi-Time-Zone Operational Span:** SiteLine's 376 stores span four major North American time zones (Newfoundland/Eastern to Pacific). When it is 23:00 EST, it is only 20:00 PST (active retail trading at Metropolis at Metrotown in Vancouver). Pacific time zone night shifts begin at 22:30 PST (01:30 EST) and terminate at 06:00 PST (09:00 EST).
    - **Elimination of Overnight Scale-to-Zero During Deployment Waves:** Permitting Neon compute to scale to zero overnight between 23:00 and 06:00 EST would cause repeated 3–8 second cold-start delays, connection timeouts, and mobile sync failures for electricians, cabling trades, and field specialists submitting milestone sign-offs and Fluke `.FLW` datasets throughout the night.
    - **Autoscaling Policy:** During active rollout phases, the primary compute endpoint maintains a **warm baseline of 0.25 CU minimum 24/7/365** (never suspended). The synthetic keep-alive background worker executes `SELECT 1;` every 10 minutes continuously around the clock. Compute dynamically scales between 0.25 CU (overnight baseline) and 4.0 CU (peak morning fleet sync).
    - **Mathematical Cost Alignment:** This 24/7 policy precisely matches the financial model in Section 2.4: $(0.25 \text{ CU} \times 7\text{h night}) + (0.75 \text{ CU avg} \times 17\text{h day}) = 14.5 \text{ CU-hrs/day} \times 30 = 435 \text{ CU-hrs/mo} \times \$0.16 = \$69.60\text{/month}$. Continuous 24/7 availability is delivered with zero cost inflation.
@@ -273,15 +273,15 @@ The audited practice of distributing database connection strings, elevated crede
 
 #### Cryptographic Remediation Standards & Azure Key Vault Secret Migration Path:
 1. **Elimination of Compiled Pepper (`DEF-007`) & Azure Key Vault Production Path:**
-   - **Vault Provisioning:** A dedicated, geo-redundant Azure Key Vault instance (`ym-kv-prod.vault.azure.net`) is provisioned within the Canadian Central region with soft-delete and purge protection enabled.
-   - **Secret Allocation:** The cryptographic pepper is generated as a cryptographically random 64-character high-entropy alphanumeric string and stored in Key Vault secret `ym-kv-prod/secrets/password-pepper`.
+   - **Vault Provisioning:** A dedicated, geo-redundant Azure Key Vault instance (`siteline-kv-prod.vault.azure.net`) is provisioned within the Canadian Central region with soft-delete and purge protection enabled.
+   - **Secret Allocation:** The cryptographic pepper is generated as a cryptographically random 64-character high-entropy alphanumeric string and stored in Key Vault secret `siteline-kv-prod/secrets/password-pepper`.
    - **Runtime Injection:** The API Gateway container retrieves the pepper during container boot via Azure Managed Identity (`DefaultAzureCredential`), injecting it strictly into process-isolated memory (`IConfiguration["PASSWORD_PEPPER"]`). Zero plaintext secrets exist in environment `.env` files or compiled desktop assemblies.
    - **Database Hash Migration & Re-Keying Strategy (`007_rekey_legacy_passwords.sql`):**  
      To eliminate reliance on the leaked fallback pepper without locking out legitimate users, the schema is upgraded via migration `007_rekey_legacy_passwords.sql`:
      ```sql
      -- db/migrations/007_rekey_legacy_passwords.sql
      -- ============================================================================
-     -- YM Inc. Store Tracking Project: Migration 007 - Legacy Password Rekeying & Dual-Pepper Schema
+     -- SiteLine Store Tracking Project: Migration 007 - Legacy Password Rekeying & Dual-Pepper Schema
      -- ============================================================================
      ALTER TABLE app_users 
          ADD COLUMN IF NOT EXISTS force_password_reset BOOLEAN NOT NULL DEFAULT FALSE,
@@ -308,12 +308,12 @@ The audited practice of distributing database connection strings, elevated crede
      END $$;
      ```
    - **Dual-Pepper Verification Protocol (Zero User Lockout Guarantee):**  
-     To prevent operational lockout when rotating to Azure Key Vault pepper (`ym-kv-prod/secrets/password-pepper-v2`), the authentication service executes a deterministic dual-pepper verification:
+     To prevent operational lockout when rotating to Azure Key Vault pepper (`siteline-kv-prod/secrets/password-pepper-v2`), the authentication service executes a deterministic dual-pepper verification:
      1. **Primary Check (Azure Key Vault Pepper v2):** Compute PBKDF2-HMAC-SHA256 (100,000 iterations, 32-byte salt) with Key Vault pepper. If equal to `password_hash`, authentication succeeds immediately.
-     2. **Fallback Check (Legacy Pepper v1):** If primary check fails and `pepper_version == 1` (or `legacy_password_hash` is present), verify credentials against the legacy fallback pepper (`YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5`).
+     2. **Fallback Check (Legacy Pepper v1):** If primary check fails and `pepper_version == 1` (or `legacy_password_hash` is present), verify credentials against the legacy fallback pepper (`SITELINE_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5`).
      3. **Transparent Auto-Rekeying:** If legacy check matches, the user's password is verified. The service immediately derives a new 32-byte cryptographic salt, re-hashes the password using the Azure Key Vault Master Pepper (v2), updates `app_users` (`password_hash = new_hash`, `password_salt = new_salt`, `pepper_version = 2`, `force_password_reset = FALSE`, `legacy_password_hash = NULL`, `password_last_rekeyed_at = NOW()`), and issues the session. This guarantees **100% zero user lockout** while systematically eliminating legacy peppers.
    - **Hardening `ResetPasswordWindow.xaml.cs` & SSPR Workflow:**  
-     Unauthenticated direct password overwrites are strictly barred. Password resets require Microsoft Entra ID Self-Service Password Reset (SSPR) or an out-of-band email verification challenge. The server dispatches a 6-digit cryptographic OTP token (`password_reset_token`, 15-minute expiration) to the user's verified corporate email (`@yminc.ca` / `@yminc.com`). The client interface requires input of the username, verification OTP, and a new password conforming to NIST SP 800-63B ($\ge 12$ characters, complexity rules, and breach dictionary validation).
+     Unauthenticated direct password overwrites are strictly barred. Password resets require Microsoft Entra ID Self-Service Password Reset (SSPR) or an out-of-band email verification challenge. The server dispatches a 6-digit cryptographic OTP token (`password_reset_token`, 15-minute expiration) to the user's verified corporate email (`@siteline.example` / `@siteline.example`). The client interface requires input of the username, verification OTP, and a new password conforming to NIST SP 800-63B ($\ge 12$ characters, complexity rules, and breach dictionary validation).
    - **Complete Entra ID Cutover:** On Day 1 of Phase 1, all corporate identities (PM, PA, Field Specialists, Regional DMs) are migrated to Microsoft Entra ID OIDC/PKCE. Local password authentication in `app_users` is deprecated, retained solely for short-lived (8-hour TTL) external contractor provisioning tokens.
 2. **Workstation Credential Hygiene:** The desktop client communicates exclusively with the API Gateway via HTTPS (TLS 1.3). No database ports (5432) are open to client workstations, and no connection strings exist on client hard drives.
 3. **Local Token Security (DPAPI):** User authentication tokens issued by Entra ID are cached locally using the Windows Data Protection API (`System.Security.Cryptography.ProtectedData`), encrypted with `DataProtectionScope.CurrentUser`. A stolen user profile cannot be decrypted on a different physical workstation, and the offline cache permits up to 72 hours of disconnected operation in mall basements.
@@ -426,7 +426,7 @@ Permissions are enforced via ASP.NET Core Policy-Based Authorization handlers an
 
 1. **Policy: `RequireStoreOnboarding`**
    - **Allowed Roles:** `Role.ProjectManager`, `Role.ProjectAdministrator`, `Role.GlobalAdmin`.
-   - **Enforcement:** Validates that new store numbers conform to corporate banner conventions (e.g., Urban Planet 1000-series, Bluenotes 2000-series, Charlotte Russe 8000-series).
+   - **Enforcement:** Validates that new store numbers conform to corporate banner conventions (e.g., Northpoint 1000-series, Indigo Grove 2000-series, Rosalind 8000-series).
 2. **Policy: `RequireTechnicalTrackSignoff`**
    - **Scope:** Power Poles (`RequirePowerPoleSignoff`), Cabling (`RequireCablingSignoff`), Telecom (`RequireTelecomSignoff`).
    - **Enforcement:** Restricts milestone status transitions (`In Progress` $\rightarrow$ `Certified & Passed`) exclusively to authenticated Specialists (PS1–PS4) and PMs.
@@ -511,7 +511,7 @@ Retail spaces leased in institutional retail properties (managed by Cadillac Fai
      * Commercial Automobile Liability ($2,000,000 combined single limit for all owned, non-owned, and hired vehicles).
      * Umbrella / Excess Liability ($5,000,000 to $10,000,000 providing follow-form coverage over underlying CGL and Auto policies).
 2. **Step 2: Broker Dispatch & Certificate Request (T-21 Days):**
-   - The PA triggers an automated COI request from the SaaS portal directly to YM Inc.’s corporate insurance broker (Marsh, Aon, Willis Towers Watson).
+   - The PA triggers an automated COI request from the SaaS portal directly to SiteLine’s corporate insurance broker (Marsh, Aon, Willis Towers Watson).
    - The request transmits exact legal entities for:
      - **Certificate Holder:** Landlord Corporate Legal Name & Specific Mall Property Office Address.
      - **Additional Insured Endorsements:** Explicitly naming the REIT asset owner, managing agent, indenture trustees, and ground landlords across North America's major REIT portfolios:
@@ -585,7 +585,7 @@ Delivering bulk infrastructure materials—including 10- to 12-foot Wiremold 25D
 
 ### 4.4 NRF 4-5-4 Retail Calendar Holiday Shopping Blackout Freeze Protocols
 
-The retail industry generates up to 40% of its annual operating income during Q4. YM Inc. enforces an absolute deployment freeze during high-volume peak shopping windows to eliminate the risk of network outages, POS terminal disruption, or physical store hazards.
+The retail industry generates up to 40% of its annual operating income during Q4. SiteLine enforces an absolute deployment freeze during high-volume peak shopping windows to eliminate the risk of network outages, POS terminal disruption, or physical store hazards.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -674,7 +674,7 @@ The fleetwide implementation spans **16 weeks**, structured into three progressi
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                      YM INC. FLEETWIDE IMPLEMENTATION ROADMAP                          │
+│                      SITELINE FLEETWIDE IMPLEMENTATION ROADMAP                          │
 │                                                                                        │
 │  WEEKS 1 - 4            WEEKS 5 - 8                 WEEKS 9 - 14          WEEKS 15 - 16│
 │ ┌────────────────┐     ┌──────────────────────┐    ┌─────────────────┐   ┌────────────┐│
@@ -704,7 +704,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │                          PHASE 1 PILOT FLAGSHIP & DIVERSE SITES                        │
 │                                                                                        │
 │  1. TORONTO EATON CENTRE (Store #1001)   │  2. METROPOLIS AT METROTOWN (Store #1002)   │
-│  • Brand: Urban Planet Flagship          │  • Brand: Bluenotes Flagship                │
+│  • Brand: Northpoint Flagship          │  • Brand: Indigo Grove Flagship                │
 │  • Territory: Ontario / GTA (CA East)    │  • Territory: British Columbia (CA West)    │
 │  • Landlord: Cadillac Fairview ($10M COI)│  • Landlord: Ivanhoé Cambridge ($5M COI)    │
 │  • Physical: Standard 2x2 Acoustic Drop  │  • Physical: 18-ft Exposed Deck / High Truss│
@@ -712,7 +712,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │  • Secondary Telecom: Rogers 5G Wireless │  • Secondary Telecom: Bell LTE Wireless     │
 │ ─────────────────────────────────────────┼──────────────────────────────────────────── │
 │  3. SAWGRASS MILLS (Store #1003)         │  4. ROOSEVELT FIELD MALL (Store #1004)      │
-│  • Brand: Charlotte Russe Superstore     │  • Brand: rue21 Mega-Store                  │
+│  • Brand: Rosalind Superstore     │  • Brand: Avenue Nine Mega-Store                  │
 │  • Territory: Florida (US South)         │  • Territory: New York (US Northeast)       │
 │  • Landlord: Simon Property Group ($10M) │  • Landlord: Simon Property Group ($10M)    │
 │  • Physical: High-humidity floor feeds   │  • Physical: Multi-level mall basement riser│
@@ -720,7 +720,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │  • Secondary Telecom: AT&T Enterprise 5G │  • Secondary Telecom: Verizon Wireless 5G   │
 │ ─────────────────────────────────────────┼──────────────────────────────────────────── │
 │  5. SQUARE ONE SHOPPING (Store #1005)    │  6. RUE SAINTE-CATHERINE (Store #1006)      │
-│  • Brand: West 49 Flagship               │  • Brand: Sirens Flagship                   │
+│  • Brand: Kickgrind Flagship               │  • Brand: Coral Street Flagship                   │
 │  • Territory: Mississauga / GTA (CA East)│  • Territory: Montreal (Quebec / East)      │
 │  • Landlord: Oxford Properties ($10M COI)│  • Landlord: Streetfront Urban Heritage     │
 │  • Physical: Dual Power Pole Cash Wrap   │  • Physical: Historic Masonry / Core Drill  │
@@ -728,7 +728,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │  • Secondary Telecom: Bell LTE Wireless  │  • Secondary Telecom: Telus LTE Wireless    │
 │ ─────────────────────────────────────────┼──────────────────────────────────────────── │
 │  7. WEST EDMONTON MALL (Store #1007)     │  8. YORKDALE SHOPPING CENTRE (Store #1008)  │
-│  • Brand: Urban Planet Mega-Store        │  • Brand: Suzy Shier Flagship               │
+│  • Brand: Northpoint Mega-Store        │  • Brand: Maven & Vale Flagship               │
 │  • Territory: Alberta (CA West)          │  • Territory: Toronto / GTA (CA East)       │
 │  • Landlord: Triple Five Group ($10M COI)│  • Landlord: Oxford Properties ($10M COI)   │
 │  • Physical: High Open Truss / AP Array  │  • Physical: Perimeter Acoustic Drop Ceiling│
@@ -736,7 +736,7 @@ Phase 1 deploys the modernized desktop app, API gateway, and Neon database to **
 │  • Secondary Telecom: Rogers 5G Wireless │  • Secondary Telecom: Rogers 5G Wireless    │
 │ ─────────────────────────────────────────┼──────────────────────────────────────────── │
 │  9. HALIFAX SHOPPING CENTRE (Store #1009)│ 10. CF CHINOOK CENTRE (Store #1010)         │
-│  • Brand: Stitches Regional Superstore   │  • Brand: Urban Kids Flagship               │
+│  • Brand: Basics Co Regional Superstore   │  • Brand: Little Thread Flagship               │
 │  • Territory: Nova Scotia (Atlantic East)│  • Territory: Calgary / Alberta (CA West)   │
 │  • Landlord: Cushman & Wakefield ($5M)   │  • Landlord: Cadillac Fairview ($10M COI)   │
 │  • Physical: Concourse Low-Voltage Riser │  • Physical: Acoustic Tile / Cash Wrap Drop │
@@ -1022,7 +1022,7 @@ The engineering backlog is structured into three execution phases aligned with b
   I want the desktop app to read and write to a local SQLite cache,
   So that I can document site surveys and cabling tests without crashing or losing data.
 - **Acceptance Criteria:**
-  - [x] Embed `Microsoft.Data.Sqlite` in `desktop-app/` creating `ym_local_cache.db` in `%LocalAppData%`.
+  - [x] Embed `Microsoft.Data.Sqlite` in `desktop-app/` creating `siteline_local_cache.db` in `%LocalAppData%`.
   - [x] Wrap remote network queries in Polly v8 pipeline: 3 retries with exponential backoff and circuit breaker.
   - [x] Outbox queue records offline mutations with timestamps and UUIDs, automatically replaying upon network restoration.
 
@@ -1182,7 +1182,7 @@ Executing the 126 Story Point backlog requires a dedicated cross-functional engi
 ### Client Application & Field Hardware Readiness:
 - [ ] Desktop client compiled for `net10.0-windows` with Release optimizations and Code Signing Certificate.
 - [ ] ClickOnce / Microsoft Intune deployment package staged for enterprise workstation distribution.
-- [ ] Local SQLite cache database creation verified in `%LocalAppData%\YMInc\Cache`.
+- [ ] Local SQLite cache database creation verified in `%LocalAppData%\SiteLine\Cache`.
 - [ ] Field Fluke DSX-8000 CableAnalyzers calibrated with latest LinkWare firmware.
 - [ ] Pre-provisioned secondary USB LTE dongles staged in locked telco cabinets across all 376 stores with pre-wired external LMR-400 antenna leads (<15 min failover).
 - [ ] 10 regional hub emergency go-bags (`CP-EMERG-KIT-5G`) staged across 10 strategic depots for rapid hardware replacement.
@@ -1260,10 +1260,10 @@ If an unrecoverable failure occurs during the T-0 deployment window that cannot 
 
 ## 8. Conclusion & Strategic Next Steps
 
-The YM Inc. Store Deployment & Telecom Management platform is positioned to transition from an operational liability characterized by architectural debt and direct database coupling into an industry-leading, enterprise-grade retail capital management system. 
+The SiteLine Store Deployment & Telecom Management platform is positioned to transition from an operational liability characterized by architectural debt and direct database coupling into an industry-leading, enterprise-grade retail capital management system. 
 
 By executing this strategic implementation roadmap:
 1. **IT Hosting & Data Security:** Serverless Neon PostgreSQL, PgBouncer pooling, and Azure Key Vault eliminate database connection exhaustion, protect sensitive retail infrastructure data, and deliver high availability at a modest **$577.10/month TCO**.
 2. **Enterprise Governance:** A rigorous 8-role RBAC matrix, separation of duties, and four-eyes approval gateways guarantee compliance, eliminate contractor fraud, and ensure zero unverified milestone sign-offs.
 3. **Operational Discipline:** Comprehensive SOPs for $5M–$10M landlord COIs, night work windows, and NRF 4-5-4 retail holiday blackout freezes eliminate mall stop-work orders and protect peak holiday retail revenues.
-4. **Actionable Delivery:** A disciplined 16-week phased rollout (Pilot $\rightarrow$ Regional $\rightarrow$ Fleetwide) guided by a prioritized 126 Story Point engineering backlog delivers immediate defect remediation while building a resilient, offline-first hybrid cloud future for YM Inc.'s 376 retail stores.
+4. **Actionable Delivery:** A disciplined 16-week phased rollout (Pilot $\rightarrow$ Regional $\rightarrow$ Fleetwide) guided by a prioritized 126 Story Point engineering backlog delivers immediate defect remediation while building a resilient, offline-first hybrid cloud future for SiteLine's 376 retail stores.

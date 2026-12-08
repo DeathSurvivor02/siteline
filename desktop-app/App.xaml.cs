@@ -3,7 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 
-namespace YMInc.StoreDeploymentApp;
+namespace SiteLine.StoreDeploymentApp;
 
 /// <summary>
 /// Interaction logic for App.xaml
@@ -57,7 +57,7 @@ public partial class App : Application
 
         MessageBox.Show(
             $"An unexpected application error occurred:\n\n{e.Exception.Message}\n\n{e.Exception.InnerException?.Message}",
-            "YM Inc. Store Rollout Manager",
+            "SiteLine Store Rollout Manager",
             MessageBoxButton.OK,
             MessageBoxImage.Warning);
         e.Handled = true;

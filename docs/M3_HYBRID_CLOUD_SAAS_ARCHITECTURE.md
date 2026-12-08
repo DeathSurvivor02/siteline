@@ -1,9 +1,9 @@
 # Hybrid Cloud SaaS Architecture Design Specification
-## YM Inc. Store Deployment & Telecom Management Platform
+## SiteLine Store Deployment & Telecom Management Platform
 
-**Document Identifier:** `YM-ARCH-M3-2026-V1`  
+**Document Identifier:** `SiteLine-ARCH-M3-2026-V1`  
 **Milestone:** M3 — Hybrid Cloud SaaS Architecture Design  
-**Author:** YM Inc. Enterprise Cloud Architecture Team  
+**Author:** SiteLine Enterprise Cloud Architecture Team  
 **Date:** October 2026  
 **Status:** Approved Technical Architecture Blueprint  
 **Target Systems:** .NET 10 WPF Desktop Application, Next.js 15 Corporate Management Portal, Neon Serverless PostgreSQL, Microsoft Entra ID (Azure AD), Cloudflare Enterprise Edge  
@@ -12,7 +12,7 @@
 
 ## Executive Summary & System Vision
 
-YM Inc. operates a multi-brand retail apparel enterprise comprising 376 retail stores across 13 distinct brand banners (including Charlotte Russe, Bluenotes, rue21, Urban Planet, Suzy Shier, and West 49) spanning Canada and the United States. Managing continuous capital store deployments, Cat6 plenum structured cabling, Wiremold 25DTP-4 dual-channel power poles, carrier dual-WAN telecom turn-ups (Fiber DIA + 5G/LTE failover), institutional landlord compliance mandates, and NRF 4-5-4 retail calendar blackouts requires an enterprise-grade, highly available, distributed cloud architecture.
+SiteLine operates a multi-brand retail apparel enterprise comprising 376 retail stores across 13 distinct brand banners (including Rosalind, Indigo Grove, Avenue Nine, Northpoint, Maven & Vale, and Kickgrind) spanning Canada and the United States. Managing continuous capital store deployments, Cat6 plenum structured cabling, Wiremold 25DTP-4 dual-channel power poles, carrier dual-WAN telecom turn-ups (Fiber DIA + 5G/LTE failover), institutional landlord compliance mandates, and NRF 4-5-4 retail calendar blackouts requires an enterprise-grade, highly available, distributed cloud architecture.
 
 The existing deployment infrastructure operates as an on-premise, two-tier architecture where .NET 10 WPF desktop clients establish direct, unpooled TCP connections to PostgreSQL 16 over port 5432 using elevated static database credentials stored in client-side `.env` files. Furthermore, critical operational records—such as daily calendar work orders, editor presence leases, and change audit histories—reside in disconnected local JSON files on individual operator workstations. This causes severe data loss, concurrent write collisions, zero visibility for executive leadership, and complete failure during offline field engineering.
 
@@ -185,7 +185,7 @@ Neon provides an integrated PgBouncer pooler that mediates client connections to
 #### 24/7 Warm Baseline Autoscaling & Elimination of Scale-to-Zero
 Neon decouples compute (stateless CPU/RAM nodes) from storage (persistent cloud object storage):
 1. **Dynamic Autoscaling:** Compute nodes scale dynamically between **0.25 Compute Units (CU)** (0.25 vCPU, 1 GB RAM) during off-peak hours and **4.0 CU** (4 vCPU, 16 GB RAM) during peak retail morning operational turn-up windows.
-2. **Elimination of Overnight Scale-to-Zero:** In retail store deployment, enclosed shopping centers legally prohibit acoustic noise and core drilling during daytime trading hours (10:00–21:00), forcing 100% of structured cabling, power pole anchoring, and electrical work into nocturnal windows (**22:30 to 06:00 local time**). Because YM Inc.'s 376 retail stores span four North American time zones (Eastern, Central, Mountain, Pacific), active night shifts operate continuously across the fleet from 22:30 EST to 09:00 EST (06:00 PST). Permitting Neon compute to scale to zero overnight between 23:00 and 06:00 EST would cause repeated 3–8 second cold-start latency spikes, connection timeouts, and mobile sync failures for electricians and field specialists uploading Fluke `.FLW` datasets and certifying milestones throughout the night.
+2. **Elimination of Overnight Scale-to-Zero:** In retail store deployment, enclosed shopping centers legally prohibit acoustic noise and core drilling during daytime trading hours (10:00–21:00), forcing 100% of structured cabling, power pole anchoring, and electrical work into nocturnal windows (**22:30 to 06:00 local time**). Because SiteLine's 376 retail stores span four North American time zones (Eastern, Central, Mountain, Pacific), active night shifts operate continuously across the fleet from 22:30 EST to 09:00 EST (06:00 PST). Permitting Neon compute to scale to zero overnight between 23:00 and 06:00 EST would cause repeated 3–8 second cold-start latency spikes, connection timeouts, and mobile sync failures for electricians and field specialists uploading Fluke `.FLW` datasets and certifying milestones throughout the night.
 3. **Continuous 24/7 Warm Baseline (0.25 CU Minimum):** The production compute endpoint is configured with a **24/7 warm baseline of at least 0.25 CU minimum** ($0.16/CU-hour $\times$ 435 CU-hours/month = **$69.60/month**, matching the M4 financial model). To guarantee the node is never suspended, a lightweight background timer within the API Gateway executes a synthetic keep-alive query (`SELECT 1;`) every 10 minutes continuously around the clock, guaranteeing sub-millisecond query response for both daytime retail planners and nocturnal field trades.
 4. **Read Replica Routing:** A dedicated read replica compute node is provisioned to serve read-only analytical workloads (`v_store_lifecycle_status`, `v_circuit_readiness_tracker`, `v_weekly_store_performance`) and C-suite reporting queries. The API Gateway utilizes an `IDbContextFactory` or Npgsql data source splitting reads to the replica and writes to the primary, isolating operational transactions from heavy reporting scans.
 
@@ -199,9 +199,9 @@ Neon’s storage engine enables instant, copy-on-write branching without duplica
 
 ### 1.3 Multi-Tenant Tenant Isolation Model
 
-YM Inc. operates a federated corporate structure consisting of 13 commercial apparel banners, grouped across two sovereign corporate operating subsidiaries:
-1. **YM Inc. Canada (Retail Banner Portfolio):** Urban Planet (UP), Bluenotes (BN), Suzy Shier (SS), Stitches (STN), West 49 (W49), Sirens (SRN), Urban Kids (UK), Forever 21 Canada (F21), Urban Behavior (UB).
-2. **YM Inc. USA (Retail Banner Portfolio):** Charlotte Russe (CR), rue21 (R21), Mandee (M).
+SiteLine operates a federated corporate structure consisting of 13 commercial apparel banners, grouped across two sovereign corporate operating subsidiaries:
+1. **SiteLine Canada (Retail Banner Portfolio):** Northpoint (NPT), Indigo Grove (IG), Maven & Vale (MV), Basics Co (BSC), Kickgrind (KG), Coral Street (CST), Little Thread (LT), Brightknot Canada (BK), Citywalk (CW).
+2. **SiteLine USA (Retail Banner Portfolio):** Rosalind (RL), Avenue Nine (AN), Meadow (MW).
 
 #### Isolation Architecture Analysis: RLS vs. Schema Isolation vs. Database-per-Tenant
 
@@ -227,8 +227,8 @@ YM Inc. operates a federated corporate structure consisting of 13 commercial app
 +------------------------------------+--------------------------+----------------------------------+
 ```
 
-#### The YM Inc. Hybrid Isolation Blueprint
-YM Inc. implements a **Hybrid Tenant Isolation Architecture**:
+#### The SiteLine Hybrid Isolation Blueprint
+SiteLine implements a **Hybrid Tenant Isolation Architecture**:
 1. **Row-Level Security (RLS) for Banner & Subsidiary Portfolios:** All core operational tables (`stores`, `circuit_details`, `cabling_operations`, `power_poles`, `site_surveys`, `weekly_store_sales`) reside in the public schema with mandatory tenant discriminator columns (`tenant_id UUID`, `banner_id SMALLINT`). Row-level security policies enforce that store managers and district specialists can only query and mutate stores assigned to their banner jurisdictions, while C-suite executives and lead Project Managers possess fleetwide bypass visibility.
 2. **Dedicated Schema Sandbox for External Contractors:** External low-voltage cabling vendors (Granite, Black Box) and general contractors are isolated to a restricted schema (`contractor_sandbox`) utilizing PostgreSQL database views and updatable foreign tables. They have zero direct access to financial sales facts, leasing terms, or landlord rent figures.
 
@@ -250,7 +250,7 @@ ALTER TABLE site_surveys ENABLE ROW LEVEL SECURITY;
 -- 2. Add tenant and subsidiary identifiers
 ALTER TABLE stores 
     ADD COLUMN IF NOT EXISTS tenant_id UUID NOT NULL DEFAULT 'a0000000-0000-0000-0000-000000000001',
-    ADD COLUMN IF NOT EXISTS subsidiary_code VARCHAR(10) NOT NULL DEFAULT 'YM_CANADA';
+    ADD COLUMN IF NOT EXISTS subsidiary_code VARCHAR(10) NOT NULL DEFAULT 'SITELINE_CANADA';
 
 -- Create composite index for high-speed tenant lookups
 CREATE INDEX IF NOT EXISTS idx_stores_tenant_banner 
@@ -410,7 +410,7 @@ CREATE TABLE audit_logs_2027_q1 PARTITION OF system_audit_logs
     FOR VALUES FROM ('2027-01-01 00:00:00+00') TO ('2027-04-01 00:00:00+00');
 
 -- Revoke mutation rights from standard application roles
-REVOKE UPDATE, DELETE, TRUNCATE ON system_audit_logs FROM PUBLIC, ym_admin, ym_app_user;
+REVOKE UPDATE, DELETE, TRUNCATE ON system_audit_logs FROM PUBLIC, siteline_admin, siteline_app_user;
 
 -- Automated CDC Trigger Function
 CREATE OR REPLACE FUNCTION fn_audit_log_capture()
@@ -508,12 +508,12 @@ CREATE TRIGGER trg_audit_circuits
 
 ### 2.1 Microsoft Entra ID (Azure AD) Integration & Federation
 
-To meet institutional enterprise security governance and eliminate compiled plaintext user lists (`AuthService.cs:23-31`) and hardcoded fallback peppers (`PasswordSecurityService.cs:19`), YM Inc. standardizes on **Microsoft Entra ID (Azure AD)** as the primary corporate Identity Provider (IdP).
+To meet institutional enterprise security governance and eliminate compiled plaintext user lists (`AuthService.cs:23-31`) and hardcoded fallback peppers (`PasswordSecurityService.cs:19`), SiteLine standardizes on **Microsoft Entra ID (Azure AD)** as the primary corporate Identity Provider (IdP).
 
 ```
                       +---------------------------------------------------------+
                       |         Microsoft Entra ID (Azure AD) Tenant            |
-                      |         Tenant ID: yminc.onmicrosoft.com                |
+                      |         Tenant ID: siteline.onmicrosoft.com                |
                       +----------------------------+----------------------------+
                                                    |
                      +-----------------------------+-----------------------------+
@@ -531,15 +531,15 @@ To meet institutional enterprise security governance and eliminate compiled plai
                                                     ▼
                              +----------------------------------------------+
                              |   Enterprise App Registrations (Azure AD)    |
-                             |   1. YMInc-Desktop-Client (Public / PKCE)    |
-                             |   2. YMInc-Web-Portal (Confidential / OIDC)  |
-                             |   3. YMInc-Core-API (Resource Server)        |
+                             |   1. SiteLine-Desktop-Client (Public / PKCE)    |
+                             |   2. SiteLine-Web-Portal (Confidential / OIDC)  |
+                             |   3. SiteLine-Core-API (Resource Server)        |
                              +----------------------------------------------+
 ```
 
 1. **Protocol Standards:** OpenID Connect (OIDC) core 1.0 combined with OAuth 2.0 authorization framework.
-2. **Federation with Vendor Directories:** Third-party cabling contractors (Granite Telecommunications, Black Box) and electrical inspectors authenticate using their native corporate credentials via SAML 2.0 Identity Federation, preventing YM Inc. administrators from having to manually manage lifecycle provisioning for hundreds of external field technicians.
-3. **Multi-Domain Support:** Seamless single-sign-on across Canadian corporate email domains (`@yminc.ca`) and US corporate subsidiaries (`@yminc.com` for Charlotte Russe / rue21).
+2. **Federation with Vendor Directories:** Third-party cabling contractors (Granite Telecommunications, Black Box) and electrical inspectors authenticate using their native corporate credentials via SAML 2.0 Identity Federation, preventing SiteLine administrators from having to manually manage lifecycle provisioning for hundreds of external field technicians.
+3. **Multi-Domain Support:** Seamless single-sign-on across Canadian corporate email domains (`@siteline.example`) and US corporate subsidiaries (`@siteline.example` for Rosalind / Avenue Nine).
 
 ---
 
@@ -549,12 +549,12 @@ To meet institutional enterprise security governance and eliminate compiled plai
 Public native desktop clients cannot securely store a static client secret in compiled code. The WPF desktop application implements the **Authorization Code Flow with Proof Key for Code Exchange (PKCE)** (RFC 7636) utilizing the Microsoft Authentication Library for .NET (`Microsoft.Identity.Client` / MSAL.NET).
 
 ```
-.NET 10 Desktop Client               System Browser / OS Broker             Microsoft Entra ID              YM Inc. API Gateway
+.NET 10 Desktop Client               System Browser / OS Broker             Microsoft Entra ID              SiteLine API Gateway
        │                                         │                                   │                                │
        │ 1. Generate code_verifier & code_challenge                                  │                                │
        │ 2. Launch Auth Request via Loopback ───►│                                   │                                │
        │    (http://localhost:random_port/)      │ 3. GET /authorize with challenge ─►│                                │
-       │                                         │    & client_id: YMInc-Desktop     │                                │
+       │                                         │    & client_id: SiteLine-Desktop     │                                │
        │                                         │                                   │                                │
        │                                         │ 4. Prompt Corporate Login & MFA   │                                │
        │                                         │◄──────────────────────────────────┤                                │
@@ -582,13 +582,13 @@ Public native desktop clients cannot securely store a static client secret in co
 #### Corporate Web Management Portal: Confidential Client OIDC Flow
 The Next.js 15 web portal operates as a **Confidential Client** running on an application server:
 1. **Server-Side Authorization Code Flow:** The portal initiates the OIDC handshake using an Azure AD registered `client_id` and a cryptographic `client_secret` stored securely in cloud secrets.
-2. **Encrypted Session Cookies:** Tokens are exchanged exclusively on the Next.js server node. The client browser receives only a heavily encrypted, signed, session cookie (`__Host-ym-session`) with strict attributes: `SameSite=Strict`, `HttpOnly`, `Secure`, and `Path=/`. Access tokens are never exposed to client-side JavaScript, eliminating token exfiltration via Cross-Site Scripting (XSS).
+2. **Encrypted Session Cookies:** Tokens are exchanged exclusively on the Next.js server node. The client browser receives only a heavily encrypted, signed, session cookie (`__Host-siteline-session`) with strict attributes: `SameSite=Strict`, `HttpOnly`, `Secure`, and `Path=/`. Access tokens are never exposed to client-side JavaScript, eliminating token exfiltration via Cross-Site Scripting (XSS).
 
 ---
 
 ### 2.3 Role-Based Access Control (RBAC) Mapping & Claim Architecture
 
-YM Inc. mandates strict operational separation across roles to prevent unauthorized milestone sign-offs, roster imports, or financial overrides.
+SiteLine mandates strict operational separation across roles to prevent unauthorized milestone sign-offs, roster imports, or financial overrides.
 
 #### Enterprise RBAC Permissions Matrix
 
@@ -606,21 +606,21 @@ YM Inc. mandates strict operational separation across roles to prevent unauthori
 | **Immutable Audit Log Access** | View Fleet | View Fleet | View Assigned | Denied | Denied | Denied | **Full Export** |
 
 #### Production JWT Token Claims Payload
-When Microsoft Entra ID issues an access token for the `YMInc-Core-API` audience (`api://ym-core-api`), the API Gateway consumes custom claims enriched via Entra ID Enterprise App Claims Mapping:
+When Microsoft Entra ID issues an access token for the `SiteLine-Core-API` audience (`api://siteline-core-api`), the API Gateway consumes custom claims enriched via Entra ID Enterprise App Claims Mapping:
 
 ```json
 {
   "iss": "https://login.microsoftonline.com/a4c9b2e1-8f3a-4d2c-9a1e-5f8b4c2e1a7d/v2.0",
   "sub": "usr_9988224411_mvance",
-  "aud": "api://ym-core-api",
+  "aud": "api://siteline-core-api",
   "exp": 1792620000,
   "nbf": 1792616400,
-  "unique_name": "mvance@yminc.ca",
+  "unique_name": "mvance@siteline.example",
   "given_name": "Marcus",
   "family_name": "Vance",
-  "email": "mvance@yminc.ca",
+  "email": "mvance@siteline.example",
   "tenant_id": "a0000000-0000-0000-0000-000000000001",
-  "subsidiary": "YM_CANADA",
+  "subsidiary": "SITELINE_CANADA",
   "roles": [
     "PM",
     "ENTERPRISE_SIGN_OFF"
@@ -661,7 +661,7 @@ The audit revealed that client installations relied on parsing `.env` files loca
                                                 ▼
                              +--------------------------------------+
                              |       Neon Serverless Postgres       |
-                             |     Role: ym_gateway_app_role        |
+                             |     Role: siteline_gateway_app_role        |
                              +--------------------------------------+
 ```
 
@@ -700,7 +700,7 @@ The disconnected static Vite/React prototype (`frontend/`) is replaced with an e
 |                                                                                                      |
 |   +----------------------------------------------------------------------------------------------+   |
 |   | Styling & UI Component Framework                                                             |   |
-|   | - Tailwind CSS 4.0 with customized YM Inc. Enterprise Dark/Light Design Tokens               |   |
+|   | - Tailwind CSS 4.0 with customized SiteLine Enterprise Dark/Light Design Tokens               |   |
 |   | - shadcn/ui accessible component primitives (Radix UI)                                       |   |
 |   | - TanStack Query v5 for client cache synchronization and optimistic UI updates               |   |
 |   | - Lucide Enterprise Vector Icons & Tremor Financial Charts                                   |   |
@@ -720,8 +720,8 @@ The executive portal delivers instantaneous visibility across all 376 retail sto
 
 #### 2. Brand-by-Brand Progress Breakdown
 Executive visibility segmented across all 13 apparel banners:
-- Charlotte Russe (CR) & rue21 (R21) US Fleet Re-Platforming.
-- Urban Planet (UP) & Bluenotes (BN) Canadian Flagship Transformations.
+- Rosalind (RL) & Avenue Nine (AN) US Fleet Re-Platforming.
+- Northpoint (NPT) & Indigo Grove (IG) Canadian Flagship Transformations.
 - Comparative progress bars tracking stage completion: `Survey -> Construction -> Low-Voltage -> TTU -> Merchandising -> Grand Open`.
 
 #### 3. Schedule Variance & NRF 4-5-4 Fiscal Critical Path
@@ -741,10 +741,10 @@ Executive visibility segmented across all 13 apparel banners:
 
 ### 3.3 Vendor Milestone Sign-Off Engine
 
-The sign-off engine digitizes physical handoffs between external contractors, field technicians, and YM Inc. Project Managers.
+The sign-off engine digitizes physical handoffs between external contractors, field technicians, and SiteLine Project Managers.
 
 ```
-       Low-Voltage Contractor                          API Gateway / Parser Microservice                   YM Inc. Project Manager
+       Low-Voltage Contractor                          API Gateway / Parser Microservice                   SiteLine Project Manager
                  │                                                    │                                               │
                  │ 1. Upload Fluke LinkWare (.flw / .pdf)             │                                               │
                  │    & Cash Wrap Power Pole High-Res Photos          │                                               │
@@ -818,7 +818,7 @@ Institutional landlords (Cadillac Fairview, Oxford Properties, Simon Property Gr
    - Specific Additional Insured Endorsement Clause matching institutional landlord contractual language.
 2. **Automated Multi-Tier Expiration Alerts:**
    A scheduled background cron service monitors policy expiration dates daily:
-   - **T-30 Days (Yellow Notice):** Automated email notification to contractor and YM Inc. Project Administrator requesting renewed certificate.
+   - **T-30 Days (Yellow Notice):** Automated email notification to contractor and SiteLine Project Administrator requesting renewed certificate.
    - **T-15 Days (Orange Warning):** High-priority alert highlighted in Web Portal and desktop notification center.
    - **T-7 Days (Red Escalation):** SMS and direct phone escalation to Contractor Operations Lead.
    - **T-0 Days (Stop-Work Lockout):** System automatically flags the store status as `Compliance Blocker / Access Suspended`, disabling field work orders and alerting mall security dispatch.
@@ -1125,7 +1125,7 @@ Exchanges an Entra ID OIDC Authorization Code and PKCE code verifier for an ente
   ```json
   {
     "grant_type": "authorization_code",
-    "client_id": "YMInc-Desktop-Client",
+    "client_id": "SiteLine-Desktop-Client",
     "code": "0.ARwA_abcdef123456789...",
     "redirect_uri": "http://localhost:54201/callback",
     "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
@@ -1142,7 +1142,7 @@ Exchanges an Entra ID OIDC Authorization Code and PKCE code verifier for an ente
       "user_id": 1,
       "username": "mvance",
       "display_name": "Marcus Vance",
-      "email": "mvance@yminc.ca",
+      "email": "mvance@siteline.example",
       "role": "PM",
       "tenant_id": "a0000000-0000-0000-0000-000000000001",
       "authorized_banners": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
@@ -1152,7 +1152,7 @@ Exchanges an Entra ID OIDC Authorization Code and PKCE code verifier for an ente
 - **Response `401 Unauthorized` (RFC 7807):**
   ```json
   {
-    "type": "https://api.yminc.com/errors/invalid-grant",
+    "type": "https://api.siteline.example/errors/invalid-grant",
     "title": "Invalid Authorization Grant",
     "status": 401,
     "detail": "The provided authorization code is expired or invalid.",
@@ -1181,8 +1181,8 @@ Retrieves a paginated, filterable collection of store deployments with cursor pa
       {
         "store_id": 6105,
         "store_number": "6105",
-        "banner_code": "CR",
-        "banner_name": "Charlotte Russe",
+        "banner_code": "RL",
+        "banner_name": "Rosalind",
         "store_name": "Metrotown Metropolis",
         "project_type": "New Store Opening",
         "operational_status": "Low-Voltage & Power Poles",
@@ -1334,7 +1334,7 @@ Multipart upload of Fluke LinkWare CableAnalyzer test reports.
     "worst_pair_return_loss_db": 3.8,
     "cable_grade_detected": "Cat6 Plenum (CMP)",
     "permanent_link_pass": true,
-    "document_url": "https://storage.yminc.com/fluke-certifications/cr/6105/cert_778899_dsx.pdf"
+    "document_url": "https://storage.siteline.com/fluke-certifications/cr/6105/cert_778899_dsx.pdf"
   }
   ```
 
@@ -1429,7 +1429,7 @@ Pushes a batch of offline client mutations from the desktop application outbox.
   Returned when vector clocks are causally concurrent within the 300s window without an applicable domain authority rule, or when a retry occurs on an already applied mutation:
   ```json
   {
-    "type": "https://api.yminc.com/errors/conflict-sub-threshold-concurrent",
+    "type": "https://api.siteline.example/errors/conflict-sub-threshold-concurrent",
     "title": "Sub-Threshold Concurrent Mutation Conflict",
     "status": 409,
     "detail": "Concurrent edit within 300s window without domain priority rule; canonical cloud state preserved and delta logged for operator review.",
@@ -1454,7 +1454,7 @@ Pushes a batch of offline client mutations from the desktop application outbox.
   Returned when authoritative cloud rules (Rules 1–4) supersede the client mutation:
   ```json
   {
-    "type": "https://api.yminc.com/errors/domain-rule-rejected",
+    "type": "https://api.siteline.example/errors/domain-rule-rejected",
     "title": "Domain Priority Rejection",
     "status": 422,
     "detail": "Carrier Authority Rule 1: Cloud carrier FOC status supersedes offline technician draft.",
@@ -1511,7 +1511,7 @@ Pulls all cloud mutations committed since the client's last confirmed version.
 To serve complex analytical views and nested store dashboards without N+1 query overhead, the gateway exposes a high-performance GraphQL schema.
 
 ```graphql
-# YM Inc. Core GraphQL Schema
+# SiteLine Core GraphQL Schema
 schema {
   query: Query
   mutation: Mutation
@@ -1731,7 +1731,7 @@ To independently verify that the architecture complies with all enterprise requi
 #### 1. Database Connection Pooling & 24/7 Warm Baseline Verification
 ```bash
 # Verify PgBouncer connection pooling and transaction mode on Neon
-psql "postgres://ym_gateway_app_role:secret@ep-shiny-hill-b7bouvcl-pooler.c-13.us-east-1.aws.neon.tech/neondb?sslmode=require" \
+psql "postgres://siteline_gateway_app_role:secret@ep-shiny-hill-b7bouvcl-pooler.c-13.us-east-1.aws.neon.tech/neondb?sslmode=require" \
      -c "SHOW pool_mode; SHOW max_client_conn;"
 
 # Expected Output:
@@ -1741,16 +1741,16 @@ psql "postgres://ym_gateway_app_role:secret@ep-shiny-hill-b7bouvcl-pooler.c-13.u
 
 #### 2. Row-Level Security (RLS) Isolation Verification
 ```sql
--- Connect as restricted Banner 1 (Urban Planet) specialist
+-- Connect as restricted Banner 1 (Northpoint) specialist
 SET app.current_tenant_id = 'a0000000-0000-0000-0000-000000000001';
 SET app.current_user_role = 'PS1';
 SET app.authorized_banner_ids = '1';
 
--- Attempt to read Charlotte Russe (Banner 11) stores
+-- Attempt to read Rosalind (Banner 11) stores
 SELECT COUNT(*) FROM stores WHERE banner_id = 11;
 -- Expected Result: 0 (RLS filters out unauthorized banner rows)
 
--- Query Urban Planet (Banner 1) stores
+-- Query Northpoint (Banner 1) stores
 SELECT COUNT(*) FROM stores WHERE banner_id = 1;
 -- Expected Result: Returns authorized count
 ```
@@ -1772,4 +1772,4 @@ DELETE FROM system_audit_logs WHERE audit_id = 1;
 | **VP of Information Technology** | Marcus Vance | **APPROVED** | 2026-10-20 |
 | **Director of Store Construction** | Claire Tremblay | **APPROVED** | 2026-10-20 |
 | **Director of Network & Telecom** | Terry O'Connor | **APPROVED** | 2026-10-20 |
-| **Principal Security Architect** | YM Inc. Cyber Security Board | **APPROVED** | 2026-10-20 |
+| **Principal Security Architect** | SiteLine Cyber Security Board | **APPROVED** | 2026-10-20 |

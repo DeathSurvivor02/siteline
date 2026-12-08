@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using YMInc.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Models;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public class AuthService
     {
@@ -14,7 +14,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 UserId = 1,
                 Username = "pm",
                 FullName = "Marcus Vance",
-                Email = "mvance@yminc.ca",
+                Email = "mvance@siteline.example",
                 PasswordHash = "pm123",
                 Role = UserRole.PM
             },
@@ -23,7 +23,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 UserId = 2,
                 Username = "pa",
                 FullName = "Claire Tremblay",
-                Email = "ctremblay@yminc.ca",
+                Email = "ctremblay@siteline.example",
                 PasswordHash = "pa123",
                 Role = UserRole.PA
             },
@@ -32,7 +32,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 UserId = 3,
                 Username = "ps1",
                 FullName = "Terry O'Connor",
-                Email = "toconnor@yminc.ca",
+                Email = "toconnor@siteline.example",
                 PasswordHash = "ps123",
                 Role = UserRole.PS1
             },
@@ -41,7 +41,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 UserId = 4,
                 Username = "ps2",
                 FullName = "Danielle Levy",
-                Email = "dlevy@yminc.com",
+                Email = "dlevy@siteline.example",
                 PasswordHash = "ps2123",
                 Role = UserRole.PS2
             },
@@ -50,7 +50,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 UserId = 5,
                 Username = "ps3",
                 FullName = "Hector Ruiz",
-                Email = "hruiz@yminc.com",
+                Email = "hruiz@siteline.example",
                 PasswordHash = "ps3123",
                 Role = UserRole.PS3
             },
@@ -59,7 +59,7 @@ namespace YMInc.StoreDeploymentApp.Services
                 UserId = 6,
                 Username = "ps4",
                 FullName = "Sarah Jenkins",
-                Email = "sjenkins@yminc.ca",
+                Email = "sjenkins@siteline.example",
                 PasswordHash = "ps4123",
                 Role = UserRole.PS4
             }

@@ -1,11 +1,11 @@
-# YM Inc. Store Deployment & Telecom Management Platform
+# SiteLine Store Deployment & Telecom Management Platform
 ## Milestone 1: Comprehensive Codebase, Database & Feature Audit
 
 **Document Version:** 1.0.0  
 **Audit Date:** October 20, 2026  
-**Audited Target:** YM Inc. Store Deployment & Telecom Management Codebase  
+**Audited Target:** SiteLine Store Deployment & Telecom Management Codebase  
 **Auditor:** Teamwork Implementation & QA Worker Agent (`worker_m1`)  
-**Repository Working Directory:** `c:\Users\bynoe\Music\Antigravity\YMInc - Software`  
+**Repository Working Directory:** `c:\Users\bynoe\Music\Antigravity\SiteLine - Software`  
 **Classification:** Internal Technical Architecture & Engineering Governance  
 
 ---
@@ -45,7 +45,7 @@
 ## 1. Executive Summary & Audit Scorecard
 
 ### 1.1 Context & Scope
-The YM Inc. Store Deployment & Telecom Management platform manages capital deployments, low-voltage Cat6 cabling infrastructure, dual-channel power pole installations, dual-WAN telecom turn-ups, landlord mall rules, and NRF 4-5-4 retail calendar milestones across **376 retail stores** spanning **13 retail apparel banners** (including Urban Planet, Bluenotes, Sirens, Suzy Shier, Forever 21 Canada, Charlotte Russe, rue21, and Mandee) throughout Canada and the United States.
+The SiteLine Store Deployment & Telecom Management platform manages capital deployments, low-voltage Cat6 cabling infrastructure, dual-channel power pole installations, dual-WAN telecom turn-ups, landlord mall rules, and NRF 4-5-4 retail calendar milestones across **376 retail stores** spanning **13 retail apparel banners** (including Northpoint, Indigo Grove, Coral Street, Maven & Vale, Brightknot Canada, Rosalind, Avenue Nine, and Meadow) throughout Canada and the United States.
 
 This audit report represents an exhaustive forensic review of the source code, database migrations, configuration profiles, and operational workflows comprising:
 1. **Desktop Client:** `.NET 10.0 (net10.0-windows)` Windows Presentation Foundation (WPF) application with raw ADO.NET (Npgsql 10.0.3).
@@ -72,7 +72,7 @@ This audit report represents an exhaustive forensic review of the source code, d
 
 ### 2.1 Desktop Application Modules, Views, Services & Models
 
-The desktop application is located in `desktop-app/YMInc.StoreDeploymentApp.csproj`. It targets `net10.0-windows` with WPF enabled and references a single external package: `Npgsql` (v10.0.3).
+The desktop application is located in `desktop-app/SiteLine.StoreDeploymentApp.csproj`. It targets `net10.0-windows` with WPF enabled and references a single external package: `Npgsql` (v10.0.3).
 
 ```
 desktop-app/
@@ -241,8 +241,8 @@ The platform models store deployment lifecycles across **15 operational statuses
 ```
 
 #### Fleet Composition:
-- **Canadian Banners (230 Stores):** Urban Planet (UP), Bluenotes (BN), Sirens (SS), Suzy Shier (LC), Stitches (SRN), Forever 21 Canada (F21), Urban Kids (UK), West 49 (W49), Stone Ridge (STN), Urban Behavior (UB).
-- **US Banners (146 Stores):** Charlotte Russe (CR), rue21 (R21), Mandee (M).
+- **Canadian Banners (230 Stores):** Northpoint (NPT), Indigo Grove (IG), Coral Street (MV), Maven & Vale (HL), Basics Co (CST), Brightknot Canada (BK), Little Thread (LT), Kickgrind (KG), Stone Ridge (BSC), Citywalk (CW).
+- **US Banners (146 Stores):** Rosalind (RL), Avenue Nine (AN), Meadow (MW).
 
 #### Real Estate & Deployment Metrics:
 - **Store Profiles:** Captures unit numbers, store formats (Enclosed Mall, Power Centre, Street Front, Strip Plaza, Outlet Mall), square footage, and POS terminal staging statuses (`Pending`, `Hardware Staged`, `Configured`, `Shipped`, `On Site`, `Commissioned`).
@@ -288,7 +288,7 @@ $$\text{Total Data Drops} = \text{POS Drops} + \text{AP Drops} + \text{Back-Offi
 
 ### 3.3 Power Pole (Wiremold 25DTP-4) Installation
 
-Cash wrap counters situated in open retail floor spaces cannot receive floor-trench electrical feeds without core drilling into tenant spaces below. YM Inc. standardizes on ceiling-drop power poles.
+Cash wrap counters situated in open retail floor spaces cannot receive floor-trench electrical feeds without core drilling into tenant spaces below. SiteLine standardizes on ceiling-drop power poles.
 
 ```
           ┌────────────────────────────────────────────────────────┐
@@ -333,7 +333,7 @@ The telecom architecture enforces high-availability dual-WAN redundancy across a
 
 ```
                     ┌────────────────────────────────────────────────────────┐
-                    │               YM Inc. Retail Store Edge                │
+                    │               SiteLine Retail Store Edge                │
                     │               (Cisco Meraki MX68 Router)               │
                     └───────────────────┬────────────────┬───────────────────┘
                                         │ WAN 1          │ WAN 2 (Failover)
@@ -412,7 +412,7 @@ The National Retail Federation (NRF) 4-5-4 calendar divides the retail fiscal ye
   - FY 2027: January 31, 2027
 
 #### Holiday Shopping Blackout Freezes:
-To safeguard high-volume peak retail revenue, YM Inc. mandates strict deployment blackout freezes during Q4:
+To safeguard high-volume peak retail revenue, SiteLine mandates strict deployment blackout freezes during Q4:
 - **US Thanksgiving & Black Friday Freeze:** All cabling, telecom turn-ups, and construction work in mall environments are strictly prohibited from Wednesday before Thanksgiving through Cyber Monday.
 - **Christmas & Boxing Day Freeze:** Absolute IT deployment freeze from December 15 through January 2.
 
@@ -432,7 +432,7 @@ Institutional property owners (Cadillac Fairview, Oxford Properties, Simon Prope
 - **Additional Insured Endorsements:** Certificates of Insurance (COI) must explicitly name the landlord entity, managing agent, and mortgage lenders as Additional Insureds with minimum 30 days written notice of cancellation.
 
 #### Mall Access & Construction Restrictions:
-- **Night Work Mandate & 24/7 Compute Infrastructure Impact (`night_work_only`):** Enclosed shopping centers prohibit noisy construction (hammer drilling into deck, cutting conduit, removing ceiling tiles) during operating hours (10:00–21:00). All low-voltage and power pole work must occur during night shifts (22:30–06:00 local time). Because YM Inc.'s 376 stores span four North American time zones (EST, CST, MST, PST), active night construction windows operate continuously from 22:30 EST to 09:00 EST (06:00 PST). Consequently, the cloud database infrastructure (Neon Serverless PostgreSQL) cannot utilize overnight scale-to-zero; it must maintain a **24/7 warm baseline compute allocation of at least 0.25 Compute Units (CU)** ($69.60/month) to prevent connection timeouts, 3–5 second cold-start latency spikes, and dropped transactions during nocturnal deployment shifts.
+- **Night Work Mandate & 24/7 Compute Infrastructure Impact (`night_work_only`):** Enclosed shopping centers prohibit noisy construction (hammer drilling into deck, cutting conduit, removing ceiling tiles) during operating hours (10:00–21:00). All low-voltage and power pole work must occur during night shifts (22:30–06:00 local time). Because SiteLine's 376 stores span four North American time zones (EST, CST, MST, PST), active night construction windows operate continuously from 22:30 EST to 09:00 EST (06:00 PST). Consequently, the cloud database infrastructure (Neon Serverless PostgreSQL) cannot utilize overnight scale-to-zero; it must maintain a **24/7 warm baseline compute allocation of at least 0.25 Compute Units (CU)** ($69.60/month) to prevent connection timeouts, 3–5 second cold-start latency spikes, and dropped transactions during nocturnal deployment shifts.
 - **Security Badging & Fees:** Contractors must register with mall security dispatch. Badging fees ($20.00–$25.00 per technician) and daily security check-ins are tracked.
 - **Delivery Dock Windows:** Deliveries of Wiremold poles, MDF racks, and cable spools must utilize designated freight docks during narrow early-morning windows (06:00–09:00).
 
@@ -455,8 +455,8 @@ Authentication is managed via `app_users` (`006_app_users_auth.sql`) and `Passwo
 - **Verification Logic:** Constant-time byte comparison using `CryptographicOperations.FixedTimeEquals` to prevent side-channel timing attacks.
 
 #### Critical Security Deficiencies & Production Remediation Path:
-1. **Hardcoded Fallback Pepper in Compiled Binary:** The fallback pepper `"YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5"` is hardcoded in `PasswordSecurityService.cs:19` and duplicated in `seed_app_users.js:12`. Anyone with a .NET decompiler can extract this string from the client binary.
-   - *Remediation Migration Path:* Deprecate client-side pepper storage entirely. Migrate the cryptographic pepper to **Azure Key Vault** (`ym-kv-prod/secrets/password-pepper`), accessed exclusively by the server-side Cloud API Gateway. Workstation clients never receive or process the pepper.
+1. **Hardcoded Fallback Pepper in Compiled Binary:** The fallback pepper `"SITELINE_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5"` is hardcoded in `PasswordSecurityService.cs:19` and duplicated in `seed_app_users.js:12`. Anyone with a .NET decompiler can extract this string from the client binary.
+   - *Remediation Migration Path:* Deprecate client-side pepper storage entirely. Migrate the cryptographic pepper to **Azure Key Vault** (`siteline-kv-prod/secrets/password-pepper`), accessed exclusively by the server-side Cloud API Gateway. Workstation clients never receive or process the pepper.
    - *Database Re-Keying Migration:* Migration `007_rekey_legacy_passwords.sql` adds `force_password_reset BOOLEAN DEFAULT FALSE` and `pepper_version INT DEFAULT 1` to `app_users`. On Phase 1 rollout, all legacy accounts hashed with the fallback pepper have `force_password_reset` asserted, requiring users to re-key passwords upon next authentication using the new Key Vault master pepper and PBKDF2-HMAC-SHA256 (100k rounds, 32-byte salt).
    - *Enterprise SSO Cutover:* Transition all internal enterprise roles (PM, PA, PS1–PS4, Regional DMs) to **Microsoft Entra ID (OIDC / PKCE)**, deprecating local password storage in `app_users` for internal staff and retaining it solely for short-lived (8-hour) external contractor credentials.
 2. **Missing from `.env.example`:** While `.env` sets `PASSWORD_PEPPER`, the template `.env.example` omits it, causing fresh deployments to silently fall back to the leaked binary pepper.
@@ -633,21 +633,21 @@ Authentication is managed via `app_users` (`006_app_users_auth.sql`) and `Passwo
 - **Exact Code Snippet:**
   ```csharp
   // desktop-app/Services/PasswordSecurityService.cs:19
-  private static readonly string FallbackPepper = "YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5";
+  private static readonly string FallbackPepper = "SITELINE_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5";
   ```
 - **Forensic Root Cause Analysis:**
-  A pepper is designed as an application-level secret kept strictly separate from the database. By embedding `"YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5"` in plaintext in compiled C# source code, any individual with standard .NET decompilation tools (ILSpy, dotPeek) can extract the secret. Because `PASSWORD_PEPPER` is omitted from `.env.example`, deployments default to this exposed string, nullifying the pepper's security value.
+  A pepper is designed as an application-level secret kept strictly separate from the database. By embedding `"SITELINE_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5"` in plaintext in compiled C# source code, any individual with standard .NET decompilation tools (ILSpy, dotPeek) can extract the secret. Because `PASSWORD_PEPPER` is omitted from `.env.example`, deployments default to this exposed string, nullifying the pepper's security value.
 - **Operational Impact / Blast Radius:**
   Eliminates the defense-in-depth benefit of the cryptographic pepper. If the database is compromised, attackers with the extracted binary can immediately run offline dictionary attacks against password hashes.
 - **Remediation Blueprint:**
   1. **Source Code Hardening:** Completely remove `FallbackPepper` string literals from `PasswordSecurityService.cs` and `seed_app_users.js`. Configure the cryptographic engine to fail closed (throwing `CryptographicException: Mandatory enterprise pepper secret is unconfigured`) if the secret cannot be resolved from secure environment injection.
-  2. **Enterprise Secret Management (Azure Key Vault):** Store the production master pepper in **Azure Key Vault** (`ym-kv-prod/secrets/password-pepper-v2`). Secret resolution occurs strictly within the server-side Cloud API Gateway runtime via Managed Identity. Desktop client binaries never store or receive the pepper.
+  2. **Enterprise Secret Management (Azure Key Vault):** Store the production master pepper in **Azure Key Vault** (`siteline-kv-prod/secrets/password-pepper-v2`). Secret resolution occurs strictly within the server-side Cloud API Gateway runtime via Managed Identity. Desktop client binaries never store or receive the pepper.
   3. **Database Re-Keying Migration (`007_rekey_legacy_passwords.sql`):**  
      Provide the exact schema DDL to support cryptographic versioning, dual-pepper verification, and self-service password reset tokens:
      ```sql
      -- db/migrations/007_rekey_legacy_passwords.sql
      -- ============================================================================
-     -- YM Inc. Store Tracking Project: Migration 007 - Legacy Password Rekeying & Dual-Pepper Schema
+     -- SiteLine Store Tracking Project: Migration 007 - Legacy Password Rekeying & Dual-Pepper Schema
      -- ============================================================================
      ALTER TABLE app_users 
          ADD COLUMN IF NOT EXISTS force_password_reset BOOLEAN NOT NULL DEFAULT FALSE,
@@ -685,7 +685,7 @@ Authentication is managed via `app_users` (`006_app_users_auth.sql`) and `Passwo
   5. **Harden `ResetPasswordWindow.xaml.cs` & SSPR Workflow:**
      Completely eliminate unauthenticated password overwrites. All password resets require either Microsoft Entra ID Self-Service Password Reset (SSPR) or an out-of-band email verification challenge:
      - The user requests a reset; the Cloud API Gateway generates a cryptographically secure 32-byte CSPRNG token (`password_reset_token`) with a 15-minute expiration (`password_reset_expires_at = NOW() + INTERVAL '15 minutes'`).
-     - A 6-digit numeric OTP or signed reset link is transmitted out-of-band to the user's registered corporate email (`@yminc.ca` or `@yminc.com`).
+     - A 6-digit numeric OTP or signed reset link is transmitted out-of-band to the user's registered corporate email (`@siteline.example` or `@siteline.example`).
      - `ResetPasswordWindow.xaml` requires input of Username/Email, Verification OTP Token, and New Password (enforcing NIST SP 800-63B standards: $\ge 12$ characters, complexity rules, and breach dictionary checks).
   6. **Entra ID SSO Cutover:** Transition all internal enterprise roles (PM, PA, PS1–PS4, Regional DMs) to Microsoft Entra ID (OIDC / PKCE). Deprecate internal user password management in `app_users`, retaining local credential storage exclusively for short-lived (8-hour) external contractor access tokens.
 
@@ -701,12 +701,12 @@ Authentication is managed via `app_users` (`006_app_users_auth.sql`) and `Passwo
   // desktop-app/Services/AuthService.cs:23-31
   var rawUsers = new[]
   {
-      (1, "pm", "Marcus Vance", "mvance@yminc.ca", "pm123", UserRole.PM),
-      (2, "pa", "Claire Tremblay", "ctremblay@yminc.ca", "pa123", UserRole.PA),
-      (3, "ps1", "Terry O'Connor", "toconnor@yminc.ca", "ps123", UserRole.PS1),
-      (4, "ps2", "Danielle Levy", "dlevy@yminc.com", "ps2123", UserRole.PS2),
-      (5, "ps3", "Hector Ruiz", "hruiz@yminc.com", "ps3123", UserRole.PS3),
-      (6, "ps4", "Sarah Jenkins", "sjenkins@yminc.ca", "ps4123", UserRole.PS4)
+      (1, "pm", "Marcus Vance", "mvance@siteline.example", "pm123", UserRole.PM),
+      (2, "pa", "Claire Tremblay", "ctremblay@siteline.example", "pa123", UserRole.PA),
+      (3, "ps1", "Terry O'Connor", "toconnor@siteline.example", "ps123", UserRole.PS1),
+      (4, "ps2", "Danielle Levy", "dlevy@siteline.example", "ps2123", UserRole.PS2),
+      (5, "ps3", "Hector Ruiz", "hruiz@siteline.example", "ps3123", UserRole.PS3),
+      (6, "ps4", "Sarah Jenkins", "sjenkins@siteline.example", "ps4123", UserRole.PS4)
   };
   ```
 - **Forensic Root Cause Analysis:**
@@ -757,7 +757,7 @@ Authentication is managed via `app_users` (`006_app_users_auth.sql`) and `Passwo
   private void BrowseButton_Click(object sender, RoutedEventArgs e)
   {
       SelectedFileText.Text = "Loaded: importer/sample_store_roster.csv (Validated)";
-      StatusResultText.Text = "Storefront records validated against YM Inc. 3NF schema.";
+      StatusResultText.Text = "Storefront records validated against SiteLine 3NF schema.";
       StatusResultText.Visibility = Visibility.Visible;
       SyncButton.IsEnabled = true;
   }

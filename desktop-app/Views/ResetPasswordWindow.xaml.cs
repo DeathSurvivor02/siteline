@@ -1,9 +1,9 @@
 using System;
 using System.Windows;
 using System.Windows.Media;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class ResetPasswordWindow : Window
     {

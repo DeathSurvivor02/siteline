@@ -41,24 +41,24 @@ jobs:
           echo "TAG=$tag" >> $env:GITHUB_ENV
 
       - name: Restore Dependencies
-        run: dotnet restore desktop-app/YMInc.StoreDeploymentApp.csproj
+        run: dotnet restore desktop-app/SiteLine.StoreDeploymentApp.csproj
 
       - name: Build and Publish Self-Contained Desktop App
         shell: pwsh
         run: |
-          dotnet publish desktop-app/YMInc.StoreDeploymentApp.csproj `
+          dotnet publish desktop-app/SiteLine.StoreDeploymentApp.csproj `
             -c Release `
             -r win-x64 `
             --self-contained true `
             -p:PublishSingleFile=true `
             -p:IncludeNativeLibrariesForSelfExtract=true `
             -p:Version=$env:VERSION `
-            -o ./dist/YMInc.StoreDeploymentApp-win-x64
+            -o ./dist/SiteLine.StoreDeploymentApp-win-x64
 
       - name: Create Zip Archive
         shell: pwsh
         run: |
-          Compress-Archive -Path ./dist/YMInc.StoreDeploymentApp-win-x64/* -DestinationPath ./YMInc.StoreDeploymentApp-${{ env.TAG }}-win-x64.zip
+          Compress-Archive -Path ./dist/SiteLine.StoreDeploymentApp-win-x64/* -DestinationPath ./SiteLine.StoreDeploymentApp-${{ env.TAG }}-win-x64.zip
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -70,4 +70,4 @@ jobs:
           draft: false
           prerelease: ${{ contains(env.TAG, 'alpha') || contains(env.TAG, 'beta') || contains(env.TAG, 'rc') }}
           files: |
-            YMInc.StoreDeploymentApp-${{ env.TAG }}-win-x64.zip
+            SiteLine.StoreDeploymentApp-${{ env.TAG }}-win-x64.zip

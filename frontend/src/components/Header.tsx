@@ -29,12 +29,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Logo & Platform Name */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-black text-xl tracking-wider">
-              YM
+              SiteLine
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-bold text-white tracking-tight">
-                  YM Inc. Store Deployment Hub
+                  SiteLine Store Deployment Hub
                 </h1>
                 <span className="text-[10px] uppercase font-semibold bg-blue-900/60 text-blue-300 border border-blue-700/50 px-2 py-0.5 rounded">
                   Track A Infrastructure

@@ -1,5 +1,5 @@
 /**
- * YM Inc. Store Tracking Project: Seed app_users with Salt and Pepper Cryptography
+ * SiteLine Store Tracking Project: Seed app_users with Salt and Pepper Cryptography
  * Uses PBKDF2 (HMAC-SHA256, 100,000 iterations) with per-user 32-byte cryptographically random salt
  * and server-level PASSWORD_PEPPER secret from .env.
  */
@@ -9,7 +9,7 @@ const crypto = require('crypto');
 require('dotenv').config();
 
 const DATABASE_URL = process.env.DATABASE_URL;
-const PEPPER = process.env.PASSWORD_PEPPER || 'YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5';
+const PEPPER = process.env.PASSWORD_PEPPER || 'SITELINE_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5';
 
 if (!DATABASE_URL) {
   console.error('[FAIL] DATABASE_URL is not set.');
@@ -19,42 +19,42 @@ if (!DATABASE_URL) {
 const SEED_USERS = [
   {
     username: 'pm',
-    email: 'mvance@yminc.ca',
+    email: 'mvance@siteline.example',
     full_name: 'Marcus Vance',
     role: 'PM',
     password: 'pm123'
   },
   {
     username: 'pa',
-    email: 'ctremblay@yminc.ca',
+    email: 'ctremblay@siteline.example',
     full_name: 'Claire Tremblay',
     role: 'PA',
     password: 'pa123'
   },
   {
     username: 'ps1',
-    email: 'toconnor@yminc.ca',
+    email: 'toconnor@siteline.example',
     full_name: "Terry O'Connor",
     role: 'PS1',
     password: 'ps123'
   },
   {
     username: 'ps2',
-    email: 'dlevy@yminc.com',
+    email: 'dlevy@siteline.example',
     full_name: 'Danielle Levy',
     role: 'PS2',
     password: 'ps2123'
   },
   {
     username: 'ps3',
-    email: 'hruiz@yminc.com',
+    email: 'hruiz@siteline.example',
     full_name: 'Hector Ruiz',
     role: 'PS3',
     password: 'ps3123'
   },
   {
     username: 'ps4',
-    email: 'sjenkins@yminc.ca',
+    email: 'sjenkins@siteline.example',
     full_name: 'Sarah Jenkins',
     role: 'PS4',
     password: 'ps4123'

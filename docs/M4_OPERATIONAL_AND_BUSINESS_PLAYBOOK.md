@@ -1,10 +1,10 @@
 # Operational and Business Execution Playbook
-## YM Inc. Retail Fleet Infrastructure & Telecom Deployment Suite
+## SiteLine Retail Fleet Infrastructure & Telecom Deployment Suite
 
-**Document Identifier:** `YM-PLAYBOOK-M4-2026-V1`  
+**Document Identifier:** `SiteLine-PLAYBOOK-M4-2026-V1`  
 **Milestone:** M4 — Operational and Business Playbook  
 **Target File:** `docs/M4_OPERATIONAL_AND_BUSINESS_PLAYBOOK.md`  
-**Author:** YM Inc. Retail Operations, IT Infrastructure & Construction Governance Team  
+**Author:** SiteLine Retail Operations, IT Infrastructure & Construction Governance Team  
 **Date:** October 2026  
 **Status:** Approved Enterprise Operational Architecture & Governance Blueprint  
 **Scope:** 376 Retail Stores across 13 Commercial Apparel Banners in Canada and the United States  
@@ -65,16 +65,16 @@
 ## 1. Executive Summary & Operational Governance Charter
 
 ### 1.1 Enterprise Context: 376 Stores Across 13 Apparel Banners
-YM Inc. is one of North America's premier privately held retail fashion conglomerates, operating **376 brick-and-mortar retail stores across 13 commercial banners** throughout Canada and the United States. Its brand portfolio encompasses large-format family apparel flagships, youth streetwear, mall-based denim specialty shops, contemporary women's fashion, and value-tier retail chains:
+SiteLine is one of North America's premier privately held retail fashion conglomerates, operating **376 brick-and-mortar retail stores across 13 commercial banners** throughout Canada and the United States. Its brand portfolio encompasses large-format family apparel flagships, youth streetwear, mall-based denim specialty shops, contemporary women's fashion, and value-tier retail chains:
 
-- **Tier 1 Flagship & High-Volume Banners (158 Stores):** Urban Planet (78 stores, 12,000–25,000 sq ft), Bluenotes (55 stores, 4,500–7,000 sq ft), West 49 (25 stores, 3,500–5,500 sq ft).
-- **Tier 2 Specialty Banners (112 Stores):** Suzy Shier (42 stores), Sirens (38 stores), Le Château (12 stores), Forever 21 (8 stores), Urban Kids (8 stores), Stitches / Urban Behavior / Other (4 stores).
-- **Tier 3 Value & US Fleet Chains (106 Stores):** Charlotte Russe (52 stores), rue21 (44 stores), Mandee (10 stores).
+- **Tier 1 Flagship & High-Volume Banners (158 Stores):** Northpoint (78 stores, 12,000–25,000 sq ft), Indigo Grove (55 stores, 4,500–7,000 sq ft), Kickgrind (25 stores, 3,500–5,500 sq ft).
+- **Tier 2 Specialty Banners (112 Stores):** Maven & Vale (42 stores), Coral Street (38 stores), Hollis Lane (12 stores), Brightknot (8 stores), Little Thread (8 stores), Basics Co / Citywalk / Other (4 stores).
+- **Tier 3 Value & US Fleet Chains (106 Stores):** Rosalind (52 stores), Avenue Nine (44 stores), Meadow (10 stores).
 
 Physical retail locations are situated within Tier-1 regional shopping centers, enclosed super-regional malls, open-air power centers, and commercial urban streetfront properties. The properties are governed by North America’s largest institutional real estate investment trusts (REITs) and asset management corporations, including **Cadillac Fairview Corporation, Oxford Properties Group, Ivanhoé Cambridge, RioCan REIT, Brookfield Properties, and Simon Property Group**.
 
 ### 1.2 Core Operational Mission & Deployment Velocity Objectives
-The core mission of the YM Inc. Store Deployment & Telecom Management platform is to orchestrate, execute, and govern all physical technology infrastructure rollouts across this distributed footprint. This includes new store openings (NSOs), major architectural renovations, leasehold relocations, Cat6 structured cabling replacements, dual-channel power pole installations, optical fiber demarc extensions, edge routing migrations (Cisco Meraki MX68 + Cradlepoint 5G failover), and Veras POS hardware commissioning.
+The core mission of the SiteLine Store Deployment & Telecom Management platform is to orchestrate, execute, and govern all physical technology infrastructure rollouts across this distributed footprint. This includes new store openings (NSOs), major architectural renovations, leasehold relocations, Cat6 structured cabling replacements, dual-channel power pole installations, optical fiber demarc extensions, edge routing migrations (Cisco Meraki MX68 + Cradlepoint 5G failover), and Veras POS hardware commissioning.
 
 The operational objectives are bounded by strict velocity and reliability service level agreements (SLAs):
 1. **On-Time Grand Opening Velocity:** $\ge 98.0\%$ of all scheduled store openings must execute on the exact contract baseline opening date without retail trade interruption.
@@ -104,11 +104,11 @@ The financial exposure per incident category is modeled below:
 | Delayed Grand Opening (Lost Margin)| $15,000 - $70,000/store| 4 - 8 stores / yr  | $60,000 - $560,000    |
 | Defective Copper Cabling Remediation| $2,500 - $6,000 / store| 10 - 15 stores / yr| $25,000 - $90,000     |
 +-----------------------------------+-----------------------+--------------------+-----------------------+
-| TOTAL ANNUAL FINANCIAL EXPOSURE ACROSS YM INC. RETAIL FLEET:                   | $254,500 - $1,309,750 |
+| TOTAL ANNUAL FINANCIAL EXPOSURE ACROSS SITELINE RETAIL FLEET:                   | $254,500 - $1,309,750 |
 +========================================================================================================+
 ```
 
-By transitioning to the automated, software-driven governance frameworks specified in this Playbook, YM Inc. eliminates upwards of **$1.3M in annual operational liabilities**, converts vendor interactions into auditable performance data, and protects critical brand equity across all retail properties.
+By transitioning to the automated, software-driven governance frameworks specified in this Playbook, SiteLine eliminates upwards of **$1.3M in annual operational liabilities**, converts vendor interactions into auditable performance data, and protects critical brand equity across all retail properties.
 
 ### 1.4 Architectural Alignment Across Milestones M1, M2, M3, and M4
 This Playbook operationalizes and synthesizes the technical foundations established in preceding architectural milestones:
@@ -141,7 +141,7 @@ Institutional retail landlords treat compliance with property regulations, insur
 ```
 
 ### 2.1 Proactive Automated COI Renewal & Underwriting Workflow
-Under standard commercial leases, an expired Certificate of Insurance (COI) immediately invalidates the tenant's right of entry. The YM Inc. cloud platform executes a daily background cron daemon (`CoiComplianceAuditWorker`) evaluating policy expiration dates against scheduled work orders across all 376 stores.
+Under standard commercial leases, an expired Certificate of Insurance (COI) immediately invalidates the tenant's right of entry. The SiteLine cloud platform executes a daily background cron daemon (`CoiComplianceAuditWorker`) evaluating policy expiration dates against scheduled work orders across all 376 stores.
 
 #### The 5-Tier Expiration Engine:
 1. **T-60 Days (Internal Audit Scan):**
@@ -152,9 +152,9 @@ Under standard commercial leases, an expired Certificate of Insurance (COI) imme
    - The request payload is pre-populated with exact landlord legal entity names, property street addresses, coverage thresholds ($5M vs. $10M), and required endorsement text pulled directly from `landlord_compliance_profiles`.
 3. **T-15 Days (High-Priority System Alert):**
    - If no renewed certificate has been ingested and verified, an orange warning banner is displayed across the desktop client and SaaS web portal.
-   - An automated SMS notification is dispatched to the vendor operations manager; a high-priority action ticket is assigned to the YM Inc. PA.
+   - An automated SMS notification is dispatched to the vendor operations manager; a high-priority action ticket is assigned to the SiteLine PA.
 4. **T-7 Days (Critical Executive Escalation):**
-   - Escalates to Level 2 Severity. Automated notifications transmit to the YM Inc. Senior Project Manager and the VP of Real Estate.
+   - Escalates to Level 2 Severity. Automated notifications transmit to the SiteLine Senior Project Manager and the VP of Real Estate.
    - The platform’s scheduling engine injects a hard blocker: no new work orders, cable pulls, or telecom turn-ups can be scheduled past the policy expiration date.
 5. **T-0 Days (Automated Stop-Work Lockout):**
    - The platform automatically transitions contractor status to `LOCKOUT_SUSPENDED`.
@@ -188,7 +188,7 @@ Underwriting standards are configured based on property jurisdiction (Canada vs.
 ```
 
 #### Contractual Indemnification & Additional Insured Endorsement Standards:
-1. **Verbatim Entity Naming:** COIs must explicitly name the legal property-owning entity, asset management firm, and mortgage lender. Generic marketing names (e.g., "Yorkdale Mall") are rejected by landlords. The system mandates exact legal formulations for all 6 premier commercial REITs governing YM Inc. leases:
+1. **Verbatim Entity Naming:** COIs must explicitly name the legal property-owning entity, asset management firm, and mortgage lender. Generic marketing names (e.g., "Yorkdale Mall") are rejected by landlords. The system mandates exact legal formulations for all 6 premier commercial REITs governing SiteLine leases:
    - *Cadillac Fairview Standard:* `"The Cadillac Fairview Corporation Limited, Ontario Teachers' Pension Plan Board, and designated co-owners as their interests may appear."`
    - *Oxford Properties Standard:* `"OMERS Realty Corporation, Oxford Properties Group Inc., and their respective affiliates, subsidiaries, directors, officers, agents, and employees are added as Additional Insured."`
    - *Ivanhoé Cambridge Standard:* `"Ivanhoé Cambridge Inc., institutional pension co-owners, and designated property holding entities as Additional Insured."`
@@ -197,12 +197,12 @@ Underwriting standards are configured based on property jurisdiction (Canada vs.
    - *Simon Property Group Standard:* `"Simon Property Group, Inc., Simon Property Group, L.P., and designated property owning partnerships as Additional Insured."`
 2. **Endorsement Forms (US Leases):**
    - ISO Form **CG 20 10 04 13** (Ongoing Operations) combined with **CG 20 37 04 13** (Products & Completed Operations), or historic equivalent **CG 20 10 11 85**.
-   - Primary and Non-Contributory verbiage: Contractor’s policy must state that coverage is primary and any insurance maintained by landlord or YM Inc. is strictly excess and non-contributing.
+   - Primary and Non-Contributory verbiage: Contractor’s policy must state that coverage is primary and any insurance maintained by landlord or SiteLine is strictly excess and non-contributing.
 3. **Waiver of Subrogation:** Mandatory waiver in favor of the landlord and tenant across CGL, Commercial Auto, and Workers' Compensation policies.
 4. **Notice of Cancellation:** Mandatory **30 days advance written notice** of cancellation, non-renewal, or material reduction in coverage (10 days notice for non-payment of premium).
 
 ### 2.3 Automated OCR & Document Ingestion Pipeline
-The platform ingests ACORD 25 certificates (US) and CSIO Commercial Liability forms (Canada) via a secure REST endpoint (`POST /api/v1/compliance/coi/upload`) and an automated email gateway (`coi-processing@yminc.ca`).
+The platform ingests ACORD 25 certificates (US) and CSIO Commercial Liability forms (Canada) via a secure REST endpoint (`POST /api/v1/compliance/coi/upload`) and an automated email gateway (`coi-processing@siteline.example`).
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -270,7 +270,7 @@ Regional shopping centers operate under strict operational covenants to protect 
 Bulk infrastructure components cannot enter through passenger entrances or retail concourses:
 1. **Loading Dock Reservation Window:** Deliveries must occur between **06:00 and 09:00 EST**. Dock dwell time is capped at **30 minutes** per vehicle. Truck height clearance is restricted to **12 ft 6 in to 13 ft 6 in**; vehicles exceeding clearance are rejected at the security gate.
 2. **The 12-Foot Wiremold Pole Constraint:** Standard Wiremold 25DTP-4 power poles ship in rigid 10-foot or 12-foot aluminum extruded sections. Standard passenger elevator cabs have ceiling heights of 84 to 90 inches.
-3. **Platform Dimension Gating:** The YM Inc. platform records `freight_elevator_height_inches` across all mall properties. If freight cab height is $< 120\text{ inches}$ (10 ft) and depth is $< 108\text{ inches}$, the system automatically flags an order split, mandating **2-piece modular poles with field extension couplers** or initiates an approved stairwell rigging permit.
+3. **Platform Dimension Gating:** The SiteLine platform records `freight_elevator_height_inches` across all mall properties. If freight cab height is $< 120\text{ inches}$ (10 ft) and depth is $< 108\text{ inches}$, the system automatically flags an order split, mandating **2-piece modular poles with field extension couplers** or initiates an approved stairwell rigging permit.
 4. **Common Area Protection:** Crews must install continuous **1/4-inch Masonite sheets** or heavy-duty neoprene runners taped along the entire transit path between the freight elevator and store entrance. Wheels on all carts and pallet jacks must be rubber or polyurethane; steel wheels are prohibited.
 
 #### 2.4.3 Noisy-Work Moratorium Scheduling (Blackout Hours)
@@ -283,7 +283,7 @@ Bulk infrastructure components cannot enter through passenger entrances or retai
 4. **Life Safety & Dust Isolation:** Optical smoke detectors must be covered with approved dust caps ("sensor bagging") during drilling. Triggering an inadvertent false fire alarm results in municipal emergency response fines of **$1,500 to $3,500 per fire truck** plus landlord administrative fees of **$5,000 to $15,000**. Fire alarm zone isolation must be booked 24 hours in advance with the mall fire safety director.
 
 ### 2.5 Commercial Landlord Escalation Directory & REIT Specifications
-YM Inc. maintains dedicated operational relationships and API integrations with the premier commercial real estate developers in North America:
+SiteLine maintains dedicated operational relationships and API integrations with the premier commercial real estate developers in North America:
 
 ```
 +========================================================================================================================+
@@ -322,7 +322,7 @@ YM Inc. maintains dedicated operational relationships and API integrations with 
 ## 3. Comprehensive Landlord Compliance Risk Register & End-to-End Workflow Diagrams
 
 ### 3.1 Landlord Compliance Risk Register (RSK-LND-001 through RSK-LND-012)
-The following risk matrix details the 12 core compliance risks, contractual financial remedies, operational consequences, and software mitigation controls enforced across YM Inc.'s 376 retail stores:
+The following risk matrix details the 12 core compliance risks, contractual financial remedies, operational consequences, and software mitigation controls enforced across SiteLine's 376 retail stores:
 
 ```
 +========================================================================================================================+
@@ -412,7 +412,7 @@ flowchart TD
         O --> P[Security Verifies Gate Pass, COI Status & Photo IDs]
         P --> Q[Collect Security Badging Fee / Escort Deposit]
         Q --> R[Issue Physical Mall Contractor Badges & Freight Hoist Key]
-        R --> S[Technician Executes Mobile GPS Check-In in YM Inc. App]
+        R --> S[Technician Executes Mobile GPS Check-In in SiteLine App]
         S --> T[Upload Photo of Masonite Floor Protection & Fire Sensor Dust Covers]
         T --> U{Floor Protection & Dust Covers Valid?}
         U -- No --> V[App Blocks Work Order Activation: Mandatory Rectification]
@@ -434,16 +434,16 @@ flowchart TD
 
 ```
 ========================================================================================================================
-                                     YM INC. LANDLORD COMPLIANCE & ACCESS LIFECYCLE
+                                     SITELINE LANDLORD COMPLIANCE & ACCESS LIFECYCLE
 ========================================================================================================================
 
   PHASE 1: DOCUMENT INGESTION & AUTOMATED OCR VALIDATION
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
    [ Insurance Broker / Vendor ]
                 │
-                │ 1. Uploads ACORD 25 COI (PDF) via SaaS Portal or coi-processing@yminc.ca
+                │ 1. Uploads ACORD 25 COI (PDF) via SaaS Portal or coi-processing@siteline.example
                 ▼
-   [ YM Inc. Compliance Ingress Gateway (ASP.NET Core 10) ]
+   [ SiteLine Compliance Ingress Gateway (ASP.NET Core 10) ]
                 │
                 │ 2. Routes PDF stream to Azure AI Document Intelligence / PyMuPDF Layout Microservice
                 ▼
@@ -463,7 +463,7 @@ flowchart TD
 
   PHASE 2: LOGISTICS RESERVATION & LANDLORD PORTAL COORDINATION
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   [ YM Inc. Project Administrator / Automated Dispatch Engine ]
+   [ SiteLine Project Administrator / Automated Dispatch Engine ]
                 │
                 ├── Evaluates Task Acoustic Noise Profile:
                 │     ├── High Impact (Deck Anchoring / Coring) ──► Hard Locks to Night Window: 22:30 - 06:00
@@ -482,7 +482,7 @@ flowchart TD
                 │
                 ▼
    [ Landlord Operations Approval Received ]
-        └── YM Inc. System Issues: Digital Landlord Gate Pass & QR Dispatch Packet to Field Techs
+        └── SiteLine System Issues: Digital Landlord Gate Pass & QR Dispatch Packet to Field Techs
 
   PHASE 3: ON-SITE SECURITY CLEARANCE & PHYSICAL CHECK-IN
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -494,7 +494,7 @@ flowchart TD
                 └── Security Issues: Physical Mall Contractor Badges & Freight Elevator Key
                 │
                 ▼
-   [ YM Inc. Mobile Desktop Client (Field Specialist Check-In) ]
+   [ SiteLine Mobile Desktop Client (Field Specialist Check-In) ]
                 │
                 ├── Step 1: Geofence GPS Validation (Verifies Tech is within 250m of Target Mall)
                 ├── Step 2: Badge Number Ingestion (Logs Landlord Badge Serial Numbers)
@@ -524,7 +524,7 @@ flowchart TD
                 └── Surrenders Tech Government IDs & Returns Deposits
                 │
                 ▼
-   [ YM Inc. Field Specialist Mobile Check-Out (06:00 EST) ]
+   [ SiteLine Field Specialist Mobile Check-Out (06:00 EST) ]
                 │
                 ├── Step 1: Upload Shift Completion Photos (Clean Cash Wrap, Anchored Power Poles, Racks)
                 ├── Step 2: Security Sign-off Confirmation (Enters Security Guard Name & Badge Return Code)
@@ -768,7 +768,7 @@ The ASP.NET Core 10 API Gateway exposes dedicated endpoints for compliance workf
 ## 4. Field Contractor Coordination & Milestone Governance
 
 ### 4.1 Mandatory Pre-Dispatch Site Readiness Checklists
-No external trade partner is authorized for field dispatch until the 5-point **Pre-Dispatch Site Readiness Checklist** is verified and signed off by the assigned YM Inc. Field Specialist (PS1–PS4) or Project Administrator (PA). Premature field dispatches generate costly aborted truck rolls ($450–$750) and standby billing.
+No external trade partner is authorized for field dispatch until the 5-point **Pre-Dispatch Site Readiness Checklist** is verified and signed off by the assigned SiteLine Field Specialist (PS1–PS4) or Project Administrator (PA). Premature field dispatches generate costly aborted truck rolls ($450–$750) and standby billing.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -815,7 +815,7 @@ No external trade partner is authorized for field dispatch until the 5-point **P
    - Discarding wooden cable spools or batteries into mall compactors triggers immediate **$500 to $2,500 fine**.
 
 ### 4.2 Photographic & Digital Sign-Off Gates for Invoice Approval
-To eliminate unverified contractor billings, YM Inc. enforces an automated **Three-Gate Digital Sign-Off Architecture**. Contractor invoices cannot be processed or approved by Accounts Payable until all three gates achieve cryptographic approval in the platform.
+To eliminate unverified contractor billings, SiteLine enforces an automated **Three-Gate Digital Sign-Off Architecture**. Contractor invoices cannot be processed or approved by Accounts Payable until all three gates achieve cryptographic approval in the platform.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -903,7 +903,7 @@ Contractor standby billing is strictly controlled to eliminate unbudgeted operat
 │   Site Access Blocked           Notification Window           Remediation Decision     & Demobilize    │
 │  ┌──────────────────┐          ┌──────────────────┐          ┌──────────────────┐     ┌──────────────┐ │
 │  │ Tech arrives     │          │ Tech MUST call   │          │ PM contacts Mall │     │ Blocker      │ │
-│  │ at store. Door   │─────────►│ YM Inc. Hotline  │─────────►│ Security / GC.   │────►│ unresolved.  │ │
+│  │ at store. Door   │─────────►│ SiteLine Hotline  │─────────►│ Security / GC.   │────►│ unresolved.  │ │
 │  │ locked / no power│          │ & upload geo-    │          │ If remediated,   │     │ Tech ordered │ │
 │  │ / security deny. │          │ stamped photo.   │          │ work begins.     │     │ to demobilize│ │
 │  └──────────────────┘          └──────────────────┘          └──────────────────┘     └──────────────┘ │
@@ -925,7 +925,7 @@ Contractor standby billing is strictly controlled to eliminate unbudgeted operat
    - *Client / GC Fault (Standby APPROVED - Charged to GC Draw):* GC locks store premises; no power in electrical subpanel; ceiling framing incomplete.
    - *Landlord Fault (Standby APPROVED - Tenant Delay Claim Filed):* Mall telco room locked with security unavailable; dock master refuses scheduled freight elevator access.
 3. **The 15-Minute Rule & Evidence Protocol:**
-   - Tech must notify YM Inc. Operations via telephone hotline (`1-800-555-YMINC`) and upload a GPS-tagged, time-stamped photo of the physical obstruction within **15 minutes** of scheduled arrival.
+   - Tech must notify SiteLine Operations via telephone hotline (`1-800-555-SITE`) and upload a GPS-tagged, time-stamped photo of the physical obstruction within **15 minutes** of scheduled arrival.
    - **Forfeiture Clause:** Failure to notify within 15 minutes completely invalidates all standby claims. Standby billing will not be backdated.
 4. **Mandatory 2-Hour Standby Cap & Abort Order:**
    - Standby billing is strictly capped at a maximum of **two (2.0) billable hours** ($300 to $700 max).
@@ -937,7 +937,7 @@ Contractor standby billing is strictly controlled to eliminate unbudgeted operat
    - Failure to appear on-site (No-Show) or arrival $>60\text{ minutes}$ late: **$450 liquidated deduction** plus full reimbursement of any standby costs incurred by secondary trades.
 2. **First-Time-Right (FTR) Re-Work Penalty:**
    - If a contractor's milestone submission is rejected during digital audit (failed Fluke test, unplumb power pole, unlabeled patch panel), the contractor must execute physical remediation within **24 hours**.
-   - **Cost Allocation:** The contractor absorbs 100% of remediation travel, labor hours, and replacement material costs. YM Inc. will never authorize a secondary trip charge or truck roll fee for remediation of sub-standard work.
+   - **Cost Allocation:** The contractor absorbs 100% of remediation travel, labor hours, and replacement material costs. SiteLine will never authorize a secondary trip charge or truck roll fee for remediation of sub-standard work.
 3. **Critical Opening Delay Damages:**
    - In the event an unexcused contractor delay directly pushes the store turnover past the `merchandising_start_date` or prevents the scheduled POS commissioning, resulting in a delayed Grand Opening, the contractor is assessed liquidated damages of **$1,500 to $5,000 per day** representing lost retail gross margin and landlord delay penalties.
 
@@ -957,7 +957,7 @@ When a contracted vendor fails or signals imminent operational default:
          │
          ▼
      T - 22 Hours: Formal 2-Hour Cure Notice Issued
-     │   YM Inc. PM transmits written Notice of Immediate Default via email & portal.
+     │   SiteLine PM transmits written Notice of Immediate Default via email & portal.
      │   Vendor given exactly 120 minutes to assign technician and provide direct phone.
      │
      ├─► Vendor cures default: confirms qualified tech with valid credentials ──► [PROCEED]
@@ -967,7 +967,7 @@ When a contracted vendor fails or signals imminent operational default:
          ▼
      T - 20 Hours: Automatic Secondary Trade Dispatch Triggered
      │   • Primary Work Order terminated for cause.
-     │   • YM Inc. dispatches Secondary Standby Trade Partner (e.g., Black Box Rapid Response).
+     │   • SiteLine dispatches Secondary Standby Trade Partner (e.g., Black Box Rapid Response).
      │   • Secondary trade contracted at premium 1.25x emergency rate.
      │
      ▼
@@ -1030,7 +1030,7 @@ Field deployment progresses through five chronological phases. Each phase requir
 ```
 
 ### 5.2 Multi-Dimensional Quantitative SLA Scoring Model
-YM Inc. evaluates vendor performance quarterly across five objective, data-driven dimensions:
+SiteLine evaluates vendor performance quarterly across five objective, data-driven dimensions:
 
 ```
 +========================================================================================================================+
@@ -1039,7 +1039,7 @@ YM Inc. evaluates vendor performance quarterly across five objective, data-drive
 | Dimension         | Metric Name                  | Target SLA | Weight | Mathematical Measurement Formula              |
 +-------------------+------------------------------+------------+--------+-----------------------------------------------+
 | D1: Punctuality   | On-Time Arrival Rate (P)     | >= 98.0%   | 20%    | P = (On-Time Dispatches / Total Dispatches)*100|
-| D2: Adherence     | Milestone Schedule Rate (M)  | >= 95.0%   | 25%    | M = (On-Time Milestones / Total Milestones)*100|
+| D2: Adherence     | Milestone Schedule Rate (MW)  | >= 95.0%   | 25%    | M = (On-Time Milestones / Total Milestones)*100|
 | D3: Quality & FTR | First-Time-Right Rate (FTR)  | >= 97.0%   | 25%    | FTR = (1 - (Rework Orders / Total Orders))*100|
 | D4: Mall Safety   | Landlord & Safety Score (S)  | 100.0%     | 15%    | S = 100 - SUM(Fines*20 + Violations*25)       |
 | D5: Billing Acc.  | First-Pass Invoice Rate (B)  | >= 98.0%   | 15%    | B = (Correct Invoices / Total Invoices)*100   |
@@ -1079,7 +1079,7 @@ Where $P, M, FTR, S, B$ represent dimension scores clamped between 0 and 100.
 └────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Tier 1 (Preferred Partner - Score $\ge 92.0$):** Primary dispatch priority across high-profile flagship store rollouts (Urban Planet, Bluenotes, West 49); automated invoice clearance with **Fast-Track Net-14 payment terms**.
+- **Tier 1 (Preferred Partner - Score $\ge 92.0$):** Primary dispatch priority across high-profile flagship store rollouts (Northpoint, Indigo Grove, Kickgrind); automated invoice clearance with **Fast-Track Net-14 payment terms**.
 - **Tier 2 (Standard Qualified Trade - Score $80.0–91.9$):** Standard regional project allocations; Net-30 payment terms; random physical spot-checks on 10% of completed sites.
 - **Tier 3 (Probationary Status - Score $70.0–79.9$):** Placed on a formal **30-Day Performance Improvement Plan (PIP)**; project volume capped at $<10\%$ of regional fleet; Net-45 payment terms; 100% on-site physical inspection before milestone sign-off.
 - **Disqualified / Debarred (Score $<70.0$ or $>2$ Stop-Work Orders):** Master services agreement terminated for cause; vendor disabled in procurement database for a minimum 12-month moratorium.
@@ -1088,11 +1088,11 @@ Where $P, M, FTR, S, B$ represent dimension scores clamped between 0 and 100.
 
 ```
 ====================================================================================================
-                        YM INC. VENDOR PERFORMANCE & SLA SCORECARD
+                        SITELINE VENDOR PERFORMANCE & SLA SCORECARD
 ====================================================================================================
 Vendor Name: TDX Tech / TDX Global Services          Evaluation Quarter: FY2026 Q3 (NRF 4-5-4)
 Primary Trade: Low-Voltage Structured Cabling        Evaluator: Lead Field Specialist (PS1)
-Contract ID: YM-VND-LV-2026-08                      Total Projects Audited: 42 Retail Stores
+Contract ID: SiteLine-VND-LV-2026-08                      Total Projects Audited: 42 Retail Stores
 ====================================================================================================
 
 1. QUANTITATIVE PERFORMANCE METRICS AUDIT:
@@ -1123,8 +1123,8 @@ Commercial Actions Authorized:
 4. Corrective Action Item: 3 invoices submitted with missing base boot photographs; vendor accounting team reminded that photographic sign-off gates are automated prerequisites for payment release.
 
 Approvals:
-YM Inc. Director of Store Construction: _______________________ Date: 2026-10-20
-YM Inc. Procurement & Vendor Manager:   _______________________ Date: 2026-10-20
+SiteLine Director of Store Construction: _______________________ Date: 2026-10-20
+SiteLine Procurement & Vendor Manager:   _______________________ Date: 2026-10-20
 Vendor Executive Representative:        _______________________ Date: 2026-10-20
 ====================================================================================================
 ```
@@ -1143,11 +1143,11 @@ Operational governance establishes strict separation of duties and single-point 
 | Role ID | Role Title              | Primary Persona       | Core Enterprise Mandate     | Primary Software Toolset     |
 +---------+-------------------------+-----------------------+-----------------------------+------------------------------+
 | PM      | Project Manager         | Marcus Vance          | Capital delivery, budget    | Next.js SaaS Corporate       |
-|         |                         | (mvance@yminc.ca)     | control, milestone sign-off,| Portal, Desktop Client       |
+|         |                         | (mvance@siteline.example)     | control, milestone sign-off,| Portal, Desktop Client       |
 |         |                         |                       | vendor contract governance. | (Executive Mode)             |
 +---------+-------------------------+-----------------------+-----------------------------+------------------------------+
 | PA      | Project Administrator   | Claire Tremblay       | Logistics coordination, COI | Next.js SaaS Corporate       |
-|         |                         | (ctremblay@yminc.ca)  | submission, carrier order   | Portal, Desktop Client       |
+|         |                         | (ctremblay@siteline.example)  | submission, carrier order   | Portal, Desktop Client       |
 |         |                         |                       | tracking, PO issuance.      | (Administrator Mode)         |
 +---------+-------------------------+-----------------------+-----------------------------+------------------------------+
 | PS1–PS4 | Field Project           | Terry O'Connor (PS1)  | Physical on-site audit,     | .NET 10 Desktop Client       |
@@ -1307,7 +1307,7 @@ Retail organizations operate on the **National Retail Federation (NRF) 4-5-4 Ret
 - **53-Week Leap Adjustment:** Every 5 to 6 years, an extra week (Week 53) is appended to Q4 (Month 12 becomes 5 weeks) to absorb the fractional Gregorian day drift ($365 - 364 = 1$ day/year). Next 53-week year: **FY 2028**. *(Note: This formally rectifies desktop defect `DEF-005` in `DatabaseService.cs`).*
 
 #### 6.5.2 Mandatory Deployment Blackout Freeze Windows
-During peak retail revenue periods, any technology failure or field disruption causes catastrophic sales loss. YM Inc. strictly enforces **three mandatory corporate deployment freeze windows**:
+During peak retail revenue periods, any technology failure or field disruption causes catastrophic sales loss. SiteLine strictly enforces **three mandatory corporate deployment freeze windows**:
 
 ```
 +========================================================================================================+
@@ -1463,12 +1463,12 @@ P1 Incident Logged ──► Auto-Notification ──► Virtual War Room ──
 - **Scenario:** Mall security stops low-voltage technicians at the service dock due to an unreceived COI endorsement or unauthorized contractor personnel.
 - **Countermeasure Workflow:**
   1. **Direct Security Escalation:** Tech contacts PA immediately. PA dials Mall Security Dispatch directly from `mall_properties.security_dispatch_phone`.
-  2. **Instant Insurance Broker Intervention:** PA triggers priority escalation to YM Inc.'s corporate broker (Marsh / Aon). Broker issues an updated ACORD 25 COI naming the specific landlord entity and property manager as Additional Insured within 60 minutes.
+  2. **Instant Insurance Broker Intervention:** PA triggers priority escalation to SiteLine's corporate broker (Marsh / Aon). Broker issues an updated ACORD 25 COI naming the specific landlord entity and property manager as Additional Insured within 60 minutes.
   3. **Digital Delivery:** Endorsement transmitted directly to Mall General Manager and Security Director.
   4. **Executive Intervention:** If local security remains unresponsive, VP of Real Estate contacts Regional Portfolio Director (e.g. Cadillac Fairview VP of Property Management), executing a corporate lease-level override.
 
 ### 7.4 Fleet Composition & 3-Tier Banner Matrix
-YM Inc.'s store network consists of **376 retail stores across 13 commercial apparel banners**, operating across Canada and the United States:
+SiteLine's store network consists of **376 retail stores across 13 commercial apparel banners**, operating across Canada and the United States:
 
 ```
 +====================================================================================================================+
@@ -1476,22 +1476,22 @@ YM Inc.'s store network consists of **376 retail stores across 13 commercial app
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
 | Tier   | Banner Names        | Store Count| Typical SqFt| Register Density| Power Pole Needs  | Operational Footprint|
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
-| T1     | Urban Planet (UP)   | 78         | 12,000–25k  | 4–8 Registers | 3–4 Wiremold Poles| Large-format flagship|
-|        | Bluenotes (BN)      | 55         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | Mall-based youth denim|
-|        | West 49 (W49)       | 25         | 3,500–5,500 | 2–3 Registers | 2 Wiremold Poles  | Action sports & skate|
+| T1     | Northpoint (NPT)   | 78         | 12,000–25k  | 4–8 Registers | 3–4 Wiremold Poles| Large-format flagship|
+|        | Indigo Grove (IG)      | 55         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | Mall-based youth denim|
+|        | Kickgrind (KG)       | 25         | 3,500–5,500 | 2–3 Registers | 2 Wiremold Poles  | Action sports & skate|
 |        | *Subtotal Tier 1*   | **158**    | *High Vol.* | *High Drop Ct*| *High Complexity* | *Canada Nationwide*  |
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
-| T2     | Suzy Shier (SS)     | 42         | 3,000–5,000 | 2–3 Registers | 2 Wiremold Poles  | Women's contemporary |
-|        | Sirens (SRN)        | 38         | 3,500–6,000 | 2–3 Registers | 2 Wiremold Poles  | Trend-forward fashion|
-|        | Le Château (LC)     | 12         | 4,000–6,500 | 2–3 Registers | 2 Wiremold Poles  | Elevated dresses/wear|
-|        | Forever 21 (F21)    | 8          | 10,000–20k  | 4–6 Registers | 3–4 Wiremold Poles| High-profile flagships|
-|        | Urban Kids (UK)     | 8          | 3,000–5,000 | 2 Registers   | 1–2 Wiremold Poles| Standalone & combo   |
-|        | Stitches/UB/Other   | 4          | 3,500–5,000 | 2 Registers   | 1–2 Wiremold Poles| Specialty / outlet   |
+| T2     | Maven & Vale (MV)     | 42         | 3,000–5,000 | 2–3 Registers | 2 Wiremold Poles  | Women's contemporary |
+|        | Coral Street (CST)        | 38         | 3,500–6,000 | 2–3 Registers | 2 Wiremold Poles  | Trend-forward fashion|
+|        | Hollis Lane (HL)     | 12         | 4,000–6,500 | 2–3 Registers | 2 Wiremold Poles  | Elevated dresses/wear|
+|        | Brightknot (BK)    | 8          | 10,000–20k  | 4–6 Registers | 3–4 Wiremold Poles| High-profile flagships|
+|        | Little Thread (LT)     | 8          | 3,000–5,000 | 2 Registers   | 1–2 Wiremold Poles| Standalone & combo   |
+|        | Basics Co/UB/Other   | 4          | 3,500–5,000 | 2 Registers   | 1–2 Wiremold Poles| Specialty / outlet   |
 |        | *Subtotal Tier 2*   | **112**    | *Medium*    | *Standard*    | *Moderate Comp.*  | *Canada & Regional*  |
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
-| T3     | Charlotte Russe     | 52         | 5,000–8,000 | 3–5 Registers | 2–3 Wiremold Poles| US Malls / Outlets   |
-|        | rue21 (R21)         | 44         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | US Malls & Strips    |
-|        | Mandee (M)          | 10         | 4,000–6,000 | 2–3 Registers | 2 Wiremold Poles  | US Northeast corridor|
+| T3     | Rosalind     | 52         | 5,000–8,000 | 3–5 Registers | 2–3 Wiremold Poles| US Malls / Outlets   |
+|        | Avenue Nine (AN)         | 44         | 4,500–7,000 | 3–4 Registers | 2 Wiremold Poles  | US Malls & Strips    |
+|        | Meadow (MW)          | 10         | 4,000–6,000 | 2–3 Registers | 2 Wiremold Poles  | US Northeast corridor|
 |        | *Subtotal Tier 3*   | **106**    | *US Fleet*  | *US Telecom*  | *US Compliance*   | *United States Fleet*|
 +--------+---------------------+------------+-------------+---------------+-------------------+----------------------+
 | TOTAL  | 13 APPAREL BANNERS  | **376**    |             |               |                   | NORTH AMERICA        |
@@ -1526,11 +1526,11 @@ To eliminate transit waste and optimize field coverage, the 376 stores are organ
 ```
 
 #### Detailed Territory Allocations:
-1. **Cluster 1: Greater Toronto Area & Central Ontario (110 Stores):** Lead: **PS1 — Terry O'Connor** (`toconnor@yminc.ca`). Properties: Toronto Eaton Centre, Yorkdale, Square One, Scarborough Town Centre, Vaughan Mills, Fairview Mall. High-density driving routes from corporate HQ.
-2. **Cluster 2: Quebec & Eastern Canada (55 Stores):** Lead: **PS4 — Sarah Jenkins** (`sjenkins@yminc.ca` - Bilingual French/English). Properties: Carrefour Laval, Montreal Eaton Centre, Place Ste-Foy, Promenades Gatineau, Place Rosemère, Halifax Shopping Centre. Manages French Bill 96 and CCQ union labor regulations.
+1. **Cluster 1: Greater Toronto Area & Central Ontario (110 Stores):** Lead: **PS1 — Terry O'Connor** (`toconnor@siteline.example`). Properties: Toronto Eaton Centre, Yorkdale, Square One, Scarborough Town Centre, Vaughan Mills, Fairview Mall. High-density driving routes from corporate HQ.
+2. **Cluster 2: Quebec & Eastern Canada (55 Stores):** Lead: **PS4 — Sarah Jenkins** (`sjenkins@siteline.example` - Bilingual French/English). Properties: Carrefour Laval, Montreal Eaton Centre, Place Ste-Foy, Promenades Gatineau, Place Rosemère, Halifax Shopping Centre. Manages French Bill 96 and CCQ union labor regulations.
 3. **Cluster 3: Western Canada (65 Stores):** Lead: **PS4 — Sarah Jenkins** (Co-coverage with certified local trade partners). Properties: Metropolis at Metrotown, West Edmonton Mall, CF Chinook Centre, CF Market Mall, CF Polo Park. Scheduled 1-week field tours along major airline corridors.
-4. **Cluster 4: US Northeast & Mid-Atlantic (50 Stores):** Lead: **PS2 — Danielle Levy** (`dlevy@yminc.com`). Properties: Garden State Plaza (NJ), Roosevelt Field (NY), King of Prussia (PA), Queens Center (NY), Willowbrook Mall. Ground hub out of New York / New Jersey metro area.
-5. **Cluster 5: US Midwest, South & West Coast (56 Stores):** Lead: **PS3 — Hector Ruiz** (`hruiz@yminc.com`). Properties: Woodfield Mall (Chicago), The Galleria (Houston), Grapevine Mills (Dallas), Sawgrass Mills (Sunrise), Ontario Mills (CA). Hubbed out of Chicago / Dallas.
+4. **Cluster 4: US Northeast & Mid-Atlantic (50 Stores):** Lead: **PS2 — Danielle Levy** (`dlevy@siteline.example`). Properties: Garden State Plaza (NJ), Roosevelt Field (NY), King of Prussia (PA), Queens Center (NY), Willowbrook Mall. Ground hub out of New York / New Jersey metro area.
+5. **Cluster 5: US Midwest, South & West Coast (56 Stores):** Lead: **PS3 — Hector Ruiz** (`hruiz@siteline.example`). Properties: Woodfield Mall (Chicago), The Galleria (Houston), Grapevine Mills (Dallas), Sawgrass Mills (Sunrise), Ontario Mills (CA). Hubbed out of Chicago / Dallas.
 
 ### 7.6 Resource Leveling & Corridor Sweep Routing Model
 To balance workload, prevent engineer burnout, and optimize travel logistics:
@@ -1541,7 +1541,7 @@ $$\text{Total Fleet Capacity (4 Specialists)} = 4 \times 6.4 \approx 25.6 \text{
 
 #### Operational Execution Rules:
 1. **Tiered Specialist Intervention:**
-   - **Tier 1 Flagship Stores:** Mandatory on-site presence of YM Inc. Field Specialist for Fluke DSX testing, power pole structural sign-off, and POS go-live.
+   - **Tier 1 Flagship Stores:** Mandatory on-site presence of SiteLine Field Specialist for Fluke DSX testing, power pole structural sign-off, and POS go-live.
    - **Tier 2/3 Standard Stores:** Hybrid deployment model. Local contractor pulls cabling and uploads `.FLW` file. Specialist conducts remote verification via SaaS Portal, followed by a targeted 1-day on-site commissioning for POS hardware.
 2. **The "Corridor Sweep" Methodology:** Specialists never travel to a single isolated store. Trips are clustered into contiguous geographical corridors (e.g., Highway 2 corridor in Alberta: Calgary $\rightarrow$ Red Deer $\rightarrow$ Edmonton; New Jersey Turnpike corridor: Philadelphia $\rightarrow$ Central NJ $\rightarrow$ NYC). Minimum 2, maximum 4 store turnovers per travel circuit.
 
@@ -1550,7 +1550,7 @@ The fleetwide implementation is organized into **four execution waves**, schedul
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                             YM INC. 4-WAVE FLEET ROLLOUT TIMELINE (NRF FISCAL YEAR 2026/2027)                      │
+│                             SITELINE 4-WAVE FLEET ROLLOUT TIMELINE (NRF FISCAL YEAR 2026/2027)                      │
 └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 
 Q1 (Weeks 1-13)           Q2 (Weeks 14-26)          Q3 (Weeks 27-39)                Q4 (Weeks 40-52)
@@ -1571,37 +1571,37 @@ Feb - Mar - Apr           May - Jun - Jul           Aug - Sep - Oct             
 #### Detailed Wave Specifications:
 1. **Wave 0: Foundation Setup & Tool Staging (NRF Q1 Weeks 1–4 / February 2026):** Zero physical store cutovers. Apply schema migrations (resolving `circuit_details` and NRF calendar offsets). Deploy ASP.NET Core 10 API Gateway and PgBouncer connection pooler. Distribute 10x pre-configured Cradlepoint 5G Emergency Go-Bags to regional depots. Conduct contractor alignment seminars with Granite, TDX, Bell, and Comcast.
 2. **Wave 1: Flagship Pilot Deployment (NRF Q1 Weeks 5–8 / March 2026):** Deploy across **4 Pilot Flagships**:
-   - *Store #1021 — Urban Planet, Yorkdale Shopping Centre (Toronto, ON):* 18,500 sq ft, 6 registers, 4 power poles, 48 Cat6 drops, Bell Fiber DIA + Telus 5G.
-   - *Store #2014 — Bluenotes, Carrefour Laval (Laval, QC):* 5,800 sq ft, 3 registers, 2 power poles, 28 drops, Bell Fiber DIA + Rogers LTE, Bill 96 French documentation.
-   - *Store #6102 — West 49, CF Chinook Centre (Calgary, AB):* 4,200 sq ft, 2 registers, 2 power poles, 24 drops, Telus Fiber DIA + Bell LTE.
-   - *Store #4002 — Charlotte Russe, Garden State Plaza (Paramus, NJ):* 6,500 sq ft, 4 registers, 3 power poles, 32 drops, Comcast Fiber DIA + Verizon 5G.
+   - *Store #1021 — Northpoint, Yorkdale Shopping Centre (Toronto, ON):* 18,500 sq ft, 6 registers, 4 power poles, 48 Cat6 drops, Bell Fiber DIA + Telus 5G.
+   - *Store #2014 — Indigo Grove, Carrefour Laval (Laval, QC):* 5,800 sq ft, 3 registers, 2 power poles, 28 drops, Bell Fiber DIA + Rogers LTE, Bill 96 French documentation.
+   - *Store #6102 — Kickgrind, CF Chinook Centre (Calgary, AB):* 4,200 sq ft, 2 registers, 2 power poles, 24 drops, Telus Fiber DIA + Bell LTE.
+   - *Store #4002 — Rosalind, Garden State Plaza (Paramus, NJ):* 6,500 sq ft, 4 registers, 3 power poles, 32 drops, Comcast Fiber DIA + Verizon 5G.
    - *Success Gates:* 100% automated ingestion of Fluke `.FLW` datasets; zero packet drop during simulated WAN 1 fiber cutover to Cradlepoint cellular; 14 days of error-free operational trading.
-3. **Wave 2: High-Density Regional Core Rollout (NRF Q1 W9 to Q2 W24 / April – June 2026):** **120 Stores** focused on Tier 1 Urban Planet and Bluenotes stores across the Greater Toronto Area, Ontario, and Montreal. Clustered corridor rollouts led by PS1 and PS4. **Mandatory Milestone:** 100% of Wave 2 stores commissioned by **Week 24 (mid-July)**, providing a 3-week buffer before the Back-to-School blackout.
+3. **Wave 2: High-Density Regional Core Rollout (NRF Q1 W9 to Q2 W24 / April – June 2026):** **120 Stores** focused on Tier 1 Northpoint and Indigo Grove stores across the Greater Toronto Area, Ontario, and Montreal. Clustered corridor rollouts led by PS1 and PS4. **Mandatory Milestone:** 100% of Wave 2 stores commissioned by **Week 24 (mid-July)**, providing a 3-week buffer before the Back-to-School blackout.
 4. **[FREEZE 1: Back-to-School Freeze (NRF Q3 Weeks 28–31 / August 2026)]:** Soft freeze: Zero store touches or network cutovers in active retail stores. Focus shifts to off-site staging and pre-programming Meraki/Cradlepoint appliances for Wave 3.
-5. **Wave 3: Specialty Banners & US Chains (NRF Q3 Weeks 32–40 / August – October 2026):** **150 Stores** focusing on Tier 2 Specialty (Sirens, Suzy Shier, Le Château) and Tier 3 US Chains (Charlotte Russe, rue21, Mandee). PS2 (US Northeast) and PS3 (US Midwest/South) mobilize across US mall networks. **Hard Cutoff:** All Wave 3 commissioning must complete on or before **Friday of Week 40 (October 16, 2026)**. Incomplete stores placed on hold until Q1.
+5. **Wave 3: Specialty Banners & US Chains (NRF Q3 Weeks 32–40 / August – October 2026):** **150 Stores** focusing on Tier 2 Specialty (Coral Street, Maven & Vale, Hollis Lane) and Tier 3 US Chains (Rosalind, Avenue Nine, Meadow). PS2 (US Northeast) and PS3 (US Midwest/South) mobilize across US mall networks. **Hard Cutoff:** All Wave 3 commissioning must complete on or before **Friday of Week 40 (October 16, 2026)**. Incomplete stores placed on hold until Q1.
 6. **[FREEZE 2: Q4 Holiday Peak Freeze (NRF Q3 W41 to Q4 W48 / Oct – Dec 2026)]:** Absolute fleetwide moratorium. Zero technician dispatches, zero store visits, zero router configuration pushes. Field Specialists provide on-call tier-3 support for P1 emergency store outages only.
 7. **[FREEZE 3: Boxing Week & Fiscal Year-End Inventory Freeze (NRF Q4 W48–W52 / Dec 2026 – Jan 2027)]:** Year-end close. Peak Canadian clearance trading followed by store physical inventory audits. Zero database schema changes, POS updates, or telecom reconfigurations permitted.
-8. **Wave 4: Secondary Fleet Mop-Up & Decommissions (Following Fiscal Year Q1 W1–W12 / Feb – Apr 2027):** **Remaining 102 Stores** (Secondary tier stores, outlet locations, rural Canadian locations, downsized relocations, and lease decommissions). Outcome: 100% of YM Inc.'s 376 retail stores fully migrated to the target Hybrid Cloud SaaS Architecture and operational governance standard.
+8. **Wave 4: Secondary Fleet Mop-Up & Decommissions (Following Fiscal Year Q1 W1–W12 / Feb – Apr 2027):** **Remaining 102 Stores** (Secondary tier stores, outlet locations, rural Canadian locations, downsized relocations, and lease decommissions). Outcome: 100% of SiteLine's 376 retail stores fully migrated to the target Hybrid Cloud SaaS Architecture and operational governance standard.
 
 ### 7.8 Governance Sign-Off & Implementation Roadmap
-This Operational and Business Execution Playbook serves as the formal operational contract between YM Inc. Retail Store Operations, Corporate IT Infrastructure, Store Construction, and all external trade partners. Compliance is mandatory for all capital store projects.
+This Operational and Business Execution Playbook serves as the formal operational contract between SiteLine Retail Store Operations, Corporate IT Infrastructure, Store Construction, and all external trade partners. Compliance is mandatory for all capital store projects.
 
 ```
 ====================================================================================================
-                        YM INC. EXECUTIVE GOVERNANCE SIGN-OFF
+                        SITELINE EXECUTIVE GOVERNANCE SIGN-OFF
 ====================================================================================================
-Document Reference: YM-PLAYBOOK-M4-2026-V1
+Document Reference: SiteLine-PLAYBOOK-M4-2026-V1
 Effective Date: November 1, 2026
 Mandatory Review Cadence: Annual (Concurrence with NRF Calendar Alignment)
 
 Authorized Approvals:
 
 Marcus Vance, PMP                                  Elena Rostova
-Director of Store IT Infrastructure, YM Inc.       Vice President of Retail Operations, YM Inc.
+Director of Store IT Infrastructure, SiteLine       Vice President of Retail Operations, SiteLine
 Date: 2026-10-20                                   Date: 2026-10-20
 
 Claire Tremblay                                    Tariq Mansoor
-Lead Project Administrator, YM Inc.                Director of Store Construction & Real Estate, YM Inc.
+Lead Project Administrator, SiteLine                Director of Store Construction & Real Estate, SiteLine
 Date: 2026-10-20                                   Date: 2026-10-20
 ====================================================================================================
 ```

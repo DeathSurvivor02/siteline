@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class RosterImportWindow : Window
     {
@@ -16,7 +16,7 @@ namespace YMInc.StoreDeploymentApp.Views
         private void BrowseButton_Click(object sender, RoutedEventArgs e)
         {
             SelectedFileText.Text = "Loaded: importer/sample_store_roster.csv (Validated)";
-            StatusResultText.Text = "Storefront records validated against YM Inc. 3NF schema.";
+            StatusResultText.Text = "Storefront records validated against SiteLine 3NF schema.";
             StatusResultText.Visibility = Visibility.Visible;
             SyncButton.IsEnabled = true;
         }

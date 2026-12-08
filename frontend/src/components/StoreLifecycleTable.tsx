@@ -34,16 +34,16 @@ export const StoreLifecycleTable: React.FC<StoreLifecycleTableProps> = ({
   onSelectBanner,
 }) => {
   const bannersList: { code: BrandCode; name: string }[] = [
-    { code: 'BN', name: 'Bluenotes' },
-    { code: 'CR', name: 'Charlotte Russe' },
-    { code: 'UP', name: 'Urban Planet' },
-    { code: 'R21', name: 'rue21' },
-    { code: 'M', name: 'Mandee' },
-    { code: 'SS', name: 'Suzy Shier' },
-    { code: 'LC', name: 'Le Château' },
-    { code: 'F21', name: 'Forever 21' },
-    { code: 'UK', name: 'Urban Kids' },
-    { code: 'W49', name: 'West 49' },
+    { code: 'IG', name: 'Indigo Grove' },
+    { code: 'RL', name: 'Rosalind' },
+    { code: 'NPT', name: 'Northpoint' },
+    { code: 'AN', name: 'Avenue Nine' },
+    { code: 'MW', name: 'Meadow' },
+    { code: 'MV', name: 'Maven & Vale' },
+    { code: 'HL', name: 'Hollis Lane' },
+    { code: 'BK', name: 'Brightknot' },
+    { code: 'LT', name: 'Little Thread' },
+    { code: 'KG', name: 'Kickgrind' },
   ];
 
   const getHealthBadge = (health: HealthStatus) => {

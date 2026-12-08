@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class AddStoreWindow : Window
     {
@@ -99,8 +99,8 @@ namespace YMInc.StoreDeploymentApp.Views
 
             // Banner details
             var bannerItem = BannerCombo.SelectedItem as ComboBoxItem;
-            string bannerCode = bannerItem?.Tag?.ToString() ?? "CR";
-            string bannerName = bannerItem?.Content?.ToString()?.Split('(')[0].Trim() ?? "Charlotte Russe";
+            string bannerCode = bannerItem?.Tag?.ToString() ?? "RL";
+            string bannerName = bannerItem?.Content?.ToString()?.Split('(')[0].Trim() ?? "Rosalind";
 
             // Project Type
             string projectType = (ProjectTypeCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "New Store Opening";

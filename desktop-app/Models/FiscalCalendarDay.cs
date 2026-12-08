@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace YMInc.StoreDeploymentApp.Models
+namespace SiteLine.StoreDeploymentApp.Models
 {
     public class CalendarWorkItem
     {

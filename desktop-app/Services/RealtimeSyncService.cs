@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using Npgsql;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     public class StoreChangeEvent
     {

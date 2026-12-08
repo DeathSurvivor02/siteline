@@ -34,7 +34,7 @@ async function testConnection() {
 
     // 2. Verify master banners
     const bannersRes = await client.query('SELECT banner_code, banner_name FROM banners ORDER BY banner_code;');
-    console.log(`[PASS] Found ${bannersRes.rows.length} YM Inc. banners:`);
+    console.log(`[PASS] Found ${bannersRes.rows.length} SiteLine banners:`);
     bannersRes.rows.forEach(b => console.log(`       - ${b.banner_code}: ${b.banner_name}`));
 
     // 3. Verify sample stores

@@ -3,7 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace YMInc.StoreDeploymentApp.Services
+namespace SiteLine.StoreDeploymentApp.Services
 {
     /// <summary>
     /// Enterprise Cryptographic Security Service implementing Salt and Pepper password hashing.
@@ -16,7 +16,7 @@ namespace YMInc.StoreDeploymentApp.Services
         private const int DefaultIterations = 100_000;
         private const int SaltSizeBytes = 32;
         private const int HashSizeBytes = 32;
-        private static readonly string FallbackPepper = "YM_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5";
+        private static readonly string FallbackPepper = "SITELINE_ENTERPRISE_PEPPER_SECURE_2026_9f8b4c2e1a7d5";
 
         private static string? _cachedPepper;
 

@@ -1,5 +1,5 @@
 /**
- * YM Inc. Store Tracking Project: Universal PostgreSQL Migration & Seed Runner
+ * SiteLine Store Tracking Project: Universal PostgreSQL Migration & Seed Runner
  * Usage:
  *   node db/migrate.js [--seeds] [--schema-only]
  */
@@ -20,7 +20,7 @@ const includeSeeds = process.argv.includes('--seeds') || process.argv.includes('
 
 async function run() {
   console.log('==================================================================');
-  console.log('  YM Inc. Store Tracking Project: Database Migration Engine       ');
+  console.log('  SiteLine Store Tracking Project: Database Migration Engine       ');
   console.log('==================================================================');
 
   // Obfuscate credentials when printing

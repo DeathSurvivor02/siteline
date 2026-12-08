@@ -5,10 +5,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class ActivityHistoryWindow : Window
     {
@@ -124,7 +124,7 @@ namespace YMInc.StoreDeploymentApp.Views
             {
                 Title = "Export Operator Change History to CSV",
                 Filter = "CSV Files (*.csv)|*.csv",
-                FileName = $"YMInc_ChangeHistory_{DateTime.Now:yyyyMMdd_HHmm}.csv"
+                FileName = $"SiteLine_ChangeHistory_{DateTime.Now:yyyyMMdd_HHmm}.csv"
             };
 
             if (dlg.ShowDialog() == true)

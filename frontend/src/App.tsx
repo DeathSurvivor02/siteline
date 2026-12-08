@@ -104,7 +104,7 @@ export function App() {
 
       {/* FOOTER */}
       <footer className="border-t border-slate-900 bg-slate-950/80 py-4 text-center text-xs text-slate-500">
-        YM Inc. Store Deployment & Technical Operations Platform • Fiscal 2026 Engine
+        SiteLine Store Deployment & Technical Operations Platform • Fiscal 2026 Engine
       </footer>
 
       {/* MODALS & DRAWERS */}

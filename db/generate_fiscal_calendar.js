@@ -1,5 +1,5 @@
 /**
- * Generates the complete NRF 4-5-4 Retail Fiscal Calendar for YM Inc.
+ * Generates the complete NRF 4-5-4 Retail Fiscal Calendar for SiteLine
  * Covers Fiscal Years 2025, 2026, and 2027 (1,000+ daily calendar records).
  */
 const { Client } = require('pg');

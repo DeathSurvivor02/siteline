@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 001
+-- SiteLine Store Tracking Project: Migration 001
 -- File: db/migrations/001_management_hierarchy.sql
 -- Description: Management Hierarchy, Geographic Territories, Banners, & Malls
 -- ============================================================================
@@ -137,7 +137,7 @@ CREATE TABLE IF NOT EXISTS mall_requirements (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 002
+-- SiteLine Store Tracking Project: Migration 002
 -- File: db/migrations/002_stores_and_lifecycle.sql
 -- Description: Retail Stores Master, Attributes, Infrastructure & Lifecycle
 -- ============================================================================
@@ -234,7 +234,7 @@ CREATE TABLE IF NOT EXISTS store_contacts (
         'Landlord Operations Manager', 'Mall Security Director', 'General Contractor PM',
         'General Contractor Superintendent', 'Electrical Contractor Lead', 
         'Low-Voltage Cabling Lead', 'Telecom Carrier Field Tech', 'Store Manager',
-        'YM Inc Project Manager', 'YM Inc IT Systems Engineer'
+        'SiteLine Project Manager', 'SiteLine IT Systems Engineer'
     )),
     full_name VARCHAR(120) NOT NULL,
     organization VARCHAR(150) NOT NULL,
@@ -462,7 +462,7 @@ CREATE TABLE IF NOT EXISTS weekly_store_snapshots (
     CONSTRAINT uq_store_snapshot_date UNIQUE (store_id, snapshot_date)
 );
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 003
+-- SiteLine Store Tracking Project: Migration 003
 -- File: db/migrations/003_analytics_and_facts.sql
 -- Description: Retail Analytics, Fiscal Calendar, Daily POS & Weekly Facts
 -- ============================================================================
@@ -484,7 +484,7 @@ CREATE TABLE IF NOT EXISTS merchandise_categories (
 );
 
 -- ----------------------------------------------------------------------------
--- 2. Retail Fiscal Calendar (YM Inc. 4-5-4 Calendar)
+-- 2. Retail Fiscal Calendar (SiteLine 4-5-4 Calendar)
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS fiscal_calendar (
     calendar_date DATE PRIMARY KEY,
@@ -633,7 +633,7 @@ CREATE TABLE IF NOT EXISTS antigravity_pipeline_runs (
     error_log TEXT
 );
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 004
+-- SiteLine Store Tracking Project: Migration 004
 -- File: db/migrations/004_indexes.sql
 -- Description: High-Performance Composite & Partial Indexes
 -- ============================================================================
@@ -674,7 +674,7 @@ CREATE INDEX IF NOT EXISTS idx_wsl_store_week ON weekly_store_labour (store_id, 
 CREATE INDEX IF NOT EXISTS idx_wsi_store_cat ON weekly_store_inventory (store_id, category_id, fiscal_year, fiscal_week);
 CREATE INDEX IF NOT EXISTS idx_fiscal_calendar_lookup ON fiscal_calendar (fiscal_year, fiscal_week);
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 005
+-- SiteLine Store Tracking Project: Migration 005
 -- File: db/migrations/005_views.sql
 -- Description: Operational Views & Executive Pie/Donut Chart SQL Engines
 -- ============================================================================

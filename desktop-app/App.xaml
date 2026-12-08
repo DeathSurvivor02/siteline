@@ -1,4 +1,4 @@
-<Application x:Class="YMInc.StoreDeploymentApp.App"
+<Application x:Class="SiteLine.StoreDeploymentApp.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="Views/LoginWindow.xaml">

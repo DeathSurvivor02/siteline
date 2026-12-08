@@ -70,7 +70,7 @@ async function seedTechnicalSpecs() {
           2,
           false,
           true,
-          'https://photos.yminc.com/surveys/' + store.store_number
+          'https://photos.siteline.com/surveys/' + store.store_number
         ]);
         surveysInserted++;
       }

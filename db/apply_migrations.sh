@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# YM Inc. Store Tracking Project: Database Migration Runner (Bash)
+# SiteLine Store Tracking Project: Database Migration Runner (Bash)
 # ==============================================================================
 set -e
 
 HOST="${PGHOST:-localhost}"
 PORT="${PGPORT:-5432}"
-USER="${PGUSER:-ym_admin}"
-DB="${PGDATABASE:-ym_store_tracking}"
+USER="${PGUSER:-siteline_admin}"
+DB="${PGDATABASE:-siteline_store_tracking}"
 INCLUDE_SEEDS="${1:-false}"
 
 echo "=================================================================="
-echo "  YM Inc. Store Tracking Project - Database Migration Engine     "
+echo "  SiteLine Store Tracking Project - Database Migration Engine     "
 echo "=================================================================="
 echo "Connecting to: postgresql://$USER@$HOST:$PORT/$DB"
 

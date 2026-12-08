@@ -1,18 +1,18 @@
 # ==============================================================================
-# YM Inc. Store Tracking Project: Database Migration Runner (PowerShell)
+# SiteLine Store Tracking Project: Database Migration Runner (PowerShell)
 # ==============================================================================
 param(
     [string]$HostName = "localhost",
     [string]$Port = "5432",
-    [string]$User = "ym_admin",
-    [string]$Database = "ym_store_tracking",
+    [string]$User = "siteline_admin",
+    [string]$Database = "siteline_store_tracking",
     [switch]$IncludeSeeds
 )
 
 $ErrorActionPreference = "Stop"
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "  YM Inc. Store Tracking Project - Database Migration Engine     " -ForegroundColor Cyan
+Write-Host "  SiteLine Store Tracking Project - Database Migration Engine     " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Connecting to: postgresql://$User@$HostName`:$Port/$Database" -ForegroundColor Yellow
 

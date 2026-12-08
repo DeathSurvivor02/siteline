@@ -12,7 +12,7 @@ const client = new Client({
 async function inspect() {
   await client.connect();
   console.log('==================================================================');
-  console.log('  YM Inc. Enterprise Database Inspector (Neon PostgreSQL)         ');
+  console.log('  SiteLine Enterprise Database Inspector (Neon PostgreSQL)         ');
   console.log('==================================================================');
 
   // 1. Current Database info

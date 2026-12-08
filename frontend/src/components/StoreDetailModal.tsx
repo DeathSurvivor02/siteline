@@ -486,7 +486,7 @@ export const StoreDetailModal: React.FC<StoreDetailModalProps> = ({ store, onClo
         {/* Modal Footer */}
         <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs">
           <span className="text-slate-500">
-            Last updated via YM Inc. Enterprise Sync
+            Last updated via SiteLine Enterprise Sync
           </span>
           <button
             onClick={onClose}

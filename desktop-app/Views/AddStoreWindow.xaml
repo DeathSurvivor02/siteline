@@ -1,7 +1,7 @@
-<Window x:Class="YMInc.StoreDeploymentApp.Views.AddStoreWindow"
+<Window x:Class="SiteLine.StoreDeploymentApp.Views.AddStoreWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Add New Store Deployment — YM Inc."
+        Title="Add New Store Deployment — SiteLine"
         Height="640" Width="680"
         MinHeight="560" MinWidth="600"
         WindowStartupLocation="CenterOwner"
@@ -62,14 +62,14 @@
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Brand Banner *" FontSize="11.5" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,4"/>
                                 <ComboBox x:Name="BannerCombo" SelectedIndex="0">
-                                    <ComboBoxItem Content="Charlotte Russe (CR)" Tag="CR"/>
-                                    <ComboBoxItem Content="Urban Planet (UP)" Tag="UP"/>
-                                    <ComboBoxItem Content="Bluenotes (BN)" Tag="BN"/>
-                                    <ComboBoxItem Content="Suzy Shier (SS)" Tag="SS"/>
-                                    <ComboBoxItem Content="Sirens (SRN)" Tag="SRN"/>
-                                    <ComboBoxItem Content="Rue21 (R21)" Tag="R21"/>
-                                    <ComboBoxItem Content="Mandee (M)" Tag="M"/>
-                                    <ComboBoxItem Content="West 49 (W49)" Tag="W49"/>
+                                    <ComboBoxItem Content="Rosalind (RL)" Tag="RL"/>
+                                    <ComboBoxItem Content="Northpoint (NPT)" Tag="NPT"/>
+                                    <ComboBoxItem Content="Indigo Grove (IG)" Tag="IG"/>
+                                    <ComboBoxItem Content="Maven & Vale (MV)" Tag="MV"/>
+                                    <ComboBoxItem Content="Coral Street (CST)" Tag="CST"/>
+                                    <ComboBoxItem Content="Avenue Nine (AN)" Tag="AN"/>
+                                    <ComboBoxItem Content="Meadow (MW)" Tag="MW"/>
+                                    <ComboBoxItem Content="Kickgrind (KG)" Tag="KG"/>
                                 </ComboBox>
                             </StackPanel>
 

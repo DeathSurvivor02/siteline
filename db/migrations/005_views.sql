@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 005
+-- SiteLine Store Tracking Project: Migration 005
 -- File: db/migrations/005_views.sql
 -- Description: Operational Views & Executive Pie/Donut Chart SQL Engines
 -- ============================================================================

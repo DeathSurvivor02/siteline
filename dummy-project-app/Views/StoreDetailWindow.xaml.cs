@@ -2,10 +2,10 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using YMInc.StoreDeploymentApp.Models;
-using YMInc.StoreDeploymentApp.Services;
+using SiteLine.StoreDeploymentApp.Models;
+using SiteLine.StoreDeploymentApp.Services;
 
-namespace YMInc.StoreDeploymentApp.Views
+namespace SiteLine.StoreDeploymentApp.Views
 {
     public partial class StoreDetailWindow : Window
     {
@@ -180,7 +180,7 @@ namespace YMInc.StoreDeploymentApp.Views
                 MallCablingCompanyTextBox.Text = store.CablingVendorDisplay;
                 MallContactNameTextBox.Text = "Direct Lease Admin";
                 MallContactPhoneTextBox.Text = store.PhoneNumber ?? "N/A";
-                MallContactEmailTextBox.Text = "operations@yminc.ca";
+                MallContactEmailTextBox.Text = "operations@siteline.example";
                 MallSecurityPhoneTextBox.Text = "N/A";
                 MallSpecialRulesTextBox.Text = "Direct street-front retail delivery.";
                 MallIntermediateStepsTextBox.Text = "";

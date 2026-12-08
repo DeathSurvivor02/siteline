@@ -1,6 +1,6 @@
-# YM INC. RETAIL DEPLOYMENT SUITE: EXECUTIVE STRATEGIC REPORT & FLEET ROLLOUT ROADMAP
+# SITELINE RETAIL DEPLOYMENT SUITE: EXECUTIVE STRATEGIC REPORT & FLEET ROLLOUT ROADMAP
 
-**Document Reference:** `YM-EXEC-ROADMAP-2026-V1`  
+**Document Reference:** `SiteLine-EXEC-ROADMAP-2026-V1`  
 **Target Audience:** C-Suite (CEO, COO, CIO, CFO), VP of Retail Operations, VP of Construction & Real Estate, Director of IT Infrastructure  
 **Scope:** Enterprise Retail Deployment Suite across 376 Brick-and-Mortar Stores and 13 Commercial Apparel Banners (Canada & United States)  
 **Classification:** Proprietary / Executive Strategic Deliverable  
@@ -47,11 +47,11 @@
 
 ### 1.1 Executive Mandate & Enterprise Context
 
-YM Inc. is one of North America's largest privately held multi-banner retail fashion conglomerates, operating an active commercial fleet of **376 brick-and-mortar retail stores across 13 apparel banners** spanning all ten Canadian provinces and prominent United States retail markets:
+SiteLine is one of North America's largest privately held multi-banner retail fashion conglomerates, operating an active commercial fleet of **376 brick-and-mortar retail stores across 13 apparel banners** spanning all ten Canadian provinces and prominent United States retail markets:
 
-- **Tier 1 Flagship & High-Volume Banners (158 Stores):** Urban Planet (78 stores, 12,000–25,000 sq ft), Bluenotes (55 stores, 4,500–7,000 sq ft), West 49 (25 stores, 3,500–5,500 sq ft).
-- **Tier 2 Specialty Banners (112 Stores):** Suzy Shier (42 stores), Sirens (38 stores), Le Château (12 stores), Forever 21 (8 stores), Urban Kids (8 stores), Stitches / Urban Behavior / Other (4 stores).
-- **Tier 3 Value & US Fleet Chains (106 Stores):** Charlotte Russe (52 stores), rue21 (44 stores), Mandee (10 stores).
+- **Tier 1 Flagship & High-Volume Banners (158 Stores):** Northpoint (78 stores, 12,000–25,000 sq ft), Indigo Grove (55 stores, 4,500–7,000 sq ft), Kickgrind (25 stores, 3,500–5,500 sq ft).
+- **Tier 2 Specialty Banners (112 Stores):** Maven & Vale (42 stores), Coral Street (38 stores), Hollis Lane (12 stores), Brightknot (8 stores), Little Thread (8 stores), Basics Co / Citywalk / Other (4 stores).
+- **Tier 3 Value & US Fleet Chains (106 Stores):** Rosalind (52 stores), Avenue Nine (44 stores), Meadow (10 stores).
 
 Physical stores are situated primarily within super-regional enclosed shopping centers, high-density power centers, and premier urban retail concourses owned by institutional Real Estate Investment Trusts (REITs), including **Cadillac Fairview Corporation, Oxford Properties Group, Ivanhoé Cambridge, RioCan REIT, Brookfield Properties, and Simon Property Group**.
 
@@ -59,7 +59,7 @@ Each capital store event—whether a New Store Opening (NSO), major leasehold re
 
 Historically, this multi-million dollar capital program was constrained by fragmented desktop software, unpooled direct database connections over the public internet, unencrypted local file silos, manual carrier phone tag, and reactive landlord paperwork. This operational friction caused store opening delays, severe landlord violation fines, and millions in wasted carrier billing.
 
-The modernized **YM Inc. Retail Deployment Suite** establishes an authoritative, cloud-synchronized, offline-resilient operational platform. This strategic document synthesizes the engineering, architectural, and business blueprints developed across Milestones 1 through 4 into an actionable executive roadmap for corporate leadership.
+The modernized **SiteLine Retail Deployment Suite** establishes an authoritative, cloud-synchronized, offline-resilient operational platform. This strategic document synthesizes the engineering, architectural, and business blueprints developed across Milestones 1 through 4 into an actionable executive roadmap for corporate leadership.
 
 ---
 
@@ -69,7 +69,7 @@ This executive strategy synthesizes and operationalizes five comprehensive techn
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│               SYNTHESIS OF YM INC. TECHNICAL & OPERATIONAL FOUNDATIONS                 │
+│               SYNTHESIS OF SITELINE TECHNICAL & OPERATIONAL FOUNDATIONS                 │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
 │   [ M1: CODEBASE & FEATURE AUDIT ]                                                     │
@@ -105,7 +105,7 @@ This executive strategy synthesizes and operationalizes five comprehensive techn
 
 ### 1.3 Strategic Performance & Operational Target Metrics
 
-The modernization program transitions YM Inc. from fragmented legacy operations to an automated, auditable, high-velocity operating model:
+The modernization program transitions SiteLine from fragmented legacy operations to an automated, auditable, high-velocity operating model:
 
 | Strategic Dimension | Legacy Baseline Operating Model | Modernized Enterprise Target SLA | Business Value & Impact |
 | :--- | :---: | :---: | :--- |
@@ -150,7 +150,7 @@ MODERNIZED 4-TIER ZERO-TRUST ARCHITECTURE:
 ```
 
 **Remediation Actions Executed:**
-1. **Npgsql Decoupling:** Removed direct `Npgsql` references from `desktop-app/YMInc.StoreDeploymentApp.csproj`. Replaced database access code with `HttpStoreRepository` leveraging `System.Net.Http.Json`.
+1. **Npgsql Decoupling:** Removed direct `Npgsql` references from `desktop-app/SiteLine.StoreDeploymentApp.csproj`. Replaced database access code with `HttpStoreRepository` leveraging `System.Net.Http.Json`.
 2. **Network Perimeter Lockdown:** Database port 5432 access was restricted exclusively to the private virtual network (VNet) of the API Gateway container cluster. Zero direct external database access is permitted.
 3. **Centralized Data Mediation:** 100% of store mutations, telecom updates, and compliance records are mediated by authenticated REST endpoints (`/api/v1/stores`, `/api/v1/circuits`, `/api/v1/compliance`), providing comprehensive input validation and audit logging.
 
@@ -169,8 +169,8 @@ The forensic audit revealed severe cryptographic vulnerabilities:
 │                  ENTERPRISE SECRETS & IDENTITY MANAGEMENT FLOW                         │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
-│   [ Azure Key Vault HSM ] (`ym-kv-prod.vault.azure.net`)                               │
-│   • Secret: `ym-kv-prod/secrets/password-pepper` (64-char high-entropy string)         │
+│   [ Azure Key Vault HSM ] (`siteline-kv-prod.vault.azure.net`)                               │
+│   • Secret: `siteline-kv-prod/secrets/password-pepper` (64-char high-entropy string)         │
 │   • Managed Identity Access (Zero secrets in repository, environment, or assemblies)   │
 │            │                                                                           │
 │            │ Injected at boot into process-isolated RAM                                │
@@ -179,7 +179,7 @@ The forensic audit revealed severe cryptographic vulnerabilities:
 │   • 100,000 rounds PBKDF2-HMAC-SHA256 with 32-byte unique salt + HSM master pepper     │
 │   • Migration `007_rekey_legacy_passwords.sql` sets `force_password_reset = TRUE`      │
 │            ▲                                                                           │
-│            │ Validates OIDC Bearer Token (`api://ym-core-api/access_as_user`)          │
+│            │ Validates OIDC Bearer Token (`api://siteline-core-api/access_as_user`)          │
 │            │                                                                           │
 │   [ Microsoft Entra ID Enterprise SSO ] (MSAL.NET + PKCE)                              │
 │   • Corporate Identity Provider for 100% of internal staff                             │
@@ -190,7 +190,7 @@ The forensic audit revealed severe cryptographic vulnerabilities:
 │            ▼                                                                           │
 │   [ Local Workstation Security ]                                                       │
 │   • Windows Data Protection API (DPAPI) with `DataProtectionScope.CurrentUser`         │
-│   • Stored in `%LocalAppData%\YMIncStoreDeployment\TokenCache\token_cache.bin`         │
+│   • Stored in `%LocalAppData%\SiteLineStoreDeployment\TokenCache\token_cache.bin`         │
 │   • Enables 72 hours of uninterrupted offline disconnected startup in mall basements   │
 │                                                                                        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
@@ -271,7 +271,7 @@ To ensure continuous operation without data corruption or split-brain divergence
 │                     OFFLINE-FIRST DATA SYNCHRONIZATION ARCHITECTURE                    │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
-│   [ Client Workstation: Local SQLite Cache (`ym_local_cache.db`) ]                     │
+│   [ Client Workstation: Local SQLite Cache (`siteline_local_cache.db`) ]                     │
 │   ├── Tables: `local_stores`, `local_circuits`, `local_cabling`, `local_power_poles`,   │
 │   │           `local_mall_properties`, `local_work_items`                             │
 │   ├── Tracks local changes with `is_dirty = 1` and `sync_version`                      │
@@ -319,7 +319,7 @@ To ensure continuous operation without data corruption or split-brain divergence
 
 In commercial retail leasing, an expired Certificate of Insurance (COI) immediately voids the tenant's license to enter common areas, resulting in immediate contractor lockouts, security impoundments, and delay penalties ranging from **$1,500 to $5,000 per day**.
 
-To protect YM Inc. from compliance interruptions across its 376 stores, the cloud suite executes an automated daily audit daemon (`CoiComplianceAuditWorker`) enforcing a multi-stage alert schedule:
+To protect SiteLine from compliance interruptions across its 376 stores, the cloud suite executes an automated daily audit daemon (`CoiComplianceAuditWorker`) enforcing a multi-stage alert schedule:
 
 ```
 +========================================================================================================+
@@ -359,7 +359,7 @@ To protect YM Inc. from compliance interruptions across its 376 stores, the clou
 
 Landlord legal departments strictly reject certificates bearing informal or incomplete property names (e.g., writing "Yorkdale Mall" instead of OMERS Realty Corporation). Rejections trigger 48-to-72-hour review delays that stop critical path cabling.
 
-The YM Inc. platform eliminates rejection risk by storing verbatim legal formulations for North America's top six commercial REITs in `landlord_compliance_profiles` and programmatically injecting them into broker dispatches:
+The SiteLine platform eliminates rejection risk by storing verbatim legal formulations for North America's top six commercial REITs in `landlord_compliance_profiles` and programmatically injecting them into broker dispatches:
 
 ```markdown
 1. CADILLAC FAIRVIEW CORPORATION LIMITED (CF):
@@ -406,7 +406,7 @@ The YM Inc. platform eliminates rejection risk by storing verbatim legal formula
 A critical finding remediated in the architectural review was the operational clash between serverless scale-to-zero and retail construction schedules:
 - **Municipal & Mall Noise Ordinances:** Enclosed shopping centers legally prohibit intrusive acoustic noise (rotary hammer drilling, concrete coring, steel powder-actuated fastening, and ceiling tile rigging) during public trading hours (**10:00 to 21:00 local time**).
 - **Mandatory Night Construction Shifts:** 100% of structured cabling pulls, Wiremold power pole rigging, and electrical panel tie-ins must occur during nocturnal windows (**22:30 to 06:00 local time**).
-- **Continental Time Zone Breadth:** YM Inc.'s 376 retail stores span four North American time zones (Eastern, Central, Mountain, Pacific). 
+- **Continental Time Zone Breadth:** SiteLine's 376 retail stores span four North American time zones (Eastern, Central, Mountain, Pacific). 
 
 ```
 CONTINENTAL NOCTURNAL WINDOW COVERAGE:
@@ -424,7 +424,7 @@ CONTINENTAL NOCTURNAL WINDOW COVERAGE:
 **Compute Allocation Decision:**
 Permitting Neon Serverless PostgreSQL to scale to zero overnight between 23:00 and 06:00 EST would cause repeated 3-to-8 second cold-start latency spikes, connection drops, and mobile sync timeouts for electricians and field specialists uploading Fluke `.FLW` datasets and certifying milestones overnight.
 
-To guarantee zero latency spikes during mission-critical field shifts, YM Inc. maintains a **24/7 warm baseline compute allocation of at least 0.25 Compute Units (CU)**:
+To guarantee zero latency spikes during mission-critical field shifts, SiteLine maintains a **24/7 warm baseline compute allocation of at least 0.25 Compute Units (CU)**:
 $$\text{Baseline Monthly Allocation} = 0.25\text{ CU} \times 24\text{ hours/day} \times 365.25\text{ days/year} \div 12 \approx 182.6\text{ CU-hours/month}$$
 $$\text{Off-Peak (0.25 CU } \times 7\text{h/day) } + \text{ Peak (0.75 CU } \times 17\text{h/day) } = 435.0\text{ CU-hours/month}$$
 $$\text{Monthly Primary Database Cost} = 435.0\text{ CU-hours} \times \$0.16/\text{CU-hour} = \mathbf{\$69.60/\text{month}}$$
@@ -435,11 +435,11 @@ This 24/7 warm baseline compute matches the M4 financial model without budget va
 
 ### 3.4 Two-Tier Emergency Incident Response & Peak Trading Revenue Protection
 
-Peak retail shopping periods—specifically **Black Friday through Cyber Week and Boxing Week**—generate up to **$35,000+ CAD per hour** in retail revenue at high-volume flagship stores (e.g., Urban Planet Yorkdale, Bluenotes Metrotown, Charlotte Russe Sawgrass Mills). 
+Peak retail shopping periods—specifically **Black Friday through Cyber Week and Boxing Week**—generate up to **$35,000+ CAD per hour** in retail revenue at high-volume flagship stores (e.g., Northpoint Yorkdale, Indigo Grove Metrotown, Rosalind Sawgrass Mills). 
 
 Historically, rigid leasehold blackout rules that prohibited all daytime technician presence created a severe risk: a failed primary edge router or severed fiber connection during trading hours would force the store to remain offline for 11 hours until nightfall, causing hundreds of thousands of dollars in lost transactions.
 
-To protect peak trading revenue while maintaining strict compliance with landlord lease covenants, YM Inc. enforces a **Two-Tier Incident Response Architecture**:
+To protect peak trading revenue while maintaining strict compliance with landlord lease covenants, SiteLine enforces a **Two-Tier Incident Response Architecture**:
 
 ```
 +========================================================================================================+
@@ -482,7 +482,7 @@ To protect peak trading revenue while maintaining strict compliance with landlor
 
 ### 4.1 Quantified Business Impact: $1,240,000+ Annual Cost Savings
 
-The implementation of the YM Inc. Store Deployment Suite delivers **$1,240,000+ in validated net annual operational cost savings** across the 376-store fleet by eliminating legacy inefficiencies, carrier billing overlap, unverified contractor charges, and landlord dispute penalties:
+The implementation of the SiteLine Store Deployment Suite delivers **$1,240,000+ in validated net annual operational cost savings** across the 376-store fleet by eliminating legacy inefficiencies, carrier billing overlap, unverified contractor charges, and landlord dispute penalties:
 
 ```
 +========================================================================================================+
@@ -582,11 +582,11 @@ DETAILED MONTHLY ENTERPRISE CLOUD TCO BREAKDOWN:
 
 ### 5.1 Fleet Demographics: 376 Stores, 13 Banners & 5 Regional Clusters
 
-To optimize travel logistics and eliminate transit waste, YM Inc.'s 376 retail stores across 13 commercial apparel banners are organized into **five regional deployment clusters**, each assigned to a dedicated Field Project Specialist:
+To optimize travel logistics and eliminate transit waste, SiteLine's 376 retail stores across 13 commercial apparel banners are organized into **five regional deployment clusters**, each assigned to a dedicated Field Project Specialist:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│               YM INC. REGIONAL DEPLOYMENT CLUSTERS & SPECIALIST TERRITORIES            │
+│               SITELINE REGIONAL DEPLOYMENT CLUSTERS & SPECIALIST TERRITORIES            │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
 │   CLUSTER 1: GREATER TORONTO AREA & CENTRAL ONTARIO (110 Stores)                       │
@@ -607,12 +607,12 @@ To optimize travel logistics and eliminate transit waste, YM Inc.'s 376 retail s
 │   CLUSTER 4: US NORTHEAST & MID-ATLANTIC (50 Stores)                                   │
 │   • Lead Specialist: Danielle Levy (PS2)                                               │
 │   • Key Properties: Garden State Plaza (NJ), Roosevelt Field (NY), King of Prussia (PA)│
-│   • Profile: US mall-based specialty stores; Charlotte Russe & Mandee footprint        │
+│   • Profile: US mall-based specialty stores; Rosalind & Meadow footprint        │
 │                                                                                        │
 │   CLUSTER 5: US MIDWEST, SOUTH & WEST COAST (56 Stores)                                │
 │   • Lead Specialist: Hector Ruiz (PS3)                                                 │
 │   • Key Properties: Woodfield Mall (IL), Sawgrass Mills (FL), Grapevine Mills (TX)     │
-│   • Profile: Multi-state value fleet; rue21 mega-stores and high-volume outlets        │
+│   • Profile: Multi-state value fleet; Avenue Nine mega-stores and high-volume outlets        │
 │                                                                                        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -625,7 +625,7 @@ The rollout roadmap is structured into **four sequential execution phases over a
 
 ```
 +========================================================================================================================+
-|                       YM INC. 4-PHASE FLEET ROLLOUT ROADMAP & GOVERNANCE GATES                                         |
+|                       SITELINE 4-PHASE FLEET ROLLOUT ROADMAP & GOVERNANCE GATES                                         |
 +========================================================================================================================+
 | Phase | Time Horizon | Target Scope               | Operational Focus & Milestones       | Go / No-Go Verification Gate|
 +========================================================================================================================+
@@ -663,7 +663,7 @@ Retail operations are bound by seasonal consumer buying behaviors defined by the
 ├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                                                     │
 │   [ FREEZE 1: BACK-TO-SCHOOL FREEZE ] (NRF Q3 Weeks 28–31 / Mid-August)                                             │
-│   • Scope: Soft Freeze across all youth apparel banners (Urban Planet, Bluenotes, West 49, rue21).                  │
+│   • Scope: Soft Freeze across all youth apparel banners (Northpoint, Indigo Grove, Kickgrind, Avenue Nine).                  │
 │   • Rules: Zero physical network cutovers in active stores; staging and off-site pre-configuration permitted.        │
 │                                                                                                                     │
 │   [ FREEZE 2: HOLIDAY PEAK DEPLOYMENT FREEZE ] (NRF Q3 W41 to Q4 W48 / Late October through Cyber Week)             │
@@ -683,7 +683,7 @@ Retail operations are bound by seasonal consumer buying behaviors defined by the
 
 ### 5.4 Quantitative Vendor SLA Scorecard Model
 
-YM Inc. enforces a rigorous quarterly vendor evaluation model measuring contractor performance across five objective dimensions:
+SiteLine enforces a rigorous quarterly vendor evaluation model measuring contractor performance across five objective dimensions:
 
 ```markdown
 VENDOR SLA QUANTITATIVE SCORING MODEL:
@@ -703,7 +703,7 @@ $$CVS = (0.20 \times P) + (0.25 \times M) + (0.25 \times FTR) + (0.15 \times S) 
 **Quarterly Performance Tiering Matrix:**
 - **Tier 1: Preferred Strategic Partner ($CVS \ge 92.0$):** First right of refusal for upcoming regional store clusters; eligible for 10% annual volume bonus; accelerated 15-day payment terms.
 - **Tier 2: Certified Active Partner ($80.0 \le CVS < 92.0$):** Standard project dispatch allocation; standard 30-day payment terms; mandatory bi-weekly performance review.
-- **Tier 3: Conditional Probationary Partner ($70.0 \le CVS < 80.0$):** 30-day cure plan; mandatory 100% on-site supervision by YM Inc. Field Specialist; 10% invoice retainage withheld.
+- **Tier 3: Conditional Probationary Partner ($70.0 \le CVS < 80.0$):** 30-day cure plan; mandatory 100% on-site supervision by SiteLine Field Specialist; 10% invoice retainage withheld.
 - **Tier 4: Disqualified & Suspended ($CVS < 70.0$):** Immediate revocation of active work orders; master vendor agreement terminated for cause; forfeiture of outstanding retainage.
 
 ---
@@ -789,7 +789,7 @@ The deliverables synthesized in this report were verified through an independent
 
 1. **Placeholder & Stub Zero-Tolerance Check:** Scanned the complete deliverable suite (`M1` through `M4` and `Playbook`) for incomplete markers (`TODO`, `TBD`, `FIXME`, placeholder stubs). Result: **100% verified complete — zero placeholders exist**.
 2. **Schema & DDL Alignment:** Verified cross-system entity synchronization between the local SQLite outbox repository (`SqliteSyncQueueRepository.cs`) and PostgreSQL cloud schema (`007_sync_outbox.sql`), confirming identical column structures, HLC logical counter tracking, and error rollback behaviors.
-3. **Cryptographic Validation:** Confirmed elimination of hardcoded pepper keys from source code, implementation of Azure Key Vault secret references (`ym-kv-prod/secrets/password-pepper`), and migration script `007_rekey_legacy_passwords.sql` enforcing NIST SP 800-63B password resets.
+3. **Cryptographic Validation:** Confirmed elimination of hardcoded pepper keys from source code, implementation of Azure Key Vault secret references (`siteline-kv-prod/secrets/password-pepper`), and migration script `007_rekey_legacy_passwords.sql` enforcing NIST SP 800-63B password resets.
 4. **Time & Sizing Alignment:** Reconciled municipal night construction window constraints (22:30–06:00 local time) across North American time zones with Neon Serverless compute sizing, verifying that the **24/7 warm baseline compute allocation of 0.25 CU ($69.60/month)** fully covers continuous night shifts.
 
 ---
@@ -828,7 +828,7 @@ All seven critical technical and operational edge cases identified during the re
 +---+-----------------------------------------+--------------------------------------------------------------------------+
 | 7 | Monolithic holiday blackout vs. peak    | Partitioned interventions into Two-Tier Architecture: Tier 1 non-invasive|
 |   | retail trading revenue ($35k+/hour)     | failover during trading hours vs. Tier 2 heavy construction at night.    |
-|   | and hardcoded fallback pepper           | Migrated master pepper to Azure Key Vault (`ym-kv-prod`).                |
+|   | and hardcoded fallback pepper           | Migrated master pepper to Azure Key Vault (`siteline-kv-prod`).                |
 +========================================================================================================================+
 ```
 
@@ -836,15 +836,15 @@ All seven critical technical and operational edge cases identified during the re
 
 ### 6.3 Executive Governance Sign-Off & Implementation Authorization
 
-This executive strategic report establishes the formal technical, architectural, and business governance standard for YM Inc.'s Retail Deployment Suite across all 376 stores in North America.
+This executive strategic report establishes the formal technical, architectural, and business governance standard for SiteLine's Retail Deployment Suite across all 376 stores in North America.
 
 By signing below, enterprise leadership authorizes the execution of **Phase 1 Pilot & Technical Hardening**, the allocation of the annualized cloud infrastructure hosting budget, and the enforcement of the 35-task RACI governance framework:
 
 ```
 ====================================================================================================
-                        YM INC. EXECUTIVE GOVERNANCE SIGN-OFF
+                        SITELINE EXECUTIVE GOVERNANCE SIGN-OFF
 ====================================================================================================
-Document Identifier: YM-EXEC-ROADMAP-2026-V1
+Document Identifier: SiteLine-EXEC-ROADMAP-2026-V1
 Effective Authorization Date: November 1, 2026
 Execution Term: NRF Fiscal Year 2026/2027 (16-Week Modernization Burndown)
 
@@ -853,16 +853,16 @@ Corporate Approvals:
 
 ________________________________________               ________________________________________
 Marcus Vance, PMP                                      Elena Rostova
-Director of Store IT Infrastructure, YM Inc.           Vice President of Retail Operations, YM Inc.
+Director of Store IT Infrastructure, SiteLine           Vice President of Retail Operations, SiteLine
 
 
 ________________________________________               ________________________________________
 Tariq Al-Mansoor, CISSP                                Christian Vandeberg
-Chief Information Officer, YM Inc.                     Vice President of Construction & Real Estate, YM Inc.
+Chief Information Officer, SiteLine                     Vice President of Construction & Real Estate, SiteLine
 
 
 ________________________________________               ________________________________________
 Devon Patel                                            Rachel Tremblay
-Chief Financial Officer, YM Inc.                       Chief Operating Officer, YM Inc.
+Chief Financial Officer, SiteLine                       Chief Operating Officer, SiteLine
 ====================================================================================================
 ```

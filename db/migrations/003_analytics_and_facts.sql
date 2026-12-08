@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 003
+-- SiteLine Store Tracking Project: Migration 003
 -- File: db/migrations/003_analytics_and_facts.sql
 -- Description: Retail Analytics, Fiscal Calendar, Daily POS & Weekly Facts
 -- ============================================================================
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS merchandise_categories (
 );
 
 -- ----------------------------------------------------------------------------
--- 2. Retail Fiscal Calendar (YM Inc. 4-5-4 Calendar)
+-- 2. Retail Fiscal Calendar (SiteLine 4-5-4 Calendar)
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS fiscal_calendar (
     calendar_date DATE PRIMARY KEY,

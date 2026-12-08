@@ -1,5 +1,5 @@
 -- ============================================================================
--- YM Inc. Store Tracking Project: Migration 007
+-- SiteLine Store Tracking Project: Migration 007
 -- File: db/migrations/007_realtime_sync.sql
 -- Description: Real-time broadcast triggers for store and hardware updates
 -- ============================================================================
