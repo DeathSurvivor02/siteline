@@ -608,7 +608,7 @@
                                 <ComboBoxItem Content="Rosalind (RL)" Tag="RL"/>
                                 <ComboBoxItem Content="Northpoint (NPT)" Tag="NPT"/>
                                 <ComboBoxItem Content="Indigo Grove (IG)" Tag="IG"/>
-                                <ComboBoxItem Content="Maven & Vale (MV)" Tag="MV"/>
+                                <ComboBoxItem Content="Maven &amp; Vale (MV)" Tag="MV"/>
                                 <ComboBoxItem Content="Coral Street (CST)" Tag="CST"/>
                                 <ComboBoxItem Content="Avenue Nine (AN)" Tag="AN"/>
                                 <ComboBoxItem Content="Meadow (MW)" Tag="MW"/>
