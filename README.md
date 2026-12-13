@@ -4,9 +4,11 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
 [![.NET](https://img.shields.io/badge/C%23-.NET%20WPF-512BD4?style=flat&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 
-A personal project for planning and tracking multi-store retail rollouts: store directory, site surveys, cabling, circuits, work orders and weekly performance, all on a 4-5-4 retail fiscal calendar.
+A personal project for planning and tracking multi-store retail rollouts: a store directory, site surveys, power poles, cabling, circuits, milestones, a calendar of work orders and weekly performance (sales, labour, inventory), all on a 4-5-4 retail fiscal calendar. It has a PostgreSQL schema, a Windows desktop app, a React dashboard (running on mock data for now) and a store roster importer. The desktop app's fiscal calendar schedules work orders (site surveys, cabling, circuit turn-ups). They are saved to a local JSON file (`live_calendar_work_items.json`), not to PostgreSQL. A separate sandbox app, `dummy-project-app/`, does the same on a JSON file only.
 
 I built SiteLine on my own time, inspired by the kind of workflow problems I see firsthand in retail POS implementation work. It is developed and tested entirely with sample data and is not affiliated with or used by any employer.
+
+**Status:** pre-release. The desktop app is versioned `0.2.0-beta` in its `.csproj`. The files in `docs/` are planning and strategy write-ups, so where they describe scale or readiness, treat the code and this README as the source of truth.
 
 ---
 
@@ -22,8 +24,8 @@ The platform integrates two core retail operational workflows into a single unif
       [ TRACK A: CAPITAL LIFECYCLE ]                                    [ TRACK B: OPERATIONAL WSPR ]
       • Store Construction & NSOs                                       • Weekly Store Performance Review
       • Site Surveys (Ceiling, Plenum, Demarc)                          • POS Sales, Returns & Net Sales
-      • Mall Landlord Rules (Union, COI, Badging)                       • Foot-Traffic Optical Sensor Sync
-      • Power Poles (Wiremold 25DTP-4 feeds)                            • Labor Scheduling & Efficiency (SPLH)
+      • Mall Landlord Rules (Union, COI, Badging)                       • Foot-Traffic Counts (no sensor sync)
+      • Power Poles (Wiremold 25DTP-4 feeds)                            • Labour Hours & Efficiency (SPLH)
       • Structured Cabling (Cat6 Plenum, Fluke Cert)                    • Inventory Velocity & Weeks of Supply (WOS)
       • Telecom WAN Delivery (Primary Fiber + LTE)                      • 4-5-4 Retail Fiscal Calendar
       • Critical Path Milestones & Slippage Tracking                    • Executive Donut & Pie Visualizations
@@ -48,7 +50,8 @@ docker compose up -d
 ```
 * **PostgreSQL:** Running on `localhost:5432` (User: `siteline_admin`, DB: `siteline_store_tracking`)
 * **pgAdmin 4:** Accessible at [http://localhost:5050](http://localhost:5050) (User: `admin@siteline.example`, Pass: `admin_secret_2026`)
-* *Note: The database automatically initializes the complete schema and master seeds on first boot via `db/init/`.*
+* *Note: The database automatically initializes the complete schema and master seeds on first boot via `db/init/` (`01_schema.sql`, `02_seeds.sql`).*
+* *The passwords above and in `.env.example` are local development defaults. Change them in `.env` for anything beyond a local machine.*
 
 ### 4. Running Migrations Manually (Against Any Postgres Instance)
 
@@ -75,10 +78,30 @@ db/
 │   ├── 002_stores_and_lifecycle.sql # Stores master, Attributes, Surveys, Power Poles, Cabling, Circuits, Milestones
 │   ├── 003_analytics_and_facts.sql  # Categories, Fiscal Calendar, Daily POS, Weekly Sales, Labor & Inventory
 │   ├── 004_indexes.sql              # Performance B-Tree & partial indexes
-│   └── 005_views.sql                # Operational scorecards & executive pie chart SQL views
+│   ├── 005_views.sql                # Operational scorecards & executive pie chart SQL views
+│   ├── 006_app_users_auth.sql       # app_users table: roles, salted PBKDF2 password hashes, lockout fields
+│   ├── 007_realtime_sync.sql        # Triggers that broadcast store and hardware changes
+│   └── 008_collaborative_presence.sql # app_user_presence table for live collaborator presence
+├── init/
+│   ├── 01_schema.sql                # Full schema, loaded by Docker on first boot
+│   └── 02_seeds.sql                 # Seed data loaded on first boot
 └── seeds/
     └── 01_master_seeds.sql          # Sample banners, regions, districts, malls & store fleet
 ```
+
+---
+
+## 🧰 Repository Layout & Running the Apps
+
+| Folder | What it is | How to run it |
+| :--- | :--- | :--- |
+| `db/` | Migrations, seeds and Node helper scripts | `npm install`, then `npm run db:migrate` (applies migrations and seeds; needs `DATABASE_URL` in `.env`) and `npm run db:test` (connection check) |
+| `importer/` | Excel/CSV store roster importer (see `importer/README.md`) | `node importer/import_store_roster.js <file.xlsx or .csv>` |
+| `desktop-app/` | Windows WPF app on .NET 10 with Npgsql, login and roles, audit history, real-time sync and presence, a fiscal calendar of work orders (stored in a local JSON file) and a mall rules window | `dotnet run --project desktop-app` (Windows, .NET 10 SDK, running database) |
+| `frontend/` | React + TypeScript + Vite dashboard. It reads mock data from `src/data/mockStores.ts` and is **not connected to the database yet** | `npm install --prefix frontend`, then `npm run dev` |
+| `dummy-project-app/` | Sandbox WPF app with its own fiscal-calendar work orders, backed by `dummy_project_db.json` instead of PostgreSQL | `dotnet run --project dummy-project-app` (Windows) |
+| `docs/` | Planning, architecture and playbook documents | Read only |
+| `.github/workflows/release.yml` | Builds and publishes the desktop app when a `v*.*.*` tag is pushed | Runs on GitHub |
 
 ---
 
@@ -113,10 +136,11 @@ The schema provides purpose-built database views powering executive reporting an
   - [x] Cross-platform Node.js DB migration runner (`db/migrate.js`)
   - [x] Automated Excel Store Roster Importer (`importer/import_store_roster.js`)
 - [x] **Phase 2: Applications & Client Tools**
-  - [x] **Windows Desktop App (`desktop-app/`)**: C# / .NET 10 WPF store deployment management application with PostgreSQL direct connect, RBAC authentication, donut visualization charts, and interactive mall compliance rules.
-  - [x] **Executive Web Dashboard (`frontend/`)**: Modern React + TypeScript + Vite web app featuring live store lifecycle status, circuit readiness tracker, interactive mall compliance inspector, roster bulk importer modal, and executive donut charts.
+  - [x] **Windows Desktop App (`desktop-app/`)**: C# / .NET 10 WPF store deployment management application with PostgreSQL direct connect, role-based login, donut charts, a mall compliance rules window, fiscal calendar, audit history and real-time sync/presence.
+  - [x] **Executive Web Dashboard (`frontend/`)**: React + TypeScript + Vite web app with a store lifecycle table, circuit readiness tracker, mall compliance inspector, roster importer modal and a weekly progress donut. It currently runs on mock data and is not wired to PostgreSQL.
 - [ ] **Phase 3: Production Integrations & Ingestion Pipelines**
   - [ ] Scheduled Monday 06:00 AM EST WSPR aggregation engine
   - [ ] Automated Anomaly Detection (Traffic hardware outages, labour leakage > 16.5%)
   - [ ] Real-time carrier API webhook integration for telecom WAN circuits
+  - [ ] Connect the React dashboard to PostgreSQL (it uses mock data today)
 
