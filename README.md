@@ -4,7 +4,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
 [![.NET](https://img.shields.io/badge/C%23-.NET%20WPF-512BD4?style=flat&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 
-A personal project for planning and tracking multi-store retail rollouts: a store directory, site surveys, power poles, cabling, circuits, milestones and weekly performance (sales, labour, inventory), all on a 4-5-4 retail fiscal calendar. It has a PostgreSQL schema, a Windows desktop app, a React dashboard (running on mock data for now) and a store roster importer. A separate sandbox app, `dummy-project-app/`, adds a fiscal-calendar scheduler for work orders, backed by a local JSON file.
+A personal project for planning and tracking multi-store retail rollouts: a store directory, site surveys, power poles, cabling, circuits, milestones, a calendar of work orders and weekly performance (sales, labour, inventory), all on a 4-5-4 retail fiscal calendar. It has a PostgreSQL schema, a Windows desktop app, a React dashboard (running on mock data for now) and a store roster importer. The desktop app's fiscal calendar schedules work orders (site surveys, cabling, circuit turn-ups). They are saved to a local JSON file (`live_calendar_work_items.json`), not to PostgreSQL. A separate sandbox app, `dummy-project-app/`, does the same on a JSON file only.
 
 I built SiteLine on my own time, inspired by the kind of workflow problems I see firsthand in retail POS implementation work. It is developed and tested entirely with sample data and is not affiliated with or used by any employer.
 
@@ -97,9 +97,9 @@ db/
 | :--- | :--- | :--- |
 | `db/` | Migrations, seeds and Node helper scripts | `npm install`, then `npm run db:migrate` (applies migrations and seeds; needs `DATABASE_URL` in `.env`) and `npm run db:test` (connection check) |
 | `importer/` | Excel/CSV store roster importer (see `importer/README.md`) | `node importer/import_store_roster.js <file.xlsx or .csv>` |
-| `desktop-app/` | Windows WPF app on .NET 10 with Npgsql, login and roles, audit history, real-time sync and presence, fiscal calendar and mall rules windows | `dotnet run --project desktop-app` (Windows, .NET 10 SDK, running database) |
+| `desktop-app/` | Windows WPF app on .NET 10 with Npgsql, login and roles, audit history, real-time sync and presence, a fiscal calendar of work orders (stored in a local JSON file) and a mall rules window | `dotnet run --project desktop-app` (Windows, .NET 10 SDK, running database) |
 | `frontend/` | React + TypeScript + Vite dashboard. It reads mock data from `src/data/mockStores.ts` and is **not connected to the database yet** | `npm install --prefix frontend`, then `npm run dev` |
-| `dummy-project-app/` | Sandbox WPF app with a fiscal-calendar work-order scheduler, backed by `dummy_project_db.json` instead of PostgreSQL | `dotnet run --project dummy-project-app` (Windows) |
+| `dummy-project-app/` | Sandbox WPF app with its own fiscal-calendar work orders, backed by `dummy_project_db.json` instead of PostgreSQL | `dotnet run --project dummy-project-app` (Windows) |
 | `docs/` | Planning, architecture and playbook documents | Read only |
 | `.github/workflows/release.yml` | Builds and publishes the desktop app when a `v*.*.*` tag is pushed | Runs on GitHub |
 
